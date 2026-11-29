@@ -1,11 +1,17 @@
 /* Switchboard section, animated icons and hero motion for the homepage.
    Uses the original page's palette and fonts (Georgia headings, Inter body). */
 
-/* Hero art: slow camera move, a light sweep, and a lean toward the pointer. */
+/* Hero art and its optional five-second video. */
 .hero-art { perspective: 1200px; }
 .hero-frame { position: relative; display: block; width: 100%; overflow: hidden; border-radius: 30px; transform: rotateY(var(--ry, 0deg)) rotateX(var(--rx, 0deg)); transition: transform .5s cubic-bezier(.2,.8,.2,1); box-shadow: 0 24px 50px -24px rgba(8, 47, 79, .35); }
 .hero-frame img { border-radius: 0 !important; transform-origin: 60% 40%; }
-.hero-frame::after { content: ""; position: absolute; inset: -40%; background: linear-gradient(115deg, transparent 42%, rgba(255, 244, 214, .5) 50%, transparent 58%); transform: translateX(-70%); pointer-events: none; mix-blend-mode: soft-light; }
+.hero-motion { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; pointer-events: none; }
+.hero-frame.is-playing-video .hero-motion { opacity: 1; }
+.hero-motion-toggle { position: absolute; right: 12px; bottom: 12px; padding: 8px 14px; border: 1px solid #fff; border-radius: 999px; background: #082f4f; color: #fff; font: inherit; font-size: .85rem; cursor: pointer; }
+.hero-motion-toggle:focus-visible { outline: 3px solid #f4b51c; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-motion, .hero-motion-toggle { display: none; }
+}
 
 /* Switchboard */
 .board-wrap { position: relative; margin: 18px calc(50% - 50vw) 10px; padding: clamp(52px, 7vw, 86px) max(24px, calc(50vw - 660px)); overflow: hidden; color: #eaf2f5; background:
@@ -60,8 +66,6 @@
 .tool-card .ico { width: 40px; height: 40px; margin-bottom: 8px; color: var(--teal); }
 
 @media (prefers-reduced-motion: no-preference) {
-  .js .hero-frame img { animation: hb-kenburns 26s ease-in-out infinite alternate; }
-  .hero-frame::after { animation: hb-glint 8s 1.5s ease-in-out infinite; }
   .monitor-img { animation: hb-kenburns 18s ease-in-out infinite alternate; }
   .is-active .ico-beemops .wing-l { animation: hb-flap-l .5s ease-in-out infinite alternate; }
   .is-active .ico-beemops .wing-r { animation: hb-flap-r .5s ease-in-out infinite alternate; }
@@ -78,7 +82,6 @@
   .is-active .ico-dog .shades { animation: hb-shades 2.4s ease-in-out infinite; }
 }
 @keyframes hb-kenburns { from { transform: scale(1.02); } to { transform: scale(1.1) translate(-2%, -1.5%); } }
-@keyframes hb-glint { 0%, 55% { transform: translateX(-70%); } 100% { transform: translateX(70%); } }
 @keyframes hb-flap-l { to { transform: rotate(18deg); } }
 @keyframes hb-flap-r { to { transform: rotate(-18deg); } }
 @keyframes hb-blink { 50% { opacity: .3; } }
