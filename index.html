@@ -56,7 +56,7 @@
     .hello { display: block; width: min(230px, 62%); height: auto; margin: 0 0 18px -7px; }
     .hero h1, .section-heading h2, .about h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 700; letter-spacing: -.04em; }
     .hero h1 { max-width: 680px; margin: 0; font-size: clamp(2.8rem, 3.9vw, 4.3rem); line-height: .99; text-wrap: balance; }
-    .hero-final-line { font-size: .88em; white-space: nowrap; }
+    .hero-final-line { display: block; font-size: .88em; white-space: normal; text-wrap: balance; }
     .hero-copy p { max-width: 470px; margin: 22px 0 28px; color: var(--navy-soft); font-size: clamp(1.08rem, 1.6vw, 1.35rem); line-height: 1.48; }
     .hero-art { min-width: 0; align-self: stretch; display: flex; align-items: center; }
     .hero-art img { display: block; width: 100%; height: auto; max-height: 500px; object-fit: contain; border-radius: 30px; }
@@ -176,14 +176,14 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-copy">
         <img class="hello" src="/Assets/homepage/hey-im-dan.webp" alt="Hey, I'm Dan!" width="2172" height="724">
-        <h1 id="hero-title">Projects.<br>Experiments. Tools.<br><span class="hero-final-line">And Assorted Nonsense.</span></h1>
+        <h1 id="hero-title">Projects.<br>Experiments. Tools.<span class="hero-final-line">And Assorted Nonsense.</span></h1>
         <p>A little bit of advocacy. A little bit of tech. A lot of fun.</p>
         <a class="button" href="#tools">Explore tools <span aria-hidden="true">→</span></a>
       </div>
       <div class="hero-art" data-tilt>
         <div class="hero-frame">
           <img src="/Assets/homepage/hero-switchboard.webp" alt="Dan at a playful switchboard connecting music, web, server, art, and notebook projects" width="1448" height="1086" fetchpriority="high">
-          <video class="hero-motion" data-src="/Assets/homepage/hero-switchboard-motion.mp4" muted playsinline preload="none" aria-hidden="true"></video>
+          <video class="hero-motion" data-src="/Assets/homepage/hero-switchboard-motion.mp4" muted playsinline loop preload="none" aria-hidden="true"></video>
           <button class="hero-motion-toggle" type="button" hidden>Play animation</button>
         </div>
       </div>
