@@ -1,5 +1,6 @@
 (() => {
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const reduce = motionPreference.matches;
   const NS = 'http://www.w3.org/2000/svg';
 
   // Footer word lights up when it scrolls into view.
@@ -16,6 +17,7 @@
   const source = board.querySelector('[data-source]');
   const monitor = board.querySelector('.monitor');
   const img = monitor.querySelector('.monitor-img');
+  const video = monitor.querySelector('.monitor-motion');
   const title = monitor.querySelector('.monitor-title');
   const desc = monitor.querySelector('.monitor-desc');
   const link = monitor.querySelector('.monitor-link');
@@ -92,8 +94,27 @@
   };
 
   let swapTimer;
-  const activate = (i) => {
-    if (i === active && title.textContent === jacks[i].dataset.title) return;
+  const stopPreview = () => {
+    if (!video.hasAttribute('src')) return;
+    video.classList.remove('is-visible');
+    video.removeAttribute('src');
+    video.load();
+  };
+  const playPreview = (jack) => {
+    if (motionPreference.matches || document.hidden || !jack.dataset.motion || video.hasAttribute('src')) return;
+    video.src = jack.dataset.motion;
+    video.play().catch(() => {});
+  };
+  video.addEventListener('playing', () => { video.classList.add('is-visible'); });
+  video.addEventListener('error', stopPreview);
+  motionPreference.addEventListener('change', () => { if (motionPreference.matches) stopPreview(); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) stopPreview(); });
+  const activate = (i, preview = false) => {
+    if (i === active && title.textContent === jacks[i].dataset.title) {
+      if (preview) playPreview(jacks[i]);
+      return;
+    }
+    stopPreview();
     active = i;
     const j = jacks[i];
     jacks.forEach((x, k) => x.classList.toggle('is-active', k === i));
@@ -108,6 +129,7 @@
       link.textContent = j.dataset.cta;
       if (kind) kind.textContent = j.dataset.kind || '';
       monitor.classList.remove('switching');
+      if (preview) playPreview(j);
     }, reduce ? 0 : 160);
     cables[i].t = 0;
     if (reduce) draw(0);
@@ -115,8 +137,16 @@
 
   let userTouched = false;
   jacks.forEach((j, i) => {
-    j.addEventListener('pointerenter', () => { userTouched = true; activate(i); });
-    j.addEventListener('focus', () => { userTouched = true; activate(i); });
+    const select = () => { userTouched = true; activate(i, true); };
+    j.addEventListener('pointerenter', (event) => { if (event.pointerType !== 'touch') select(); });
+    j.addEventListener('focus', select);
+    if (!j.dataset.motion) return;
+    j.addEventListener('click', (event) => {
+      if (event.pointerType !== 'touch' || motionPreference.matches) return;
+      event.preventDefault();
+      select();
+      monitor.scrollIntoView({ block: 'nearest' });
+    });
   });
   activate(0);
 
@@ -131,7 +161,11 @@
   const start = () => { if (!raf && !reduce) raf = requestAnimationFrame(loop); };
   const stop = () => { cancelAnimationFrame(raf); raf = 0; };
   if ('IntersectionObserver' in window) {
-    new IntersectionObserver(([e]) => { visible = e.isIntersecting; visible ? start() : stop(); }).observe(board);
+    new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      if (visible) start();
+      else { stop(); stopPreview(); }
+    }).observe(board);
   } else { visible = true; start(); }
 
   const remeasure = () => { measure(); draw(performance.now()); };
@@ -153,59 +187,4 @@
     frame.style.setProperty('--rx', `${-((e.clientY - r.top) / r.height - .5) * 7}deg`);
   });
   art.addEventListener('pointerleave', () => { frame.style.removeProperty('--ry'); frame.style.removeProperty('--rx'); });
-})();
-
-// Play the hero once while visible and leave the controls available for a replay.
-(() => {
-  const video = document.querySelector('.hero-motion');
-  if (!video || !video.canPlayType('video/mp4')) return;
-  const frame = video.parentElement;
-  const button = frame.querySelector('.hero-motion-toggle');
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let visible = false;
-  let userPaused = false;
-  let failed = false;
-
-  const play = () => {
-    if (reduce.matches || failed || !video.paused) return;
-    if (!video.hasAttribute('src')) video.src = video.dataset.src;
-    video.play().catch(() => {});
-  };
-  const update = () => {
-    button.hidden = reduce.matches || failed;
-    if (reduce.matches) frame.classList.remove('is-playing-video');
-    if (reduce.matches || document.hidden || !visible) {
-      video.pause();
-    } else if (!userPaused && !video.ended) {
-      play();
-    }
-  };
-
-  video.addEventListener('playing', () => {
-    if (!reduce.matches) frame.classList.add('is-playing-video');
-    button.textContent = 'Pause animation';
-  });
-  video.addEventListener('pause', () => {
-    button.textContent = video.ended ? 'Replay animation' : 'Play animation';
-  });
-  video.addEventListener('ended', () => { button.textContent = 'Replay animation'; });
-  video.addEventListener('error', () => {
-    failed = true;
-    frame.classList.remove('is-playing-video');
-    button.hidden = true;
-  });
-  button.addEventListener('click', () => {
-    userPaused = !video.paused;
-    if (userPaused) video.pause();
-    else play();
-  });
-  reduce.addEventListener('change', update);
-  document.addEventListener('visibilitychange', update);
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      update();
-    }, { threshold: .25 }).observe(frame);
-  }
-  update();
 })();
