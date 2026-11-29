@@ -93,7 +93,15 @@
     });
   };
 
-  let swapTimer;
+  let swapTimer, advanceTimer;
+  let visible = false, userTouched = false;
+  const canRotate = () => visible && !userTouched && !document.hidden && !motionPreference.matches;
+  const advanceAfter = (delay) => {
+    clearTimeout(advanceTimer);
+    if (canRotate()) advanceTimer = setTimeout(() => {
+      if (canRotate()) activate((active + 1) % jacks.length, true);
+    }, delay);
+  };
   const stopPreview = () => {
     if (!video.hasAttribute('src')) return;
     video.classList.remove('is-visible');
@@ -103,15 +111,28 @@
   const playPreview = (jack) => {
     if (motionPreference.matches || document.hidden || !jack.dataset.motion || video.hasAttribute('src')) return;
     video.src = jack.dataset.motion;
-    video.play().catch(() => {});
+    advanceAfter(6500);
+    video.play().catch(() => {
+      if (video.getAttribute('src') !== jack.dataset.motion) return;
+      stopPreview();
+      advanceAfter(4200);
+    });
   };
-  video.addEventListener('playing', () => { video.classList.add('is-visible'); });
-  video.addEventListener('error', stopPreview);
+  video.addEventListener('playing', () => {
+    clearTimeout(advanceTimer);
+    video.classList.add('is-visible');
+  });
+  video.addEventListener('ended', () => advanceAfter(200));
+  video.addEventListener('waiting', () => advanceAfter(6500));
+  video.addEventListener('error', () => { stopPreview(); advanceAfter(4200); });
   motionPreference.addEventListener('change', () => { if (motionPreference.matches) stopPreview(); });
-  document.addEventListener('visibilitychange', () => { if (document.hidden) stopPreview(); });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) { clearTimeout(advanceTimer); stopPreview(); }
+    else if (canRotate()) activate(active, true);
+  });
   const activate = (i, preview = false) => {
     if (i === active && title.textContent === jacks[i].dataset.title) {
-      if (preview) playPreview(jacks[i]);
+      if (preview && (userTouched || canRotate())) { advanceAfter(4200); playPreview(jacks[i]); }
       return;
     }
     stopPreview();
@@ -129,15 +150,14 @@
       link.textContent = j.dataset.cta;
       if (kind) kind.textContent = j.dataset.kind || '';
       monitor.classList.remove('switching');
-      if (preview) playPreview(j);
+      if (preview && (userTouched || canRotate())) { advanceAfter(4200); playPreview(j); }
     }, reduce ? 0 : 160);
     cables[i].t = 0;
     if (reduce) draw(0);
   };
 
-  let userTouched = false;
   jacks.forEach((j, i) => {
-    const select = () => { userTouched = true; activate(i, true); };
+    const select = () => { userTouched = true; clearTimeout(advanceTimer); activate(i, true); };
     j.addEventListener('pointerenter', (event) => { if (event.pointerType !== 'touch') select(); });
     j.addEventListener('focus', select);
     if (!j.dataset.motion) return;
@@ -151,10 +171,7 @@
   activate(0);
 
   // Attract mode: cycle through the lines until someone touches the board.
-  let visible = false;
-  if (!reduce) {
-    setInterval(() => { if (visible && !userTouched && !document.hidden) activate((active + 1) % jacks.length); }, 4200);
-  }
+
 
   let raf = 0;
   const loop = (t) => { draw(t); raf = requestAnimationFrame(loop); };
@@ -163,10 +180,10 @@
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(([e]) => {
       visible = e.isIntersecting;
-      if (visible) start();
-      else { stop(); stopPreview(); }
+      if (visible) { start(); if (canRotate()) activate(active, true); }
+      else { clearTimeout(advanceTimer); stop(); stopPreview(); }
     }).observe(board);
-  } else { visible = true; start(); }
+  } else { visible = true; start(); if (canRotate()) activate(active, true); }
 
   const remeasure = () => { measure(); draw(performance.now()); };
   window.addEventListener('resize', remeasure);
