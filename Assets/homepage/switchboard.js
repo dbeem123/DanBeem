@@ -93,7 +93,7 @@
     });
   };
 
-  let swapTimer, advanceTimer;
+  let swapTimer, advanceTimer, selectedAt = performance.now();
   let visible = false, userTouched = false;
   const canRotate = () => visible && !userTouched && !document.hidden && !motionPreference.matches;
   const advanceAfter = (delay) => {
@@ -122,7 +122,7 @@
     clearTimeout(advanceTimer);
     video.classList.add('is-visible');
   });
-  video.addEventListener('ended', () => advanceAfter(200));
+  video.addEventListener('ended', () => advanceAfter(Math.max(200, 4200 - (performance.now() - selectedAt))));
   video.addEventListener('waiting', () => advanceAfter(6500));
   video.addEventListener('error', () => { stopPreview(); advanceAfter(4200); });
   motionPreference.addEventListener('change', () => { if (motionPreference.matches) stopPreview(); });
@@ -143,7 +143,7 @@
     monitor.classList.add('switching');
     clearTimeout(swapTimer);
     swapTimer = setTimeout(() => {
-      img.src = j.dataset.img;
+      selectedAt = performance.now(); img.src = j.dataset.img;
       title.textContent = j.dataset.title;
       desc.textContent = j.dataset.desc;
       link.href = j.getAttribute('href');
