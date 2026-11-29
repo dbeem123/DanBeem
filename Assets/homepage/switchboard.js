@@ -111,20 +111,15 @@
   const playPreview = (jack) => {
     if (motionPreference.matches || document.hidden || !jack.dataset.motion || video.hasAttribute('src')) return;
     video.src = jack.dataset.motion;
-    advanceAfter(6500);
     video.play().catch(() => {
       if (video.getAttribute('src') !== jack.dataset.motion) return;
       stopPreview();
-      advanceAfter(4200);
     });
   };
   video.addEventListener('playing', () => {
-    clearTimeout(advanceTimer);
     video.classList.add('is-visible');
   });
-  video.addEventListener('ended', () => advanceAfter(200));
-  video.addEventListener('waiting', () => advanceAfter(6500));
-  video.addEventListener('error', () => { stopPreview(); advanceAfter(4200); });
+  video.addEventListener('error', () => { stopPreview(); });
   motionPreference.addEventListener('change', () => { if (motionPreference.matches) stopPreview(); });
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) { clearTimeout(advanceTimer); stopPreview(); }
@@ -132,7 +127,7 @@
   });
   const activate = (i, preview = false) => {
     if (i === active && title.textContent === jacks[i].dataset.title) {
-      if (preview && (userTouched || canRotate())) { advanceAfter(4200); playPreview(jacks[i]); }
+      if (preview && (userTouched || canRotate())) { advanceAfter(5000); playPreview(jacks[i]); }
       return;
     }
     stopPreview();
@@ -143,14 +138,14 @@
     monitor.classList.add('switching');
     clearTimeout(swapTimer);
     swapTimer = setTimeout(() => {
-      img.src = j.dataset.img;
+    img.src = j.dataset.img;
       title.textContent = j.dataset.title;
       desc.textContent = j.dataset.desc;
       link.href = j.getAttribute('href');
       link.textContent = j.dataset.cta;
       if (kind) kind.textContent = j.dataset.kind || '';
       monitor.classList.remove('switching');
-      if (preview && (userTouched || canRotate())) { advanceAfter(4200); playPreview(j); }
+      if (preview && (userTouched || canRotate())) { advanceAfter(5000); playPreview(j); }
     }, reduce ? 0 : 160);
     cables[i].t = 0;
     if (reduce) draw(0);
