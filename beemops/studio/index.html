@@ -9,7 +9,7 @@
   <meta property="og:image" content="https://danbeem.xyz/Assets/beemops/og-beemops.jpg">
   <link rel="icon" type="image/webp" href="/Assets/beemops/web/beemops-favicon-v1.webp">
   <script>document.documentElement.classList.add('js')</script>
-  <link rel="stylesheet" href="/beemops/beemops-space.css">
+  <link rel="stylesheet" href="/beemops/beemops-space.css?v=2">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -33,7 +33,13 @@
       <p class="lede">Studio is the BeemOps place for image, music, document, and variation workflows. Requests stay bounded, backends stay visible, and finished artifacts do not become “ready” until they pass verification.</p>
       <div class="actions"><a class="btn btn-gold" href="https://studio.danbeem.xyz/create/">Open Studio</a><a class="btn btn-line" href="https://studio.danbeem.xyz/library/">Sign in</a></div>
     </div>
-    <figure class="sub-art"><img src="/Assets/beemops/web/beemops-character-studio-operator-v1.webp" alt="BeemOps operator in the creative studio" width="1280" height="720" fetchpriority="high"><span class="glint" aria-hidden="true"></span></figure>
+    <figure class="sub-art">
+      <div class="studio-motion-frame">
+        <img src="/Assets/beemops/web/beemops-character-studio-operator-v1.webp" alt="BeemOps operator in the creative studio" width="1280" height="720" fetchpriority="high">
+        <video class="hero-motion" data-src="/Assets/beemops/web/studio-console-5s.mp4" muted playsinline preload="none" aria-hidden="true"></video>
+        <button class="hero-motion-toggle" type="button" hidden>Play animation</button>
+      </div>
+    </figure>
   </section>
   <div class="notice"><strong>Private capability boundary:</strong> this public page explains the Studio. Actual generation requires an authorized interface and does not expose private prompts, files, or live jobs here.</div>
   <section class="features">
@@ -44,5 +50,6 @@
 </main>
 <footer class="shell foot"><span>BeemOps Studio, authorized local workflows</span><nav aria-label="Footer"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/">DanBeem.xyz</a></nav></footer>
 <script src="/beemops/beemops-fx.js" defer></script>
+<script src="/Assets/featured-motion.js" defer></script>
 </body>
 </html>

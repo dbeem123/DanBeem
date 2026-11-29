@@ -32,6 +32,11 @@
 .monitor-screen { position: relative; overflow: hidden; border-radius: 14px; aspect-ratio: 16 / 9; background: #021220; }
 .monitor-img { display: block; width: 100%; height: 100%; object-fit: cover; transform-origin: 60% 40%; transition: opacity .25s, filter .25s; }
 .monitor.switching .monitor-img { opacity: .1; filter: blur(4px) saturate(1.6); }
+.monitor-motion { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; pointer-events: none; }
+.monitor-motion.is-visible { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .monitor-motion { display: none; }
+}
 .monitor-scan { position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(180deg, rgba(255, 255, 255, .05) 0 1px, transparent 1px 4px); }
 .monitor-scan::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, .45)); }
 .monitor-text { padding: 16px 8px 0; }
