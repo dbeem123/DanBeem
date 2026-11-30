@@ -17,3 +17,16 @@
 .ft-visual th, .ft-visual td { overflow-wrap: anywhere; }
 .ft-visual input[type=range] { box-sizing: border-box; margin-inline: 0; }
 .ft-visual table { min-width: 0; table-layout: fixed; }
+.ft-snapshot { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 11rem),1fr)); gap: .65rem; }
+.ft-snapshot > div { display: grid; align-content: start; gap: .25rem; padding: .8rem; border: 1px solid #7775; border-radius: .65rem; }
+.ft-snapshot strong { font-size: 1.15rem; }
+.ft-snapshot span, #ft-coverage, .ft-events button span { font-size: .88rem; }
+.ft-layout { display: grid; grid-template-columns: minmax(0,1fr); gap: 1rem; }
+.ft-events ul { list-style: none; margin: .5rem 0; padding: 0; max-height: 19rem; overflow-y: auto; }
+.ft-events li + li { margin-top: .35rem; }
+.ft-events button { display: grid; width: 100%; text-align: start; gap: .1rem; padding: .55rem .7rem; border: 1px solid #7775; border-radius: .5rem; color: inherit; background: transparent; cursor: pointer; }
+.ft-events button[aria-current] { border-color: currentColor; background: #42847024; }
+.ft-events button:focus-visible, #ft-detail:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+@media (min-width: 800px) {
+  .ft-layout { grid-template-columns: minmax(13rem,1fr) minmax(0,2.2fr); }
+}

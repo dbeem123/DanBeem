@@ -10,8 +10,8 @@
   <script defer src="/Assets/shared.js"></script>
   <script defer src="/Assets/nursing-home-source-currency.js"></script>
   <link rel="stylesheet" href="/Assets/pbj-days.css?v=facility-timeline-1">
-  <link rel="stylesheet" href="/Assets/facility-timeline.css?v=1">
-  <script defer src="/Assets/facility-timeline.js?v=1"></script>
+  <link rel="stylesheet" href="/Assets/facility-timeline.css?v=2">
+  <script defer src="/Assets/facility-timeline.js?v=2"></script>
   <script defer src="/Assets/pbj-days.js?v=facility-timeline-1"></script>
   <script defer src="/Assets/nursing-home-staffing.js?v=20261118-days"></script>
   <script defer src="/Assets/nursing-home-administrators-of-record.js"></script>
@@ -664,6 +664,18 @@
         <p id="ft-status" role="status">Select a facility to see its timeline.</p>
         <label id="ft-year-label" hidden>Year <select id="ft-year"></select></label>
         <div id="ft-visual" class="ft-visual" hidden>
+          <div id="ft-snapshot" class="ft-snapshot"></div>
+          <p id="ft-coverage"></p>
+          <div class="ft-layout">
+          <section class="ft-events" aria-labelledby="ft-events-heading">
+            <h3 id="ft-events-heading">What happened</h3>
+            <label>Show <select id="ft-event-filter">
+              <option value="all">All events</option><option value="survey">Surveys</option>
+              <option value="admin">Administrators</option><option value="owner">Ownership</option>
+            </select></label>
+            <ul id="ft-event-list"></ul>
+          </section>
+          <div class="ft-chart">
           <div class="ft-axis" aria-hidden="true"><span>Jan</span><span>Apr</span><span>Jul</span><span>Oct</span><span>Dec</span></div>
           <strong>Daily nursing hours per resident</strong>
           <div id="ft-plot" class="ft-plot" aria-hidden="true"></div>
@@ -672,7 +684,9 @@
           <strong>Administrators of record</strong><div class="ft-lane" id="ft-admins"></div>
           <strong>Ownership changes reported to CMS</strong><div class="ft-lane" id="ft-owners"></div>
           <label>Explore a date <output id="ft-selected" for="ft-scrub"></output><input type="range" id="ft-scrub" min="0" step="1"></label>
-          <div id="ft-detail"></div>
+          </div>
+          </div>
+          <div id="ft-detail" tabindex="-1"></div>
         </div>
       </details>
       <details id="daily-staffing" class="ltcop-disclosure">
