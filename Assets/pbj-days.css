@@ -30,3 +30,9 @@
 .pbj-minimum-chart i { bottom:0; background:#26827d; }
 .pbj-minimum-chart b { border-top:2px solid #ac5723; }
 .pbj-minimum-chart .pbj-current-day { background:#e5c97780; outline:1px solid currentColor; z-index:1; }
+
+.pbj-day-summary { margin-block:1rem .5rem; padding:.8rem 1rem; border:1px solid var(--ltcop-border,#cbd5df); border-radius:.75rem; }
+.pbj-day-summary dl { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:.35rem .85rem; margin:.55rem 0 0; }
+.pbj-day-summary dd { margin:0; font-weight:700; font-variant-numeric:tabular-nums; }
+.pbj-chart-key { font-size:.85rem; }
+#pbj-play-progress { max-width:8rem; accent-color:#26827d; }
