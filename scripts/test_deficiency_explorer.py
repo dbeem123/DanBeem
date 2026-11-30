@@ -208,6 +208,21 @@ def verify_browser(source, channel):
         assert phone.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
         assert not errors, errors
         print("PASS phone restores the shared metric and drilldown without document overflow")
+        lookup = load_data("nursing_home_deficiency_map_ct.json")["facilities"]
+        town = "Canton"
+        matches = [row for row in source if lookup.get(row["ccn"], {}).get("municipality") == town]
+        phone.goto(PAGE + "?metric=facilities", wait_until="domcontentloaded")
+        phone.locator("#pivot-map-town option[value=Canton]").wait_for(state="attached")
+        assert phone.locator("#pivot-map path").count() == 169
+        mark = phone.locator("#pivot-map path").filter(has=phone.locator("title", has_text="Canton ·"))
+        assert int(mark.get_attribute("data-count")) == len({row["ccn"] for row in matches})
+        phone.locator("#pivot-map-town").select_option(town)
+        assert len(matches) == int(phone.locator("#pivot-detail-summary").inner_text().split()[0].replace(",", ""))
+        assert "selectedRow=Canton" in phone.url
+        phone.reload()
+        phone.locator("#pivot-details").wait_for()
+        assert phone.locator("#pivot-map-town").input_value() == town
+        print("PASS all 169 municipality shapes, mapped facility count, mobile selection, and shared drilldown")
         browser.close()
 
 

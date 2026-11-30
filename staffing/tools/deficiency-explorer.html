@@ -7,9 +7,9 @@
   <meta name="description" content="Explore Connecticut nursing home survey citations and compare cited homes by tag, year, location, ownership, management, spending and staffing.">
   <link rel="stylesheet" href="/Assets/shared.css">
   <link rel="stylesheet" href="/Assets/ltcop-dashboard.css">
-  <link rel="stylesheet" href="/Assets/deficiency-explorer.css">
+  <link rel="stylesheet" href="/Assets/deficiency-explorer.css?v=map1">
   <script defer src="/Assets/shared.js"></script>
-  <script defer src="/Assets/deficiency-explorer.js"></script>
+  <script defer src="/Assets/deficiency-explorer.js?v=map1"></script>
 </head>
 <body class="ltcop-dashboard">
   <a class="skipLink" href="#main-content">Skip to content</a>
@@ -19,7 +19,7 @@
         <span class="ltcop-logo brand-mark" aria-hidden="true">CT</span>
         <div>
           <div class="ltcop-suite-title">Nursing Home Staffing Transparency Tools</div>
-          <div class="ltcop-suite-subtitle">CT Long-Term Care Advocacy · independent research</div>
+          <div class="ltcop-suite-subtitle">CT Long-Term Care Advocacy Â· independent research</div>
         </div>
       </div>
       <a class="ltcop-official-link" href="https://portal.ct.gov/ltcop">Need an ombudsman? Official CT LTCOP site</a>
@@ -37,11 +37,16 @@
     <section class="deficiency-intro" aria-labelledby="deficiency-title">
       <p class="deficiency-kicker">Connecticut nursing home inspections</p>
       <h1 id="deficiency-title">Deficiency Explorer</h1>
+      <nav class="deficiency-starters" aria-label="Starting questions">
+        <a href="?tag=F-0689&amp;rows=municipality&amp;columns=year&amp;metric=facilities#pivot-map-title">Where was F689 cited?</a>
+        <a href="?rows=owner&amp;columns=tag&amp;metric=facilities#pivot-results-title">Which tags recur across an ownerâ€™s homes?</a>
+        <a href="?rows=manager&amp;columns=year&amp;metric=facilities#pivot-results-title">Compare management companies</a>
+      </nav>
       <p>Compare citations across Connecticut nursing homes. Choose what to count and how to group it, then select a number to see the records behind it.</p>
       <p class="deficiency-coverage" id="pivot-coverage"></p>
     </section>
 
-    <p id="pivot-load" role="status">Loading Connecticut citation records…</p>
+    <p id="pivot-load" role="status">Loading Connecticut citation recordsâ€¦</p>
 
     <div id="pivot-workspace" hidden>
       <section class="panel deficiency-controls" aria-labelledby="pivot-controls-title">
@@ -69,6 +74,16 @@
         <div id="pivot-slices" class="deficiency-actions" aria-label="Applied cell filters" hidden></div>
       </section>
 
+      <section class="panel deficiency-results" aria-labelledby="pivot-map-title">
+        <h2 id="pivot-map-title">Explore Connecticut by municipality</h2>
+        <p id="pivot-map-legend"></p>
+        <svg id="pivot-map" viewBox="0 0 760 400" role="group" aria-label="Connecticut municipality counts"></svg>
+        <p id="pivot-map-readout" aria-live="polite"></p>
+        <label>Open municipality records <select id="pivot-map-town"><option value="">Choose a municipality</option></select></label>
+        <p id="pivot-map-coverage"></p>
+        <details><summary>How facilities are mapped</summary><p>Locations use CMS facility coordinates and the site’s town boundaries. Where coordinates are unavailable, the lookup uses exact municipality names when supported. Conflicting locations are listed as unmapped unless corroborated. <a href="/data/nursing_home_deficiency_map_ct.json">See facility assignments and sources</a>.</p></details>
+      </section>
+
       <section class="panel deficiency-results" aria-labelledby="pivot-results-title">
         <div class="deficiency-heading">
           <h2 id="pivot-results-title">Results</h2>
@@ -83,6 +98,7 @@
           <input id="pivot-share-url" type="url" readonly>
         </div>
         <p id="pivot-feedback" role="status"></p>
+        <p id="pivot-print-context"></p>
         <p id="pivot-summary" role="status"></p>
         <div class="deficiency-scroll" id="pivot-table-wrap" tabindex="0" role="region" aria-label="Pivot results table">
           <table id="pivot-table"></table>

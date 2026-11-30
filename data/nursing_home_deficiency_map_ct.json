@@ -1,0 +1,1181 @@
+{
+  "schema_version": "1.0",
+  "sources": {
+    "cms_provider_info": "https://data.cms.gov/provider-data/dataset/4pq5-n9py",
+    "boundaries": "/data/ct_municipalities_169.geojson",
+    "facility_directory": "/api/v1/facilities.json"
+  },
+  "provider_info_filename": "NH_ProviderInfo_Oct2026.csv",
+  "provider_info_sha256": "ab70309ae6f0ee86b19fe9acb61a6d2953f970d3b09e80bb9b090e4b19ce35a2",
+  "provider_info_processing_dates": [
+    "2026-10-01"
+  ],
+  "method": "Current directory locations for mapping historical citations. Exact CCN and matching city label in the CMS extract. An unflagged CMS point must lie within a single map polygon, and a conflict with an exact municipality label requires independent corroboration. Where CMS has no unflagged point, an exact directory city-to-municipality name match is used.",
+  "facilities": {
+    "075001": {
+      "municipality": "Trumbull",
+      "match_method": "exact_directory_city",
+      "latitude": null,
+      "longitude": null
+    },
+    "075011": {
+      "municipality": "Windsor",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.8709,
+      "longitude": -72.659
+    },
+    "075017": {
+      "municipality": "North Haven",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.3471,
+      "longitude": -72.863
+    },
+    "075031": {
+      "municipality": "Danbury",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.4145,
+      "longitude": -73.449
+    },
+    "075034": {
+      "municipality": "Fairfield",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.1458,
+      "longitude": -73.266
+    },
+    "075044": {
+      "municipality": "Plainville",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.6857,
+      "longitude": -72.853
+    },
+    "075047": {
+      "municipality": "Shelton",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.3123,
+      "longitude": -73.091
+    },
+    "075057": {
+      "municipality": "Wallingford",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.4531,
+      "longitude": -72.846
+    },
+    "075060": {
+      "municipality": "Glastonbury",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.7165,
+      "longitude": -72.604
+    },
+    "075061": {
+      "municipality": "Stamford",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.0605,
+      "longitude": -73.514
+    },
+    "075063": {
+      "municipality": "Hartford",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.7333,
+      "longitude": -72.706
+    },
+    "075064": {
+      "municipality": "Milford",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.2118,
+      "longitude": -73.02
+    },
+    "075070": {
+      "municipality": "Old Saybrook",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.2992,
+      "longitude": -72.376
+    },
+    "075074": {
+      "municipality": "Danbury",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.397,
+      "longitude": -73.474
+    },
+    "075078": {
+      "municipality": "Killingly",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.8821,
+      "longitude": -71.874
+    },
+    "075079": {
+      "municipality": "Norwich",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.552,
+      "longitude": -72.103
+    },
+    "075084": {
+      "municipality": "Plainfield",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.679,
+      "longitude": -71.918
+    },
+    "075085": {
+      "municipality": "West Hartford",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.7859,
+      "longitude": -72.724
+    },
+    "075089": {
+      "municipality": "Middletown",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.5368,
+      "longitude": -72.655
+    },
+    "075105": {
+      "municipality": "Torrington",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.8104,
+      "longitude": -73.109
+    },
+    "075109": {
+      "municipality": "West Hartford",
+      "match_method": "exact_directory_city",
+      "latitude": null,
+      "longitude": null
+    },
+    "075111": {
+      "municipality": "Torrington",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.809,
+      "longitude": -73.128
+    },
+    "075113": {
+      "municipality": "Waterford",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.3942,
+      "longitude": -72.144
+    },
+    "075117": {
+      "municipality": "Greenwich",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.0595,
+      "longitude": -73.624
+    },
+    "075135": {
+      "municipality": "Wallingford",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.4596,
+      "longitude": -72.837
+    },
+    "075138": {
+      "municipality": "Bloomfield",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.8225,
+      "longitude": -72.713
+    },
+    "075144": {
+      "municipality": "Guilford",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.2856,
+      "longitude": -72.648
+    },
+    "075146": {
+      "municipality": "Middlebury",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.5379,
+      "longitude": -73.116
+    },
+    "075153": {
+      "municipality": "Stamford",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.1395,
+      "longitude": -73.561
+    },
+    "075158": {
+      "municipality": "Waterford",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.3486,
+      "longitude": -72.128
+    },
+    "075159": {
+      "municipality": "Norwalk",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.114,
+      "longitude": -73.422
+    },
+    "075163": {
+      "municipality": "Shelton",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.2822,
+      "longitude": -73.098
+    },
+    "075181": {
+      "municipality": "Watertown",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.577,
+      "longitude": -73.098
+    },
+    "075182": {
+      "municipality": "New Britain",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.6621,
+      "longitude": -72.785
+    },
+    "075183": {
+      "municipality": "Vernon",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.8586,
+      "longitude": -72.434
+    },
+    "075192": {
+      "municipality": "Meriden",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.5073,
+      "longitude": -72.778
+    },
+    "075195": {
+      "municipality": "Enfield",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.9862,
+      "longitude": -72.593
+    },
+    "075196": {
+      "municipality": "New London",
+      "match_method": "exact_directory_city",
+      "latitude": null,
+      "longitude": null
+    },
+    "075198": {
+      "municipality": "Bristol",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.6798,
+      "longitude": -72.903
+    },
+    "075200": {
+      "municipality": "Fairfield",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.144,
+      "longitude": -73.287
+    },
+    "075201": {
+      "municipality": "West Haven",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.2833,
+      "longitude": -72.969
+    },
+    "075202": {
+      "municipality": "North Canaan",
+      "match_method": "cms_point_corroborated",
+      "latitude": 42.0127,
+      "longitude": -73.332,
+      "corroboration_url": "https://portal.ct.gov/dss/-/media/departments-and-agencies/dss/medicaid-nursing-home-reimbursement/2024-annual-report---geer-nursing-and-rehab-center.pdf"
+    },
+    "075208": {
+      "municipality": "New Milford",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.584,
+      "longitude": -73.408
+    },
+    "075211": {
+      "municipality": "Rocky Hill",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.6647,
+      "longitude": -72.641
+    },
+    "075213": {
+      "municipality": "Milford",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.2171,
+      "longitude": -73.067
+    },
+    "075214": {
+      "municipality": "Portland",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.5789,
+      "longitude": -72.636
+    },
+    "075216": {
+      "municipality": "Simsbury",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.8855,
+      "longitude": -72.825
+    },
+    "075219": {
+      "municipality": "Waterbury",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.577,
+      "longitude": -73.081
+    },
+    "075221": {
+      "municipality": "Bristol",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.6754,
+      "longitude": -72.941
+    },
+    "075222": {
+      "municipality": "Cheshire",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.5179,
+      "longitude": -72.898
+    },
+    "075228": {
+      "municipality": "Hamden",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.3756,
+      "longitude": -72.921
+    },
+    "075230": {
+      "municipality": "Berlin",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.6296,
+      "longitude": -72.77
+    },
+    "075231": {
+      "municipality": "Colchester",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.5767,
+      "longitude": -72.333
+    },
+    "075232": {
+      "municipality": "East Hampton",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.5592,
+      "longitude": -72.554
+    },
+    "075235": {
+      "municipality": "Guilford",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.3114,
+      "longitude": -72.725
+    },
+    "075236": {
+      "municipality": "Salisbury",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.9901,
+      "longitude": -73.419
+    },
+    "075237": {
+      "municipality": "Windsor",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.8389,
+      "longitude": -72.667
+    },
+    "075240": {
+      "municipality": "Naugatuck",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.4703,
+      "longitude": -73.035
+    },
+    "075241": {
+      "municipality": "Southbury",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.461,
+      "longitude": -73.238
+    },
+    "075243": {
+      "municipality": "Brooklyn",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.7852,
+      "longitude": -71.95
+    },
+    "075244": {
+      "municipality": "Avon",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.7739,
+      "longitude": -72.862
+    },
+    "075246": {
+      "municipality": "Hamden",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.3975,
+      "longitude": -72.897
+    },
+    "075250": {
+      "municipality": "Hartford",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.7552,
+      "longitude": -72.71
+    },
+    "075252": {
+      "municipality": "Manchester",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.7595,
+      "longitude": -72.544
+    },
+    "075253": {
+      "municipality": "Colchester",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.5774,
+      "longitude": -72.332
+    },
+    "075257": {
+      "municipality": "East Hartford",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.7672,
+      "longitude": -72.645
+    },
+    "075258": {
+      "municipality": "Windham",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.7049,
+      "longitude": -72.163
+    },
+    "075261": {
+      "municipality": "Wallingford",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.4535,
+      "longitude": -72.8
+    },
+    "075263": {
+      "municipality": "Cromwell",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.6006,
+      "longitude": -72.646
+    },
+    "075264": {
+      "municipality": "Bloomfield",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.8229,
+      "longitude": -72.703
+    },
+    "075265": {
+      "municipality": "Cheshire",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.4668,
+      "longitude": -72.902
+    },
+    "075268": {
+      "municipality": "Hartford",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.7484,
+      "longitude": -72.698
+    },
+    "075270": {
+      "municipality": "Groton",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.3468,
+      "longitude": -72.042
+    },
+    "075271": {
+      "municipality": "Groton",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.3643,
+      "longitude": -71.974
+    },
+    "075272": {
+      "municipality": "Enfield",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.9722,
+      "longitude": -72.592
+    },
+    "075274": {
+      "municipality": "Danbury",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.4033,
+      "longitude": -73.443
+    },
+    "075275": {
+      "municipality": "New Haven",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.3104,
+      "longitude": -72.94
+    },
+    "075278": {
+      "municipality": "West Hartford",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.7668,
+      "longitude": -72.74
+    },
+    "075279": {
+      "municipality": "Windsor",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.8389,
+      "longitude": -72.667
+    },
+    "075286": {
+      "municipality": "Newington",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.6659,
+      "longitude": -72.739
+    },
+    "075288": {
+      "municipality": "Groton",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.3721,
+      "longitude": -72.082
+    },
+    "075290": {
+      "municipality": "Hamden",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.3469,
+      "longitude": -72.92
+    },
+    "075292": {
+      "municipality": "New Britain",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.7135,
+      "longitude": -72.772
+    },
+    "075293": {
+      "municipality": "Newington",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.6961,
+      "longitude": -72.716
+    },
+    "075294": {
+      "municipality": "East Haven",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.263,
+      "longitude": -72.864
+    },
+    "075295": {
+      "municipality": "Meriden",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.53,
+      "longitude": -72.796
+    },
+    "075296": {
+      "municipality": "Branford",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.2645,
+      "longitude": -72.846
+    },
+    "075299": {
+      "municipality": "Hartford",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.7679,
+      "longitude": -72.706
+    },
+    "075300": {
+      "municipality": "Shelton",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.3145,
+      "longitude": -73.114
+    },
+    "075301": {
+      "municipality": "Bloomfield",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.8308,
+      "longitude": -72.757
+    },
+    "075306": {
+      "municipality": "Cromwell",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.6008,
+      "longitude": -72.658
+    },
+    "075307": {
+      "municipality": "East Haddam",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.4844,
+      "longitude": -72.446
+    },
+    "075309": {
+      "municipality": "Greenwich",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.0581,
+      "longitude": -73.693
+    },
+    "075310": {
+      "municipality": "Plainfield",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.6816,
+      "longitude": -71.918
+    },
+    "075312": {
+      "municipality": "Middletown",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.5539,
+      "longitude": -72.677
+    },
+    "075313": {
+      "municipality": "Old Saybrook",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.3128,
+      "longitude": -72.363
+    },
+    "075314": {
+      "municipality": "Manchester",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.7596,
+      "longitude": -72.546
+    },
+    "075316": {
+      "municipality": "Glastonbury",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.7182,
+      "longitude": -72.566
+    },
+    "075317": {
+      "municipality": "Wilton",
+      "match_method": "exact_directory_city",
+      "latitude": null,
+      "longitude": null
+    },
+    "075318": {
+      "municipality": "Southbury",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.4877,
+      "longitude": -73.225
+    },
+    "075319": {
+      "municipality": "Torrington",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.8079,
+      "longitude": -73.141
+    },
+    "075320": {
+      "municipality": "Stamford",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.0496,
+      "longitude": -73.526
+    },
+    "075321": {
+      "municipality": "Windham",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.715,
+      "longitude": -72.187
+    },
+    "075322": {
+      "municipality": "Essex",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.336,
+      "longitude": -72.407
+    },
+    "075323": {
+      "municipality": "Fairfield",
+      "match_method": "exact_directory_city",
+      "latitude": null,
+      "longitude": null
+    },
+    "075324": {
+      "municipality": "Waterford",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.3275,
+      "longitude": -72.165
+    },
+    "075325": {
+      "municipality": "New Haven",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.3126,
+      "longitude": -72.891
+    },
+    "075326": {
+      "municipality": "Stafford",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.9776,
+      "longitude": -72.391
+    },
+    "075327": {
+      "municipality": "Stonington",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.3541,
+      "longitude": -71.964
+    },
+    "075329": {
+      "municipality": "Bristol",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.6781,
+      "longitude": -72.947
+    },
+    "075330": {
+      "municipality": "Fairfield",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.2239,
+      "longitude": -73.244
+    },
+    "075331": {
+      "municipality": "Woodbridge",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.342,
+      "longitude": -72.983
+    },
+    "075332": {
+      "municipality": "Torrington",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.8273,
+      "longitude": -73.079
+    },
+    "075333": {
+      "municipality": "Manchester",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.7698,
+      "longitude": -72.552
+    },
+    "075334": {
+      "municipality": "Vernon",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.8524,
+      "longitude": -72.477
+    },
+    "075335": {
+      "municipality": "New London",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.3611,
+      "longitude": -72.105
+    },
+    "075336": {
+      "municipality": "Southington",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.596,
+      "longitude": -72.876
+    },
+    "075337": {
+      "municipality": "Meriden",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.5253,
+      "longitude": -72.806
+    },
+    "075338": {
+      "municipality": "Simsbury",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.873,
+      "longitude": -72.812
+    },
+    "075339": {
+      "municipality": "Stratford",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.2482,
+      "longitude": -73.102
+    },
+    "075341": {
+      "municipality": "Stonington",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.3711,
+      "longitude": -71.951
+    },
+    "075343": {
+      "municipality": "New Britain",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.6621,
+      "longitude": -72.804
+    },
+    "075345": {
+      "municipality": "Meriden",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.5243,
+      "longitude": -72.752
+    },
+    "075347": {
+      "municipality": "Suffield",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.9859,
+      "longitude": -72.613
+    },
+    "075348": {
+      "municipality": "New Haven",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.3023,
+      "longitude": -72.939
+    },
+    "075349": {
+      "municipality": "Plymouth",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.6673,
+      "longitude": -73.058
+    },
+    "075350": {
+      "municipality": "Bristol",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.6815,
+      "longitude": -72.921
+    },
+    "075352": {
+      "municipality": "Meriden",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.5157,
+      "longitude": -72.755
+    },
+    "075354": {
+      "municipality": "Danbury",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.3849,
+      "longitude": -73.455
+    },
+    "075355": {
+      "municipality": "Newtown",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.3811,
+      "longitude": -73.268
+    },
+    "075356": {
+      "municipality": "Norwalk",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.1337,
+      "longitude": -73.414
+    },
+    "075358": {
+      "municipality": "Windsor Locks",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.926,
+      "longitude": -72.627
+    },
+    "075359": {
+      "municipality": "East Windsor",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.9248,
+      "longitude": -72.606
+    },
+    "075361": {
+      "municipality": "New Canaan",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.1286,
+      "longitude": -73.494
+    },
+    "075362": {
+      "municipality": "North Branford",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.3163,
+      "longitude": -72.751
+    },
+    "075365": {
+      "municipality": "Meriden",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.5274,
+      "longitude": -72.806
+    },
+    "075366": {
+      "municipality": "Hamden",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.392,
+      "longitude": -72.921
+    },
+    "075367": {
+      "municipality": "Granby",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.9657,
+      "longitude": -72.792
+    },
+    "075368": {
+      "municipality": "Shelton",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.2864,
+      "longitude": -73.096
+    },
+    "075371": {
+      "municipality": "Southbury",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.5042,
+      "longitude": -73.211
+    },
+    "075373": {
+      "municipality": "Waterbury",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.544,
+      "longitude": -72.977
+    },
+    "075374": {
+      "municipality": "New Britain",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.6755,
+      "longitude": -72.798
+    },
+    "075375": {
+      "municipality": "East Lyme",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.3191,
+      "longitude": -72.244
+    },
+    "075377": {
+      "municipality": "Milford",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.2317,
+      "longitude": -73.056
+    },
+    "075378": {
+      "municipality": "Southington",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.5725,
+      "longitude": -72.896
+    },
+    "075379": {
+      "municipality": "Sharon",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.8795,
+      "longitude": -73.48
+    },
+    "075380": {
+      "municipality": "Cromwell",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.6068,
+      "longitude": -72.712
+    },
+    "075381": {
+      "municipality": "Middletown",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.5553,
+      "longitude": -72.652
+    },
+    "075382": {
+      "municipality": "Tolland",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.8712,
+      "longitude": -72.414
+    },
+    "075383": {
+      "municipality": "Bloomfield",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.8333,
+      "longitude": -72.708
+    },
+    "075384": {
+      "municipality": "Marlborough",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.6503,
+      "longitude": -72.476
+    },
+    "075386": {
+      "municipality": "Seymour",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.401,
+      "longitude": -73.056
+    },
+    "075387": {
+      "municipality": "Norwalk",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.1426,
+      "longitude": -73.415
+    },
+    "075388": {
+      "municipality": "Avon",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.776,
+      "longitude": -72.86
+    },
+    "075389": {
+      "municipality": "East Haven",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.2923,
+      "longitude": -72.867
+    },
+    "075390": {
+      "municipality": "Naugatuck",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.4697,
+      "longitude": -73.032
+    },
+    "075393": {
+      "municipality": "Newington",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.6747,
+      "longitude": -72.733
+    },
+    "075394": {
+      "municipality": "Stamford",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.0932,
+      "longitude": -73.562
+    },
+    "075395": {
+      "municipality": "Ridgefield",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.3241,
+      "longitude": -73.475
+    },
+    "075396": {
+      "municipality": "Canton",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.8309,
+      "longitude": -72.92
+    },
+    "075397": {
+      "municipality": "New Haven",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.3091,
+      "longitude": -72.879
+    },
+    "075400": {
+      "municipality": "Bethel",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.4249,
+      "longitude": -73.4
+    },
+    "075402": {
+      "municipality": "Mansfield",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.7953,
+      "longitude": -72.248
+    },
+    "075403": {
+      "municipality": "West Haven",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.2607,
+      "longitude": -72.951
+    },
+    "075404": {
+      "municipality": "Trumbull",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.2365,
+      "longitude": -73.195
+    },
+    "075405": {
+      "municipality": "Madison",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.2871,
+      "longitude": -72.638
+    },
+    "075407": {
+      "municipality": "West Hartford",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.743,
+      "longitude": -72.776
+    },
+    "075408": {
+      "municipality": "New Haven",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.3265,
+      "longitude": -72.897
+    },
+    "075410": {
+      "municipality": "Chester",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.3998,
+      "longitude": -72.475
+    },
+    "075411": {
+      "municipality": "Putnam",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.9269,
+      "longitude": -71.856
+    },
+    "075412": {
+      "municipality": "Stratford",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.2482,
+      "longitude": -73.102
+    },
+    "075413": {
+      "municipality": "Bridgeport",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.2014,
+      "longitude": -73.203
+    },
+    "075414": {
+      "municipality": "Danbury",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.3953,
+      "longitude": -73.472
+    },
+    "075415": {
+      "municipality": "Bristol",
+      "match_method": "exact_directory_city",
+      "latitude": null,
+      "longitude": null
+    },
+    "075416": {
+      "municipality": "New Milford",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.5976,
+      "longitude": -73.401
+    },
+    "075418": {
+      "municipality": "Waterbury",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.5928,
+      "longitude": -73.027
+    },
+    "075419": {
+      "municipality": "Farmington",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.7225,
+      "longitude": -72.789
+    },
+    "075420": {
+      "municipality": "Southington",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.5921,
+      "longitude": -72.893
+    },
+    "075421": {
+      "municipality": "Stamford",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.0593,
+      "longitude": -73.564
+    },
+    "075423": {
+      "municipality": "Killingly",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.8093,
+      "longitude": -71.875
+    },
+    "075425": {
+      "municipality": "Windham",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.7173,
+      "longitude": -72.23
+    },
+    "075429": {
+      "municipality": "Redding",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.2632,
+      "longitude": -73.426
+    },
+    "075431": {
+      "municipality": "Durham",
+      "match_method": "exact_directory_city",
+      "latitude": null,
+      "longitude": null
+    },
+    "075432": {
+      "municipality": "Waterbury",
+      "match_method": "exact_directory_city",
+      "latitude": null,
+      "longitude": null
+    },
+    "075434": {
+      "municipality": "Orange",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.27,
+      "longitude": -72.998
+    },
+    "075436": {
+      "municipality": "East Windsor",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.9257,
+      "longitude": -72.618
+    },
+    "075437": {
+      "municipality": "Stonington",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.3755,
+      "longitude": -71.95
+    },
+    "075438": {
+      "municipality": "Montville",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.4925,
+      "longitude": -72.109
+    },
+    "075439": {
+      "municipality": "Meriden",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.5458,
+      "longitude": -72.796
+    },
+    "075440": {
+      "municipality": "Bridgeport",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.198,
+      "longitude": -73.219
+    },
+    "075441": {
+      "municipality": "Southbury",
+      "match_method": "exact_directory_city",
+      "latitude": null,
+      "longitude": null
+    },
+    "075442": {
+      "municipality": "Rocky Hill",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.6542,
+      "longitude": -72.643
+    },
+    "075443": {
+      "municipality": "Rocky Hill",
+      "match_method": "cms_point_in_polygon",
+      "latitude": 41.6529,
+      "longitude": -72.654
+    }
+  },
+  "unmapped": {
+    "075238": "CMS city label and point resolve to different municipalities.",
+    "075251": "No unflagged CMS point or exact municipal city label.",
+    "075351": "No unflagged CMS point or exact municipal city label.",
+    "075353": "CMS city label and point resolve to different municipalities."
+  }
+}
