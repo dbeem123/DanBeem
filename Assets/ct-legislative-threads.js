@@ -160,6 +160,14 @@
         el('div', { className: 'thread-year-label', text: yr }),
         el('ol', { className: 'thread-events' }, th.events.filter((e) => e.date.startsWith(yr)).map((e) => eventItem(e, lookup))),
       ])));
+    const latestDate = th.events.map(e => e.date).filter(date => date <= todayIso()).sort().at(-1);
+    if (latestDate) {
+      const items = [...timeline.querySelectorAll('.thread-event')];
+      const index = years.flatMap(year => th.events.filter(e => e.date.startsWith(year))).findLastIndex(e => e.date === latestDate);
+      const latest = items[index];
+      latest.classList.add('is-latest');
+      latest.querySelector('.thread-when').append(' · Latest recorded action');
+    }
     const watch = (th.watch || []).map((id) => ctx.tracker.bills_current.find((b) => b.id === id)).filter(Boolean);
     const live = ((ctx.session2027 && ctx.session2027.bills) || []).filter((b) => th.events.some((e) => e.ref === b.id) || (th.watch || []).includes(b.id));
     const continues = [

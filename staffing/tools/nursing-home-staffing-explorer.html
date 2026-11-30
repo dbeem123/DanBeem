@@ -9,8 +9,8 @@
   <link rel="stylesheet" href="/Assets/ltcop-dashboard.css?v=20260804-11d20">
   <script defer src="/Assets/shared.js"></script>
   <script defer src="/Assets/nursing-home-source-currency.js"></script>
-  <link rel="stylesheet" href="/Assets/pbj-days.css">
-  <script defer src="/Assets/pbj-days.js"></script>
+  <link rel="stylesheet" href="/Assets/pbj-days.css?v=playback">
+  <script defer src="/Assets/pbj-days.js?v=playback"></script>
   <script defer src="/Assets/nursing-home-staffing.js?v=20261118-days"></script>
   <script defer src="/Assets/nursing-home-administrators-of-record.js"></script>
   <script defer src="/Assets/nursing-home-management-of-record.js"></script>
@@ -670,6 +670,7 @@
             </div>
             <div class="pbj-actions"><button id="pbj-prev" type="button">Previous day</button>
               <button id="pbj-next" type="button">Next day</button>
+              <button id="pbj-play" type="button">Play 7 days</button>
               <a id="pbj-link">Link to this day</a>
               <button id="pbj-export" type="button">Download quarter CSV</button></div>
             <p id="pbj-census"></p>
@@ -678,7 +679,7 @@
               <th scope="col">Employee hours</th><th scope="col">Contract hours</th><th scope="col">Minutes per resident</th>
             </tr></thead><tbody id="pbj-rows"></tbody></table></div>
             <p class="microcopy">The workers column counts each person who reported positive hours in that position. A person can work in multiple roles. Daily figures do not identify workers, shifts, or how many people were present at one time. A dash means unavailable. CMS exclusions are labeled.</p>
-            <details><summary>Hours across this quarter</summary><p id="pbj-trend-label"></p><div id="pbj-bars"></div></details>
+            <details><summary>Hours across this quarter</summary><p id="pbj-trend-label"></p><div id="pbj-bars"></div><div id="pbj-minimum-trend"></div></details>
             <p id="pbj-sources" class="microcopy"></p>
           </div>
           <details id="pbj-support"><summary>Annual support services</summary><div id="pbj-annual"></div></details>

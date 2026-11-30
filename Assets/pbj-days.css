@@ -21,3 +21,12 @@
 .pbj-scroll tbody th[scope="row"] {position:sticky;left:0;background:white;max-width:14rem}
 #pbj-archive-label:not([hidden]) {display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
 #pbj-archive {max-width:100%;font:inherit}
+
+#pbj-bars .pbj-current-day { outline: 2px solid currentColor; outline-offset: -2px; }
+
+.pbj-minimum-chart { display:flex; height:6rem; margin:.75rem 0; }
+.pbj-minimum-chart span { position:relative; flex:1; min-width:0; }
+.pbj-minimum-chart i, .pbj-minimum-chart b { position:absolute; inset-inline:0; }
+.pbj-minimum-chart i { bottom:0; background:#26827d; }
+.pbj-minimum-chart b { border-top:2px solid #ac5723; }
+.pbj-minimum-chart .pbj-current-day { background:#e5c97780; outline:1px solid currentColor; z-index:1; }
