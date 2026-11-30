@@ -1,0 +1,19 @@
+.ft-visual { margin-top: 1rem; }
+.ft-axis { display: flex; justify-content: space-between; margin: .5rem 10px; font-size: .85rem; }
+.ft-lane, .ft-plot { position: relative; margin: 0 10px .65rem; border-bottom: 1px solid #7778; }
+.ft-plot { height: 9rem; background: linear-gradient(to top, #7771 1px, transparent 1px) 0 0 / 100% 25%; }
+.ft-plot i { position: absolute; bottom: 0; width: max(1px,.27%); background: #428470; }
+.ft-plot .ft-gap { background: #bd6037; }
+.ft-plot .ft-rule { height: 0; border-top: 2px dashed #8c6425; background: none; }
+.ft-lane { min-height: 2rem; }
+.ft-lane button { position: absolute; transform: translateX(-50%); color: #227a67; background: transparent; border: 0; padding: 0; min-width: 18px; min-height: 30px; cursor: pointer; }
+.ft-lane button:focus-visible { outline: 2px solid currentColor; z-index: 1; }
+.ft-period { position: absolute; top: 12px; height: 9px; background: #5e977866; border-radius: 5px; }
+.ft-visual input[type=range] { display: block; width: 100%; }
+.ft-visual th, .ft-visual td { padding: .25rem .4rem; text-align: left; }
+.ft-visual h3, .ft-visual h4 { margin: .7rem 0 .3rem; }
+.ft-plot::after, .ft-lane::after { content: ""; position: absolute; inset: 0 auto 0 var(--ft-cursor, 0%); border-left: 1px solid currentColor; opacity: .55; pointer-events: none; }
+.ft-visual table { width: 100%; }
+.ft-visual th, .ft-visual td { overflow-wrap: anywhere; }
+.ft-visual input[type=range] { box-sizing: border-box; margin-inline: 0; }
+.ft-visual table { min-width: 0; table-layout: fixed; }

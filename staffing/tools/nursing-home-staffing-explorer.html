@@ -9,8 +9,10 @@
   <link rel="stylesheet" href="/Assets/ltcop-dashboard.css?v=20260804-11d20">
   <script defer src="/Assets/shared.js"></script>
   <script defer src="/Assets/nursing-home-source-currency.js"></script>
-  <link rel="stylesheet" href="/Assets/pbj-days.css?v=playback">
-  <script defer src="/Assets/pbj-days.js?v=playback"></script>
+  <link rel="stylesheet" href="/Assets/pbj-days.css?v=facility-timeline-1">
+  <link rel="stylesheet" href="/Assets/facility-timeline.css?v=1">
+  <script defer src="/Assets/facility-timeline.js?v=1"></script>
+  <script defer src="/Assets/pbj-days.js?v=facility-timeline-1"></script>
   <script defer src="/Assets/nursing-home-staffing.js?v=20261118-days"></script>
   <script defer src="/Assets/nursing-home-administrators-of-record.js"></script>
   <script defer src="/Assets/nursing-home-management-of-record.js"></script>
@@ -568,6 +570,7 @@
           <a href="#screening-title"><strong>Screening indicators</strong></a>
           <a href="#ratings-title"><strong>Care Compare context</strong></a>
           <a href="#metrics-title"><strong>Current staffing</strong></a>
+          <a href="#facility-timeline"><strong>Facility timeline</strong></a>
           <a href="#daily-staffing"><strong>Daily staffing by position</strong></a>
           <a href="#survey-enforcement-title"><strong>Survey &amp; enforcement</strong></a>
           <a href="#historical-pbj-title"><strong>Historical PBJ</strong></a>
@@ -655,6 +658,23 @@
     </section>
 
     <section class="wrap" aria-labelledby="pbj-title">
+      <details id="facility-timeline" class="ltcop-disclosure">
+        <summary>Facility timeline</summary>
+        <p>See reported staffing, health survey deficiencies, administrators of record, and ownership changes on the same dates. The order of events alone cannot establish a connection.</p>
+        <p id="ft-status" role="status">Select a facility to see its timeline.</p>
+        <label id="ft-year-label" hidden>Year <select id="ft-year"></select></label>
+        <div id="ft-visual" class="ft-visual" hidden>
+          <div class="ft-axis" aria-hidden="true"><span>Jan</span><span>Apr</span><span>Jul</span><span>Oct</span><span>Dec</span></div>
+          <strong>Daily nursing hours per resident</strong>
+          <div id="ft-plot" class="ft-plot" aria-hidden="true"></div>
+          <p>Dashed line = CT daily comparison. Orange = below the comparison on the all-nursing screen. PBJ cannot verify shift coverage or compliance.</p>
+          <strong>Health surveys with citations</strong><div class="ft-lane" id="ft-surveys"></div>
+          <strong>Administrators of record</strong><div class="ft-lane" id="ft-admins"></div>
+          <strong>Ownership changes reported to CMS</strong><div class="ft-lane" id="ft-owners"></div>
+          <label>Explore a date <output id="ft-selected" for="ft-scrub"></output><input type="range" id="ft-scrub" min="0" step="1"></label>
+          <div id="ft-detail"></div>
+        </div>
+      </details>
       <details id="daily-staffing" class="ltcop-disclosure">
         <summary id="pbj-title"><span role="heading" aria-level="2">Daily staffing by position</span></summary>
         <div class="ltcop-disclosure-body">
@@ -671,6 +691,7 @@
             <div class="pbj-actions"><button id="pbj-prev" type="button">Previous day</button>
               <button id="pbj-next" type="button">Next day</button>
               <button id="pbj-play" type="button">Play 7 days</button>
+              <progress id="pbj-play-progress" max="7" value="1" aria-label="Days shown in playback" hidden></progress>
               <a id="pbj-link">Link to this day</a>
               <button id="pbj-export" type="button">Download quarter CSV</button></div>
             <p id="pbj-census"></p>

@@ -29,6 +29,7 @@
     clearInterval(playback);
     playback = null;
     get('play').textContent = 'Play 7 days';
+    get('play-progress').hidden = true;
   }
   function togglePlayback() {
     if (playback !== null) { stopPlayback(); return; }
@@ -38,6 +39,11 @@
     let step = 0;
     get('bars').closest('details').open = true;
     get('play').textContent = 'Pause playback';
+    const progress = get('play-progress');
+    const total = Math.min(7, Math.round((new Date(iso(dates.at(-1)) + 'T00:00:00Z') - start) / 86400000) + 1);
+    progress.max = total;
+    progress.value = 1;
+    progress.hidden = false;
     playback = setInterval(() => {
       const day = new Date(start.valueOf() + ++step * 86400000).toISOString().slice(0, 10);
       if (!panel.open || document.hidden || day > iso(dates.at(-1))) {
@@ -45,6 +51,7 @@
         return;
       }
       get('day').value = day;
+      progress.value = step + 1;
       render();
       if (step === 6 || get('next').disabled) stopPlayback();
     }, 1000);
@@ -179,7 +186,20 @@
     const values = new Map(minimumDays.map(d => [d[0], d[2]]));
     const selected = values.get(day);
     const rule = periods.find(p => p.from <= iso(day) && p.to >= iso(day));
-    const label = element('p', 'All nursing hours per resident day: ' + format(selected) + ' · CT daily comparison: ' + format(rule?.total));
+    const summary = element('div', '');
+    summary.className = 'pbj-day-summary';
+    const date = new Date(iso(day) + 'T00:00:00Z').toLocaleDateString('en-US', {
+      weekday:'long', month:'long', day:'numeric', year:'numeric', timeZone:'UTC'
+    });
+    summary.append(element('strong', date));
+    const measures = element('dl', '');
+    for (const [name,value] of [
+      ['Reported all-nursing hours per resident day', selected],
+      ['Connecticut daily comparison', rule?.total]
+    ]) measures.append(element('dt', name), element('dd', value == null ? 'Unavailable' : format(value)));
+    summary.append(measures);
+    const legend = element('p', 'Teal bars: reported hours · Rust line: daily comparison · Gold outline: selected day');
+    legend.className = 'pbj-chart-key';
     const chart = element('div', '');
     chart.className = 'pbj-minimum-chart';
     chart.setAttribute('aria-hidden', 'true');
@@ -202,7 +222,7 @@
     });
     const link = element('a', 'Daily minimums methodology and limitations');
     link.href = '/staffing/tools/nursing-home-daily-minimums.html';
-    target.replaceChildren(label, chart, link);
+    target.replaceChildren(summary, legend, chart, link);
   }
   function drawTrend(role) {
     const index = catalog.roles.findIndex(r => String(r.id) === role);
@@ -292,6 +312,7 @@
   openAnchor();
   window.DanBeemDailyStaffing = {selectFacility(facility) {
     dossier = home = facility;
+    window.DanBeemFacilityTimeline?.selectFacility(facility);
     get('archive').value = '';
     get('home').textContent = facility ? facility.name + ' · CCN ' + facility.ccn : '';
     openHome();
