@@ -45,7 +45,8 @@
     year: { name: "Survey year", get: citation => citation.date?.slice(0, 4) },
     severity: { name: "Scope and severity", get: citation => citation.severity },
     type: { name: "Inspection type", get: citation => citation.type },
-    town: { name: "Town", get: citation => facility(citation).city },
+    municipality: { name: "Mapped municipality", get: citation => locations[citation.ccn]?.municipality },
+    town: { name: "Postal town", get: citation => facility(citation).city },
     owner: { name: "Direct owner", get: citation => citation.owners || citation.owner },
     manager: { name: "Management company", get: citation => citation.manager },
     spending: { name: "Spending (expenses per resident day)", get: citation => citation.spending_band },
@@ -68,6 +69,73 @@
   let rowPage = 0;
   let columnPage = 0;
   let recordPage = 0;
+
+  let locations = {};
+  const townPaths = new Map();
+  function openMunicipality(town) {
+    if (!town) return;
+    state.rows = "municipality";
+    state.columns = "none";
+    clearSelection();
+    state.selection = {row: town, column: total};
+    render();
+    byId("details-title").focus();
+  }
+  async function loadMap() {
+    const urls = ["/data/ct_municipalities_169.geojson", "/data/nursing_home_deficiency_map_ct.json"];
+    const [boundaries, lookup] = await Promise.all(urls.map(async url => {
+      const response = await fetch(url);
+      if (!response.ok) throw new Error("Map source unavailable");
+      return response.json();
+    }));
+    locations = lookup.facilities;
+    const points = boundaries.features.flatMap(feature => feature.geometry.coordinates.flat());
+    const west = Math.min(...points.map(point => point[0]));
+    const north = Math.max(...points.map(point => point[1]));
+    const east = Math.max(...points.map(point => point[0]));
+    const south = Math.min(...points.map(point => point[1]));
+    const aspect = Math.cos((north + south) * Math.PI / 360);
+    const scale = Math.min(748 / ((east - west) * aspect), 388 / (north - south));
+    const x = lon => (6 + (lon - west) * aspect * scale).toFixed(2);
+    const y = lat => (6 + (north - lat) * scale).toFixed(2);
+    for (const feature of boundaries.features) {
+      const town = feature.properties.name;
+      const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      path.setAttribute("d", feature.geometry.coordinates.map(ring =>
+        ring.map(([lon, lat], index) => (index ? "L" : "M") + x(lon) + "," + y(lat)).join("") + "Z").join(""));
+      const title = document.createElementNS(path.namespaceURI, "title");
+      path.append(title);
+      path.addEventListener("pointerenter", () => { byId("map-readout").textContent = title.textContent; });
+      path.addEventListener("click", () => { if (path.dataset.count !== "0") openMunicipality(town); });
+      townPaths.set(town, path);
+      byId("map").append(path);
+    }
+    byId("map-town").addEventListener("change", event => openMunicipality(event.target.value));
+  }
+  function renderMap() {
+    const grouped = new Map();
+    let unmapped = 0;
+    for (const citation of model.records) {
+      const town = locations[citation.ccn]?.municipality;
+      if (townPaths.has(town)) addRecord(grouped, town, citation);
+      else unmapped++;
+    }
+    const metric = state.metric === "facilities" ? "distinct cited facilities" : "citations";
+    byId("map-legend").textContent = "Count of " + metric + " in the current view. Darker green indicates a higher count.";
+    const colors = ["#eff2ee", "#c3ddd1", "#8dc2ad", "#549d84", "#216b58", "#104938"];
+    for (const [town, path] of townPaths) {
+      const amount = measurement(grouped.get(town) || []);
+      path.dataset.count = String(amount);
+      path.style.fill = colors[amount === 0 ? 0 : amount === 1 ? 1 : amount < 6 ? 2 : amount < 16 ? 3 : amount < 51 ? 4 : 5];
+      path.firstChild.textContent = town + " · " + amount + " " + metric;
+    }
+    const names = [...grouped.keys()].sort(nameOrder.compare);
+    populateSelect(byId("map-town"), [["", "Choose a municipality"], ...names.map(name => [name, name + " (" + measurement(grouped.get(name)) + ")"])]);
+    if (state.rows === "municipality" && grouped.has(state.selection?.row)) byId("map-town").value = state.selection.row;
+    byId("map-readout").textContent = "Map scale: 0 · 1 · 2–5 · 6–15 · 16–50 · 51+. Select a shaded town to open its records.";
+    byId("map-coverage").textContent = (model.records.length - unmapped).toLocaleString() + " of " + model.records.length.toLocaleString() +
+      " matching citation records have a mapped municipality. Unmapped records remain in the pivot.";
+  }
 
   function facility(citation) {
     return data.facilities[citation.ccn] || {};
@@ -423,10 +491,12 @@
     if (selection && !getRecords(selection.row, selection.column).length) state.selection = null;
     updateControls();
     renderPivot();
+    renderMap();
     renderDetails();
     const url = viewUrl();
     if (sync && url.href !== location.href) history.replaceState(null, "", url);
     byId("share-url").value = url.href;
+    byId("print-context").textContent = "Printed view includes the displayed pages of the pivot and citation records. Reopen the complete view at " + url.href;
     byId("feedback").textContent = "";
   }
 
@@ -592,6 +662,7 @@
       const response = await fetch("/data/nursing_home_deficiency_pivot_ct.json");
       if (!response.ok) throw new Error("Citation dataset returned HTTP " + response.status);
       data = await response.json();
+      await loadMap();
       prepareControls();
       bindControls();
       displaySources();
