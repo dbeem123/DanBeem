@@ -13,7 +13,7 @@
   <link rel="icon" type="image/webp" href="/Assets/beemops/web/beemops-favicon-v1.webp">
   <link rel="preload" as="image" href="/Assets/beemops/web/beemops-character-home-transparent-v1.webp" fetchpriority="high">
   <script>document.documentElement.classList.add('js')</script>
-  <link rel="stylesheet" href="/beemops/beemops-space.css">
+  <link rel="stylesheet" href="/beemops/beemops-space.css?v=landing-motion-1">
 </head>
 <body class="hub">
 <a class="skip" href="#main">Skip to content</a>
@@ -55,7 +55,7 @@
       <div class="halo" aria-hidden="true"></div>
       <canvas class="embers" aria-hidden="true"></canvas>
       <img class="hero-hero" src="/Assets/beemops/web/beemops-character-home-transparent-v1.webp" alt="BeemOps operator in mission-control armor" width="900" height="1125">
-      <p class="hero-note">Local tools, clear states, verified results</p>
+      <button class="landing-motion-toggle btn btn-line" type="button" hidden>Pause artwork motion</button><p class="hero-note">Local tools, clear states, verified results</p>
     </div>
   </section>
 
@@ -67,14 +67,14 @@
     <div class="crew-body" data-crew>
       <div class="dial" role="tablist" aria-label="BeemOps stations">
         <svg class="dial-ring" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="168" fill="none" stroke="#f4c65b" stroke-opacity=".3" stroke-dasharray="3 9"/><circle cx="200" cy="200" r="120" fill="none" stroke="#5fd3e6" stroke-opacity=".2"/><circle class="dial-sweep" cx="200" cy="200" r="168" fill="none" stroke="#f4c65b" stroke-width="3" stroke-linecap="round" stroke-dasharray="70 1000"/></svg>
-        <img class="dial-core" src="/Assets/beemops/web/beemops-brand-orbital-warm-v1.webp" alt="" width="512" height="512">
+        <img class="dial-core" src="/Assets/beemops/web/beemops-brand-orbital-warm-v1.webp" alt="" width="512" height="512"><video class="landing-motion orb-motion" data-motion-src="/Assets/beemops/web/landing-orb.mp4" muted playsinline loop preload="none" aria-hidden="true"></video>
         <button class="station" role="tab" aria-selected="true" aria-controls="crew-panel" style="--a:-90deg" data-img="/Assets/beemops/web/beemops-character-studio-operator-v1.webp" data-alt="BeemOps operator in the creative studio" data-title="Create" data-text="Generate images, music, documents, and variations through bounded local workflows with the model and backend recorded." data-href="/beemops/studio/" data-cta="Visit the Studio"><span>Studio</span></button>
         <button class="station" role="tab" aria-selected="false" aria-controls="crew-panel" style="--a:0deg" data-img="/Assets/beemops/web/beemops-character-calendar-keeper-v1.webp" data-alt="BeemOps calendar keeper beside an orbital clock" data-title="Remember" data-text="Keep reminders, scheduled work, and project next actions visible without inventing a second source of truth." data-href="/beemops/calendar/" data-cta="Visit the Calendar"><span>Time</span></button>
         <button class="station" role="tab" aria-selected="false" aria-controls="crew-panel" style="--a:90deg" data-img="/Assets/beemops/web/beemops-character-media-librarian-v1.webp" data-alt="BeemOps reviewing a creative media library" data-title="Find" data-text="Review generated artifacts, their provenance, their status, and the evidence that says they are ready." data-href="/beemops/library/" data-cta="Visit the Library"><span>Library</span></button>
         <button class="station" role="tab" aria-selected="false" aria-controls="crew-panel" style="--a:180deg" data-img="/Assets/beemops/web/beemops-character-delivery-v1.webp" data-alt="BeemOps presenting a verified creative artifact" data-title="Deliver" data-text="Only the verified result is presented as ready: files, dimensions, duration and status are checked first." data-href="#how" data-cta="See how it works"><span>Delivery</span></button>
       </div>
       <article id="crew-panel" class="panel" role="tabpanel" aria-live="polite">
-        <div class="panel-frame"><img class="panel-img" src="/Assets/beemops/web/beemops-character-studio-operator-v1.webp" alt="BeemOps operator in the creative studio" width="1280" height="720" loading="lazy"></div>
+        <div class="panel-frame"><img class="panel-img" src="/Assets/beemops/web/beemops-character-studio-operator-v1.webp" alt="BeemOps operator in the creative studio" width="1280" height="720" loading="lazy"><video class="landing-motion panel-motion" data-motion-src="/Assets/beemops/web/studio-console-5s.mp4" muted playsinline loop preload="none" aria-hidden="true"></video></div>
         <h3 class="panel-title">Create</h3>
         <p class="panel-text">Generate images, music, documents, and variations through bounded local workflows with the model and backend recorded.</p>
         <a class="panel-link" href="/beemops/studio/">Visit the Studio</a>
@@ -94,7 +94,7 @@
           <li><span class="node"></span><h3>Deliver</h3><p>Only the verified result is presented as ready.</p></li>
         </ol>
       </div>
-      <figure class="how-art sub-art"><img src="/Assets/beemops/web/beemops-character-delivery-v1.webp" alt="BeemOps presenting a verified creative artifact" width="1280" height="960" loading="lazy"><span class="glint" aria-hidden="true"></span><span class="verified" aria-hidden="true">✓</span></figure>
+      <figure class="how-art sub-art"><img src="/Assets/beemops/web/beemops-character-delivery-v1.webp" alt="BeemOps presenting a verified creative artifact" width="1280" height="960" loading="lazy"><video class="landing-motion delivery-motion" data-motion-src="/Assets/beemops/web/landing-delivery.mp4" muted playsinline loop preload="none" aria-hidden="true"></video><span class="glint" aria-hidden="true"></span><span class="verified" aria-hidden="true">✓</span></figure>
     </div>
   </section>
 
@@ -107,5 +107,6 @@
 
 <footer class="shell foot"><span>BeemOps by Daniel Beem, personal local-first operations</span><nav aria-label="Footer"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/">DanBeem.xyz</a></nav></footer>
 <script src="/beemops/beemops-fx.js" defer></script>
+<script src="/beemops/landing-motion.js" defer></script>
 </body>
 </html>

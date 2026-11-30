@@ -205,3 +205,25 @@ h1, h2, h3 { font-family: var(--display); font-weight: 700; letter-spacing: -.04
 @keyframes kenburns { from { transform: scale(1.02); } to { transform: scale(1.12) translate(-2%, -1.5%); } }
 @keyframes glint { 0%, 55% { transform: translateX(-70%); } 100% { transform: translateX(70%); } }
 @keyframes recede { to { transform: translateY(-50px) scale(.94); opacity: .4; } }
+/* Motion sits over the existing posters and leaves the layout intact. */
+.panel-frame { position: relative; }
+.landing-motion { position: absolute; opacity: 0; pointer-events: none; transition: opacity .28s ease; }
+.landing-motion.is-playing { opacity: 1; }
+.orb-motion { inset: 30%; width: 40%; height: 40%; border-radius: 50%; object-fit: cover; }
+.panel-motion, .delivery-motion { inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.delivery-motion { border-radius: 28px; }
+.brand img { animation: landing-brand-glow 5s ease 2; }
+@keyframes landing-brand-glow {
+  50% { filter: drop-shadow(0 0 20px rgba(244, 198, 91, .55)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .landing-motion { display: none; }
+  .brand img { animation: none; }
+}
+
+.landing-motion-toggle { position: absolute; z-index: 3; bottom: 2.8rem; right: .75rem; font-size: .8rem; }
+.landing-motion-toggle[hidden] { display: none; }
+
+.orb-motion.is-playing { opacity: .24; mix-blend-mode: screen; }
+
+.hub .hero-stage { overflow: clip; }
