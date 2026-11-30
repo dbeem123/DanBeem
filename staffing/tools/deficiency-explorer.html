@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Connecticut Nursing Home Deficiency Explorer</title>
+  <meta name="description" content="Explore Connecticut nursing home survey citations and compare cited homes by tag, year, location, ownership, management, spending and staffing.">
+  <link rel="stylesheet" href="/Assets/shared.css">
+  <link rel="stylesheet" href="/Assets/ltcop-dashboard.css">
+  <link rel="stylesheet" href="/Assets/deficiency-explorer.css">
+  <script defer src="/Assets/shared.js"></script>
+  <script defer src="/Assets/deficiency-explorer.js"></script>
+</head>
+<body class="ltcop-dashboard">
+  <a class="skipLink" href="#main-content">Skip to content</a>
+  <header class="ltcop-masthead">
+    <div class="wrap ltcop-masthead-inner">
+      <div class="ltcop-brand">
+        <span class="ltcop-logo brand-mark" aria-hidden="true">CT</span>
+        <div>
+          <div class="ltcop-suite-title">Nursing Home Staffing Transparency Tools</div>
+          <div class="ltcop-suite-subtitle">CT Long-Term Care Advocacy · independent research</div>
+        </div>
+      </div>
+      <a class="ltcop-official-link" href="https://portal.ct.gov/ltcop">Need an ombudsman? Official CT LTCOP site</a>
+    </div>
+    <nav class="ltcop-suite-nav suite-menu" aria-label="Staffing suite navigation">
+      <div class="wrap">
+        <a class="suite-top" href="/staffing/">Tools home</a>
+        <a class="suite-top" href="/staffing/tools/nursing-home-inspections.html">Inspections</a>
+        <a class="suite-top" href="/staffing/tools/nursing-home-staffing-explorer.html">Facility Explorer</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content" class="wrap deficiency-explorer">
+    <section class="deficiency-intro" aria-labelledby="deficiency-title">
+      <p class="deficiency-kicker">Connecticut nursing home inspections</p>
+      <h1 id="deficiency-title">Deficiency Explorer</h1>
+      <p>Compare citations across Connecticut nursing homes. Choose what to count and how to group it, then select a number to see the records behind it.</p>
+      <p class="deficiency-coverage" id="pivot-coverage"></p>
+    </section>
+
+    <p id="pivot-load" role="status">Loading Connecticut citation records…</p>
+
+    <div id="pivot-workspace" hidden>
+      <section class="panel deficiency-controls" aria-labelledby="pivot-controls-title">
+        <div class="deficiency-heading">
+          <h2 id="pivot-controls-title">Build your view</h2>
+          <button type="button" class="deficiency-button" id="pivot-reset">Reset view</button>
+        </div>
+        <fieldset class="deficiency-fields">
+          <legend>Filter citations</legend>
+          <label>Deficiency tag<select id="pivot-tag"></select></label>
+          <label>Survey year<select id="pivot-year"></select></label>
+          <label>Scope and severity<select id="pivot-severity"></select></label>
+          <label>Inspection type<select id="pivot-type"></select></label>
+          <label>Survey basis<select id="pivot-trigger"></select></label>
+        </fieldset>
+        <fieldset class="deficiency-fields">
+          <legend>Arrange results</legend>
+          <label>Rows<select id="pivot-rows"></select></label>
+          <label>Columns<select id="pivot-columns"></select></label>
+          <label>Count<select id="pivot-metric">
+            <option value="citations">Citations</option>
+            <option value="facilities">Distinct cited facilities</option>
+          </select></label>
+        </fieldset>
+        <div id="pivot-slices" class="deficiency-actions" aria-label="Applied cell filters" hidden></div>
+      </section>
+
+      <section class="panel deficiency-results" aria-labelledby="pivot-results-title">
+        <div class="deficiency-heading">
+          <h2 id="pivot-results-title">Results</h2>
+          <div class="deficiency-actions">
+            <button type="button" class="deficiency-button" id="pivot-copy">Copy view link</button>
+            <button type="button" class="deficiency-button" id="pivot-export">Export pivot CSV</button>
+            <button type="button" class="deficiency-button" id="pivot-print">Print view</button>
+          </div>
+        </div>
+        <div class="deficiency-share" id="pivot-share" hidden>
+          <label for="pivot-share-url">View link</label>
+          <input id="pivot-share-url" type="url" readonly>
+        </div>
+        <p id="pivot-feedback" role="status"></p>
+        <p id="pivot-summary" role="status"></p>
+        <div class="deficiency-scroll" id="pivot-table-wrap" tabindex="0" role="region" aria-label="Pivot results table">
+          <table id="pivot-table"></table>
+        </div>
+        <div id="pivot-pages" class="deficiency-pagination" hidden>
+          <button type="button" class="deficiency-button" id="pivot-back">Previous rows</button>
+          <span id="pivot-page-label"></span>
+          <button type="button" class="deficiency-button" id="pivot-next">Next rows</button>
+        </div>
+        <div id="pivot-column-pages" class="deficiency-pagination" hidden>
+          <button type="button" class="deficiency-button" id="pivot-column-back">Previous columns</button>
+          <span id="pivot-column-page-label"></span>
+          <button type="button" class="deficiency-button" id="pivot-column-next">Next columns</button>
+        </div>
+        <p class="deficiency-note">A facility can appear in more than one group. A citation can also appear under more than one direct owner. Each total counts the matching citations or facilities only once.</p>
+      </section>
+
+      <section class="panel deficiency-results deficiency-detail" id="pivot-details" aria-labelledby="pivot-details-title" hidden>
+        <div class="deficiency-heading">
+          <h2 id="pivot-details-title" tabindex="-1">Citation records</h2>
+          <div class="deficiency-actions">
+            <button type="button" class="deficiency-button" id="pivot-apply-cell">Filter to this group</button>
+            <button type="button" class="deficiency-button" id="pivot-export-records">Export citation CSV</button>
+            <button type="button" class="deficiency-button" id="pivot-close">Close records</button>
+          </div>
+        </div>
+        <p id="pivot-detail-summary" role="status"></p>
+        <div class="deficiency-scroll" tabindex="0" role="region" aria-label="Selected citation records">
+          <table id="pivot-records"></table>
+        </div>
+        <div id="pivot-record-pages" class="deficiency-pagination" hidden>
+          <button type="button" class="deficiency-button" id="pivot-record-back">Previous records</button>
+          <span id="pivot-record-page-label"></span>
+          <button type="button" class="deficiency-button" id="pivot-record-next">Next records</button>
+        </div>
+      </section>
+
+      <section class="panel deficiency-results" aria-labelledby="pivot-methods-title">
+        <h2 id="pivot-methods-title">Sources and interpretation</h2>
+        <p>The explorer covers citations in the published survey records. It does not measure the likelihood of a citation or establish why a deficiency occurred. Complaint and standard survey filters can overlap when a citation has both indicators.</p>
+        <div id="pivot-methods"></div>
+        <ul id="pivot-sources" class="deficiency-sources"></ul>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
