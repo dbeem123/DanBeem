@@ -100,11 +100,82 @@
       scrub.max = String((time(end) - time(start)) / dayMs);
       scrub.value = String((time([...days.keys()].sort().at(-1) || start) - time(start)) / dayMs);
       draw(start, end);
+      renderOverview(start, end);
       find('status').textContent = facility.name + ' · CCN ' + ccn;
       find('visual').hidden = false;
       detail();
     } catch {
       if (token === version) find('status').textContent = 'Staffing data for this year could not load. Try another year or reopen the timeline.';
+    }
+  }
+  function evaluated(row) {
+    return Number.isFinite(row.hprd) && Number.isFinite(row.flags) && !(row.flags & (512 | 1024));
+  }
+  function renderOverview(start, end) {
+    const usable = [...days.values()].filter(row => Number.isFinite(row.hprd) && !(row.flags & 1024));
+    const screened = usable.filter(row => evaluated(row) && Number.isFinite(row.rule?.total));
+    const below = screened.filter(row => row.flags & 1).length;
+    const latest = [...surveyDates.keys()].sort().at(-1);
+    const snapshot = find('snapshot');
+    snapshot.replaceChildren();
+    for (const [label, value] of [
+      ['Average daily nursing hours per resident', usable.length ? fmt(usable.reduce((sum, row) => sum + row.hprd, 0) / usable.length) : 'Unavailable'],
+      ['Days below CT comparison', screened.length ? below + ' of ' + screened.length + ' evaluated' : 'No days evaluated'],
+      ['Latest health survey with citations', latest || 'None shown']
+    ]) {
+      const card = make('div', '');
+      card.append(make('strong', value), make('span', label));
+      snapshot.append(card);
+    }
+    const available = [...days.keys()].sort();
+    find('coverage').textContent = available.length
+      ? 'PBJ reports shown from ' + available[0] + ' to ' + available.at(-1) + ' (' + available.length + ' days with records). Blank dates have no report in this view.'
+      : 'No PBJ staffing reports are available for this year.';
+    renderEvents(start, end);
+  }
+  function renderEvents(start, end) {
+    const events = [];
+    for (const [day, items] of surveyDates) {
+      const severity = [...new Set(items.map(row => row.scope_severity).filter(value => /^[A-L]$/.test(value)))].sort();
+      const range = severity.length > 1 ? severity[0] + '–' + severity.at(-1) : severity[0];
+      events.push(['survey', day, 'Health survey', items.length + ' ' +
+        (items.length === 1 ? 'deficiency' : 'deficiencies') + (range ? ' · Severity ' + range : '')]);
+    }
+    for (const row of ownership?.administrators_of_record || []) {
+      if (inRange(row.start, start, end)) events.push(['admin', row.start, 'Administrator recorded start', row.name]);
+      if (inRange(row.end, start, end)) events.push(['admin', row.end, 'Administrator recorded end', row.name]);
+    }
+    for (const row of ownership?.changes_of_ownership || []) {
+      if (inRange(row.effective_date, start, end)) events.push(['owner', row.effective_date, 'Ownership change', row.buyer_dba || row.buyer || row.type]);
+    }
+    const filter = find('event-filter').value;
+    const list = find('event-list');
+    list.replaceChildren();
+    for (const [kind, day, title, description] of events.sort((a, b) => b[1].localeCompare(a[1]))) {
+      if (filter !== 'all' && kind !== filter) continue;
+      const entry = make('li', '');
+      const button = make('button', '');
+      button.type = 'button';
+      button.dataset.date = day;
+      button.append(make('span', day), make('strong', title), make('span', description));
+      button.addEventListener('click', () => {
+        selectDate(day, start);
+        find('detail').focus();
+      });
+      entry.append(button);
+      list.append(entry);
+    }
+    if (!list.childElementCount) list.append(make('li', 'No matching events in this year.'));
+    markSelectedEvent();
+  }
+  function selectDate(day, start) {
+    find('scrub').value = String((time(day) - time(start)) / dayMs);
+    detail();
+  }
+  function markSelectedEvent() {
+    for (const button of find('event-list').querySelectorAll('button')) {
+      if (button.dataset.date === find('selected').textContent) button.setAttribute('aria-current', 'date');
+      else button.removeAttribute('aria-current');
     }
   }
   function draw(start, end) {
@@ -154,10 +225,7 @@
         mark.style.left = x(day) + '%';
         mark.title = day + ' · ' + label;
         mark.setAttribute('aria-label', mark.title);
-        mark.addEventListener('click', () => {
-          find('scrub').value = String((time(day) - time(start)) / dayMs);
-          detail();
-        });
+        mark.addEventListener('click', () => selectDate(day, start));
         lane.append(mark);
         count++;
       }
@@ -189,6 +257,7 @@
     const selected = date(time(year + '-01-01') + Number(find('scrub').value) * dayMs);
     find('scrub').setAttribute('aria-valuetext', selected);
     find('selected').textContent = selected;
+    markSelectedEvent();
     find('visual').style.setProperty('--ft-cursor', Number(find('scrub').value) /
       Number(find('scrub').max) * 100 + '%');
     const result = find('detail');
@@ -223,7 +292,11 @@
       result.append(make('h4', 'Nursing hours within 30 days of the survey'),
         make('p', start + ' to ' + end + ' · Limited to the selected year and available PBJ records.'));
     }
-    if (item || citations) result.append(staffingTable(start, end));
+    if (item || citations) {
+      const breakdown = make('details', '');
+      breakdown.append(make('summary', 'See staffing by role'), staffingTable(start, end));
+      result.append(breakdown);
+    }
     const sources = make('p', '');
     const ccn = encodeURIComponent(facility.ccn);
     if (inspections) sources.append(link('CMS inspection records', '/api/v1/facilities/' + ccn + '/inspections.json'), ' · ');
@@ -233,6 +306,10 @@
     result.append(sources);
   }
   find('year').addEventListener('change', loadYear);
+  find('event-filter').addEventListener('change', () => {
+    const year = find('year').value;
+    renderEvents(year + '-01-01', year + '-12-31');
+  });
   find('scrub').addEventListener('input', detail);
   panel.addEventListener('toggle', load);
   function openAnchor() { if (location.hash === '#facility-timeline') panel.open = true; }
