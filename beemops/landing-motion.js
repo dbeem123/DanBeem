@@ -17,7 +17,7 @@
   function update() {
     const enabled = !document.hidden && !reduce.matches && !paused;
     const heroSrc = enabled && visible.has(hero) && !heroFailed
-      ? '/Assets/beemops/web/landing-hero-idle.webp' : poster;
+      ? '/Assets/beemops/web/landing-hero-1mp.webp' : poster;
     if (hero.getAttribute('src') !== heroSrc) hero.src = heroSrc;
     toggle.hidden = reduce.matches;
     for (const video of videos) {
