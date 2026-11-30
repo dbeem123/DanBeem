@@ -216,7 +216,7 @@
     return fmt(v);
   }
 
-  function renderMetrics(m) {
+  function renderMetrics(m, previous) {
     var box = $('out-metrics');
     clear(box);
     m = m || {};
@@ -227,6 +227,10 @@
       card.appendChild(el('span', null, label(k.replace(/^statewide_median_/, 'CT median '))));
       var mk = 'statewide_median_' + k;
       if (mk in m) card.appendChild(el('span', 'rp-median', 'CT median ' + fmtMetric(k, m[mk])));
+      if (previous && k in previous && fmtMetric(k, m[k]) !== fmtMetric(k, previous[k])) {
+        card.classList.add('rp-changed');
+        card.appendChild(el('span', 'rp-change-note', 'Changed from previous facility'));
+      }
       box.appendChild(card);
     });
   }
@@ -448,6 +452,10 @@
   }
 
   function renderReport(rep, url) {
+    var prior = state.report;
+    var previous = prior && prior.subject?.ccn && rep.subject?.ccn
+      && prior.subject.ccn !== rep.subject.ccn && prior.report_type === rep.report_type
+      ? prior.metrics : null;
     state.report = rep; state.reportUrl = url;
     $('rp-output').hidden = false;
     $('out-compare').textContent = '';
@@ -462,7 +470,7 @@
       li.appendChild(document.createTextNode(s.text));
       return li;
     });
-    renderMetrics(rep.metrics);
+    renderMetrics(rep.metrics, previous);
     renderCharts(rep.charts || []);
     renderTables(rep.tables || []);
     renderFindings(rep.findings || []);
@@ -501,7 +509,13 @@
     Object.keys(b.metrics || {}).forEach(function (k) { if (keys.indexOf(k) < 0) keys.push(k); });
     keys.forEach(function (k) {
       var tr = el('tr');
-      tr.appendChild(el('td', null, label(k)));
+      var left = (a.metrics || {})[k], right = (b.metrics || {})[k];
+      var heading = el('td', null, label(k));
+      if (left != null && right != null && fmt(left) !== fmt(right)) {
+        tr.classList.add('rp-changed');
+        heading.appendChild(el('span', 'rp-change-note', 'Different'));
+      }
+      tr.appendChild(heading);
       tr.appendChild(el('td', 'num', fmt((a.metrics || {})[k])));
       tr.appendChild(el('td', 'num', fmt((b.metrics || {})[k])));
       tb.appendChild(tr);

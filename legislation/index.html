@@ -139,6 +139,11 @@
       .topic[hidden] { display:block !important; }
       .topic, .thread { break-inside:avoid; }
     }
+    .thread-event.is-latest { border-inline-start:4px solid #9c6529; background:#fff6e4; }
+    @media (prefers-reduced-motion:no-preference) {
+      .thread-event.is-latest { animation: latest-action-in .8s ease-out; }
+      @keyframes latest-action-in { from { background:#eed3a3; } }
+    }
   </style>
   <link rel="stylesheet" href="/Assets/staffing-layout.css">
   <script defer src="/Assets/staffing-layout.js"></script>

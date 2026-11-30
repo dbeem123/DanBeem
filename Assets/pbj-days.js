@@ -24,8 +24,36 @@
     if (bytes[0] !== 31 || bytes[1] !== 139) return JSON.parse(new TextDecoder().decode(buffer));
     return new Response(new Blob([buffer]).stream().pipeThrough(new DecompressionStream('gzip'))).json();
   }
+  let playback = null, minimumDays, minimumRules;
+  function stopPlayback() {
+    clearInterval(playback);
+    playback = null;
+    get('play').textContent = 'Play 7 days';
+  }
+  function togglePlayback() {
+    if (playback !== null) { stopPlayback(); return; }
+    if (!dataset || get('next').disabled) return;
+    const start = new Date(get('day').value + 'T00:00:00Z');
+    if (Number.isNaN(start.valueOf())) return;
+    let step = 0;
+    get('bars').closest('details').open = true;
+    get('play').textContent = 'Pause playback';
+    playback = setInterval(() => {
+      const day = new Date(start.valueOf() + ++step * 86400000).toISOString().slice(0, 10);
+      if (!panel.open || document.hidden || day > iso(dates.at(-1))) {
+        stopPlayback();
+        return;
+      }
+      get('day').value = day;
+      render();
+      if (step === 6 || get('next').disabled) stopPlayback();
+    }, 1000);
+  }
   function reset(message) {
+    stopPlayback();
     dataset = null;
+    minimumDays = minimumRules = null;
+    get('minimum-trend').replaceChildren();
     get('status').textContent = message;
     get('controls').hidden = true;
   }
@@ -71,6 +99,7 @@
       if (token !== generation) return;
       dataset = data;
       dates = Object.keys(data).sort();
+      loadMinimums(q, home.ccn, token);
       get('day').min = iso(dates[0]);
       get('day').max = iso(dates.at(-1));
       get('day').value = day && day >= get('day').min && day <= get('day').max ? day : get('day').max;
@@ -97,6 +126,7 @@
     get('status').textContent = record ? '' : 'No report for this date.';
     get('prev').disabled = !dates.some(d => d < day);
     get('next').disabled = !dates.some(d => d > day);
+    get('play').disabled = playback === null && get('next').disabled;
     get('census').textContent = record ? 'Resident census: ' + format(record[0]) + ' · Distinct workers across all roles: ' + format(record[1]) : '';
     const link = new URL(location.href);
     link.search = new URLSearchParams({ccn: home.ccn, day: get('day').value});
@@ -124,6 +154,55 @@
         .forEach(value => tr.append(element('td', format(value))));
     });
     drawTrend(role);
+    drawMinimumTrend(day);
+  }
+  async function loadMinimums(quarter, ccn, token) {
+    try {
+      const [rules, comparison] = await Promise.all([
+        read('/data/ct_staffing_minimum_rules.json'),
+        read('/data/ct_daily_minimums/' + quarter + '.json.gz', true)
+      ]);
+      if (token !== generation) return;
+      minimumDays = comparison.facilities[ccn]?.days;
+      minimumRules = rules.periods;
+      drawMinimumTrend(get('day').value.replaceAll('-', ''));
+    } catch {
+      // Older quarters may lack comparable minimums data.
+    }
+  }
+  function drawMinimumTrend(day) {
+    const target = get('minimum-trend');
+    if (!minimumDays?.length) return;
+    const periods = minimumRules.filter(p => p.from <= iso(dates.at(-1)) && p.to >= iso(dates[0]) && Number.isFinite(p.total));
+    if (!periods.length) return;
+    const max = Math.max(...periods.map(p => p.total), ...minimumDays.map(d => d[2] ?? 0));
+    const values = new Map(minimumDays.map(d => [d[0], d[2]]));
+    const selected = values.get(day);
+    const rule = periods.find(p => p.from <= iso(day) && p.to >= iso(day));
+    const label = element('p', 'All nursing hours per resident day: ' + format(selected) + ' · CT daily comparison: ' + format(rule?.total));
+    const chart = element('div', '');
+    chart.className = 'pbj-minimum-chart';
+    chart.setAttribute('aria-hidden', 'true');
+    dates.forEach(date => {
+      const column = element('span', '');
+      if (date === day) column.className = 'pbj-current-day';
+      const value = values.get(date);
+      if (value != null) {
+        const bar = element('i', '');
+        bar.style.height = (value / max * 100) + '%';
+        column.append(bar);
+      }
+      const period = periods.find(p => p.from <= iso(date) && p.to >= iso(date));
+      if (period) {
+        const line = element('b', '');
+        line.style.bottom = (period.total / max * 100) + '%';
+        column.append(line);
+      }
+      chart.append(column);
+    });
+    const link = element('a', 'Daily minimums methodology and limitations');
+    link.href = '/staffing/tools/nursing-home-daily-minimums.html';
+    target.replaceChildren(label, chart, link);
   }
   function drawTrend(role) {
     const index = catalog.roles.findIndex(r => String(r.id) === role);
@@ -138,6 +217,7 @@
     get('bars').replaceChildren(...values.map((v,i) => {
       const bar = element('span', '');
       bar.style.height = v == null ? '0' : Math.max(1, v * 100 / max) + '%';
+      bar.classList.toggle('pbj-current-day', iso(dates[i]) === get('day').value);
       bar.title = iso(dates[i]) + ': ' + format(v) + ' hours';
       return bar;
     }));
@@ -193,9 +273,12 @@
   get('support').addEventListener('toggle', annual);
   get('quarter').addEventListener('change', () => loadQuarter());
   get('role').addEventListener('change', render);
-  get('day').addEventListener('change', render);
+  get('play').addEventListener('click', togglePlayback);
+  get('day').addEventListener('change', () => { stopPlayback(); render(); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) stopPlayback(); });
   for (const [id, forward] of [['prev',false],['next',true]]) {
     get(id).addEventListener('click', () => {
+      stopPlayback();
       const current = get('day').value.replaceAll('-','');
       const next = forward ? dates.find(d => d > current) : dates.findLast(d => d < current);
       if (next) { get('day').value = iso(next); render(); }

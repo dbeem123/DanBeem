@@ -78,6 +78,12 @@
       .rp-table-wrap { overflow:visible; }
       .rp-finding { break-inside:avoid; }
     }
+    .rp-metric.rp-changed, .rp-changed td:first-child { box-shadow: inset 3px 0 #9c6529; }
+    .rp-change-note { display:block; font-size:.8em; }
+    @media (prefers-reduced-motion:no-preference) {
+      .rp-metric.rp-changed, .rp-changed td { animation: rp-highlight 1.7s ease-out; }
+      @keyframes rp-highlight { from { background-color:#f4dfb5; } }
+    }
   </style>
   <link rel="stylesheet" href="/Assets/suite-nav.css">
 </head>
