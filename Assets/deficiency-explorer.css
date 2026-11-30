@@ -1,0 +1,265 @@
+.deficiency-explorer {
+  display: grid;
+  gap: 20px;
+  padding-block: clamp(20px, 4vw, 48px);
+}
+
+.deficiency-explorer [hidden] {
+  display: none !important;
+}
+
+.deficiency-intro {
+  max-width: 850px;
+  display: grid;
+  gap: 10px;
+}
+
+.deficiency-intro h1 {
+  font-size: clamp(2.4rem, 6vw, 4.3rem);
+  letter-spacing: -.055em;
+  line-height: 1;
+  margin: 0;
+}
+
+.deficiency-intro p,
+.deficiency-explorer .panel p {
+  margin: 0;
+}
+
+.deficiency-kicker {
+  color: var(--ltcop-navy);
+  font-weight: 750;
+}
+
+.deficiency-coverage,
+.deficiency-note {
+  color: var(--ltcop-muted);
+  font-size: .9rem;
+}
+
+#pivot-workspace {
+  min-width: 0;
+  display: grid;
+  gap: 16px;
+}
+
+.deficiency-explorer .panel {
+  min-width: 0;
+  display: grid;
+  gap: 16px;
+  padding: clamp(14px, 2.5vw, 24px);
+}
+
+.deficiency-explorer h2 {
+  font-size: 1.3rem;
+  margin: 0;
+}
+
+.deficiency-heading,
+.deficiency-actions,
+.deficiency-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.deficiency-heading {
+  justify-content: space-between;
+}
+
+.deficiency-fields {
+  min-inline-size: 0;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+  gap: 12px;
+}
+
+.deficiency-fields legend {
+  padding: 0;
+  margin-bottom: 8px;
+  color: var(--ltcop-muted);
+  font-weight: 700;
+  font-size: .875rem;
+}
+
+.deficiency-fields label {
+  display: grid;
+  min-width: 0;
+  gap: 4px;
+  font-weight: 650;
+}
+
+.deficiency-fields select,
+.deficiency-share input,
+.deficiency-button {
+  font: inherit;
+  min-height: 42px;
+  border: 1px solid #acbfd6;
+  border-radius: 8px;
+  color: var(--ltcop-navy-deep);
+  background: #fff;
+  padding: 6px 10px;
+}
+
+.deficiency-fields select,
+.deficiency-share input {
+  width: 100%;
+}
+
+.deficiency-share {
+  max-width: 640px;
+}
+
+.deficiency-button {
+  cursor: pointer;
+  font-weight: 650;
+}
+
+.deficiency-button:hover,
+.deficiency-button[aria-pressed="true"] {
+  background: #eaf4ff;
+  border-color: #6484ae;
+}
+
+.deficiency-button:disabled {
+  opacity: .54;
+  cursor: default;
+}
+
+.deficiency-scroll {
+  min-width: 0;
+  overflow: auto;
+  max-height: 34rem;
+  border: 1px solid var(--ltcop-border);
+  border-radius: 10px;
+}
+
+body.ltcop-dashboard .deficiency-scroll table {
+  min-width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin: 0;
+}
+
+body.ltcop-dashboard .deficiency-scroll th,
+body.ltcop-dashboard .deficiency-scroll td {
+  text-align: left;
+  vertical-align: middle;
+  padding: 8px 11px;
+  line-height: 1.3;
+}
+
+.deficiency-scroll thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  color: var(--ltcop-navy-deep);
+  background: #eaf2fb;
+}
+
+#pivot-table thead th:first-child,
+#pivot-table tbody th {
+  position: sticky;
+  left: 0;
+}
+
+#pivot-table thead th:first-child {
+  z-index: 3;
+}
+
+#pivot-table tbody th {
+  z-index: 1;
+  width: 14rem;
+  min-width: 8rem;
+  background: #f6f9fd;
+}
+
+#pivot-table th,
+#pivot-records td {
+  overflow-wrap: anywhere;
+}
+
+#pivot-table th:not(:first-child) {
+  min-width: 78px;
+}
+
+body.ltcop-dashboard #pivot-table td {
+  text-align: right;
+}
+
+#pivot-table .deficiency-button {
+  min-height: 34px;
+  min-width: 42px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  padding-inline: 7px;
+}
+
+.deficiency-blank {
+  color: var(--ltcop-muted);
+}
+
+.deficiency-detail {
+  scroll-margin-top: 9rem;
+}
+
+#pivot-feedback:empty {
+  display: none;
+}
+
+.deficiency-pagination {
+  justify-content: flex-end;
+}
+
+.deficiency-sources {
+  margin: 0;
+  padding-inline-start: 1.3rem;
+}
+
+@media (max-width: 600px) {
+  .deficiency-heading {
+    align-items: flex-start;
+  }
+
+  .deficiency-pagination {
+    justify-content: flex-start;
+  }
+
+  #pivot-table tbody th {
+    width: 8rem;
+  }
+}
+
+#pivot-records small {
+  display: block;
+  margin-top: 4px;
+}
+
+#pivot-records td:nth-child(3) {
+  min-width: 12rem;
+}
+
+#pivot-records td:last-child {
+  min-width: 12rem;
+}
+
+#pivot-records dl {
+  margin-block: 8px;
+}
+
+#pivot-records dt {
+  font-weight: 650;
+}
+
+#pivot-records dd {
+  margin: 0 0 6px;
+}
+
+#pivot-methods {
+  display: grid;
+  gap: 6px;
+}

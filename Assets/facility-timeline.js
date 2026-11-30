@@ -281,8 +281,13 @@
     if (citations) {
       result.append(make('h4', 'Health survey deficiencies'));
       const list = make('ul', '');
-      for (const row of citations) list.append(make('li', row.tag + ' · Scope/severity ' +
-        (row.scope_severity || 'unavailable') + ' · ' + row.description));
+      for (const row of citations) {
+        const citation = make('li', row.tag + ' · Scope/severity ' +
+          (row.scope_severity || 'unavailable') + ' · ' + row.description + ' ');
+        citation.append(link('Explore ' + row.tag + ' statewide',
+          '/staffing/tools/deficiency-explorer.html?tag=' + encodeURIComponent(row.tag)));
+        list.append(citation);
+      }
       result.append(list);
     }
     let start = selected, end = selected;
