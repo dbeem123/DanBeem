@@ -45,6 +45,7 @@ SCAN_FILES = [
     "ct_ltcop_legislative_tracker.json", "ct_ltcop_legislative_threads.json",
     "ct_ltcop_bill_tracker_2026.json", "ct_ltcop_bill_tracker_2027.json",
     "ct_ltcop_act_reference.json", "ct_legislative_research_stats.json",
+    "ct_ltcop_proposals_2027.json", "testimony_by_proposal.json",
 ]
 SCAN_PAGE_GLOB = "legislation/**/*.html"
 

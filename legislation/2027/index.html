@@ -4,11 +4,12 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>2027 Long-Term Care Bill Tracker | CT Long-Term Care Advocacy</title>
-  <meta name="description" content="Status of each long-term care priority bill on the Long Term Care Ombudsman Program's published 2027 bill list, updated during the session, with a plain summary of each bill." />
+  <meta name="description" content="Independent research on Connecticut long-term care issues, historical testimony and verified bills tracked in the 2027 session." />
   <link rel="stylesheet" href="/Assets/shared.css">
   <link rel="stylesheet" href="/Assets/ltcop-dashboard.css">
   <script defer src="/Assets/shared.js"></script>
   <script defer src="/Assets/ct-session-tracker.js"></script>
+  <script defer src="/Assets/ct-proposals-2027.js"></script>
   <style>
     label { display:block; font-weight:800; margin-bottom:6px; }
     .hero .panel { display:grid; gap:12px; }
@@ -73,6 +74,45 @@
     .result-note { margin:4px 0 12px; }
     tbody th .act { display:block; margin-top:4px; font-size:12px; font-weight:800; color:#155e33; }
     .list-block + .list-block { margin-top:24px; }
+    .filter-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:12px; align-items:end; margin-bottom:12px; }
+    .proposal-brief { padding:0; margin-top:12px; }
+    .proposal-brief > summary { display:flex; flex-wrap:wrap; gap:6px 10px; align-items:center; padding:14px 16px; cursor:pointer; font-weight:800; }
+    .proposal-brief > summary:focus-visible { outline:3px solid var(--ltcop-navy); outline-offset:2px; }
+    .proposal-brief .brief-num { font-variant-numeric:tabular-nums; color:var(--ltcop-navy); min-width:2.2em; }
+    .proposal-brief .brief-title { flex:1 1 260px; }
+    .proposal-brief[hidden] { display:none; }
+    .brief-body { padding:0 16px 16px; }
+    .brief-block { margin-top:12px; padding-top:12px; border-top:1px solid var(--ltcop-border); }
+    .brief-block .fact-list { margin:6px 0 0; padding-left:20px; }
+    .brief-block .fact-list li { margin:5px 0; overflow-wrap:anywhere; }
+    .col-heading { margin:0 0 6px; font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:0.08em; color:var(--ltcop-muted); }
+    .src { font-size:12px; color:var(--ltcop-muted); }
+    .src a { color:var(--ltcop-muted); }
+    .tag { display:inline-block; margin:6px 6px 0 0; padding:2px 8px; border-radius:999px; border:1px solid #c9def4; font-size:12px; font-weight:700; text-decoration:none; }
+    .status-pill { display:inline-block; padding:3px 8px; border-radius:999px; font-size:12px; font-weight:800; white-space:nowrap; border:1px solid var(--ltcop-border); }
+    body.ltcop-dashboard .status-pill.pstatus-no_bill { color:var(--ltcop-muted); background:#f4f6f8; border-style:dashed; }
+    body.ltcop-dashboard .status-pill.pstatus-bill_filed, body.ltcop-dashboard .status-pill.pstatus-in_substitute { color:#173761; background:#eef4fb; border-color:#c9daef; }
+    body.ltcop-dashboard .status-pill.pstatus-enacted { color:#155e33; background:#edf7f1; border-color:#b9dec8; }
+    body.ltcop-dashboard .status-pill.cover-close { color:#155e33; background:#edf7f1; border-color:#b9dec8; }
+    body.ltcop-dashboard .status-pill.cover-related { background:var(--ltcop-warning); border-color:#f1d398; }
+    body.ltcop-dashboard .status-pill.cover-law_only, body.ltcop-dashboard .status-pill.cover-none { color:#6b4650; background:var(--ltcop-danger-soft); border-color:#f4b7bd; }
+    body.ltcop-dashboard .status-pill.fixture-pill { color:#fff; background:#8a1c2b; border-color:#8a1c2b; margin-right:6px; }
+    .fixture-banner { font-weight:800; }
+    .issue-summary { font-size:16px; line-height:1.55; max-width:88ch; }
+    body.ltcop-dashboard .status-pill.verify-needs_verification { color:#7a2b00; background:#fff1e6; border-color:#f0b98d; }
+    body.ltcop-dashboard .status-pill.outcome-enacted { color:#0b4f2e; background:#e6f4ec; border-color:#9fd1b4; margin-right:6px; }
+    body.ltcop-dashboard .status-pill.outcome-not_enacted { color:#5a4600; background:#fff8db; border-color:#e5cf7a; margin-right:6px; }
+    body.ltcop-dashboard .status-pill.outcome-background { color:#33415c; background:#eef1f6; border-color:#c3cbd9; margin-right:6px; }
+    body.ltcop-dashboard .issue-problem { font-size:1.02rem; }
+    body.ltcop-dashboard .status-pill.verify-verified_unofficial { color:#4b4f56; background:#f4f6f8; border-style:dashed; }
+    .verify-note { margin-top:4px; }
+    .tag.oq-verification { border-color:#f0b98d; }
+    .model-text { white-space:pre-wrap; max-height:480px; overflow:auto; padding:12px; background:#fff; border:1px solid var(--ltcop-border); border-radius:6px; font:13px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .bill-links { list-style:none; margin:6px 0 0; padding:0; display:grid; gap:6px; }
+    .link-row a { margin-right:2px; }
+    .proposals-table td .copy-btn { margin-top:6px; min-height:32px; padding:4px 10px; font-size:12px; }
+    .toast { position:fixed; left:50%; bottom:20px; transform:translateX(-50%); background:#173761; color:#fff; padding:8px 14px; border-radius:6px; font-weight:700; font-size:14px; opacity:0; transition:opacity .2s; pointer-events:none; z-index:500; }
+    .toast.show { opacity:1; }
     @media (max-width:760px) {
       .two-col { grid-template-columns:1fr; gap:4px; }
       .timeline li { grid-template-columns:1fr; gap:2px; }
@@ -146,16 +186,17 @@
     </nav>
   </header>
 
-  <main id="main-content" data-session-file="/data/ct_ltcop_bill_tracker_2027.json">
+  <main id="main-content" data-session-file="/data/ct_ltcop_bill_tracker_2027.json" data-fixture-file="/_dev/fixtures/ct_ltcop_bill_tracker_2027.test_fixture.json">
     <section class="hero wrap" aria-labelledby="st-title">
       <div class="panel">
         <div class="breadcrumb"><a href="/legislation/">Legislative Tracker</a> / 2027 session</div>
         <div class="pill" id="report-pill">2027 Session</div>
         <h1 id="st-title">2027 Long-Term Care Bill Tracker</h1>
-        <p>Where each long-term care priority bill on the Long Term Care Ombudsman Program's published 2027 bill list stands, with a plain summary of what the bill would do. Updated during the session; see <a href="/legislation/2026/">the completed 2026 tracker</a> for how a finished session looks.</p>
+        <p>Independent research on Connecticut long-term care issues, with plain-language summaries of verified bills as they are added. This is not an official program agenda or a statement of program positions; see <a href="/legislation/2026/">the completed 2026 tracker</a> for how a finished session looks.</p>
         <nav class="dossier-guide" aria-label="On this page">
           <a href="#summary-title">Session summary</a>
           <a href="#bills-title">Bills</a>
+          <a href="#proposals-title">2027 proposals</a>
           <a href="#enacted-title">Also enacted</a>
           <a href="#about-title">About this report</a>
         </nav>
@@ -195,6 +236,19 @@
         <p id="result-note" class="microcopy result-note" aria-live="polite"></p>
         <div id="bill-lists"></div>
         <div class="action-row"><button type="button" class="action-button secondary" id="download-csv">Download as CSV</button><button type="button" class="action-button secondary" id="print-page">Print or save as PDF</button></div>
+      </div>
+    </section>
+
+    <section class="wrap content-section" aria-labelledby="proposals-title" id="proposals-section">
+      <div class="panel">
+        <div class="sectionHeader">
+          <div>
+            <div class="eyebrow">Proposals Workspace</div>
+            <h2 id="proposals-title">2027 proposals to follow, before and after bills have numbers</h2>
+            <p class="subtle">Sixteen long-term care proposals, each with a stable link, a short brief, a deeper research view and a path to link verified bills. Issues without a bill stay on the <a href="/legislation/#tracker-title">watch list</a>; bills appear above only once filed and verified.</p>
+          </div>
+        </div>
+        <div id="proposals" aria-live="polite"><p class="empty">Loading proposals…</p></div>
       </div>
     </section>
 

@@ -48,6 +48,14 @@
   }
   const threadText = (id) => (byRef.get(id) || []).map((th) => `${th.title} ${th.summary}`).join(' ');
 
+  /* Proposals a bill carries (bills[].proposals), linked to /legislation/2027/#<id>. */
+  let proposals = new Map();
+  function proposalChips(b) {
+    const list = (b.proposals || []).filter((x) => proposals.has(x.id));
+    return list.length ? el('div', { className: 'part-of microcopy' }, [document.createTextNode('Proposals: '),
+      ...list.flatMap((x, i) => [i ? ' ' : '', el('a', { className: 'tag thread-chip', href: `/legislation/2027/#${x.id}`, text: `${proposals.get(x.id).number} ${proposals.get(x.id).title.split(',')[0]}` })])]) : '';
+  }
+
   function stageOf(data, id) { return (data.statuses.find((s) => s.id === id) || { stage: -1 }).stage; }
   function statusPill(data, id) {
     const st = data.statuses.find((s) => s.id === id) || { label: id };
@@ -119,7 +127,7 @@
       if (!rows.length) return null;
       const body = rows.map((b) => el('tr', {}, [
         el('th', { scope: 'row' }, [link(b.bill_status_url, b.bill), b.public_act ? el('span', { className: 'act', text: b.public_act }) : '']),
-        el('td', {}, [el('div', { text: b.summary }), el('span', { className: 'tag', text: b.committee }), partOf(b.id)]),
+        el('td', {}, [b.test_fixture ? el('span', { className: 'status-pill fixture-pill', text: 'TEST FIXTURE' }) : '', el('div', { text: b.summary }), el('span', { className: 'tag', text: b.committee }), partOf(b.id), proposalChips(b)]),
         el('td', {}, [statusPill(data, b.status)]),
         el('td', {}, [el('div', { text: b.latest_action }), b.latest_action_date ? el('div', { className: 'microcopy', text: niceDate(b.latest_action_date) }) : '']),
       ]));
@@ -175,13 +183,20 @@
   async function init() {
     const main = document.getElementById('main-content');
     let data;
+    /* On a local server only, ?fixture=1 loads the labeled test fixture named in data-fixture-file (2027 page only).
+       The fixture lives in /_dev/, which the published site does not include. Never real data. */
+    const local = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
+    const fixture = local && new URLSearchParams(location.search).get('fixture') === '1' && main.getAttribute('data-fixture-file');
     try {
-      data = await load(main.getAttribute('data-session-file'));
+      data = await load(fixture || main.getAttribute('data-session-file'));
+      if (fixture && !data.test_fixture) throw new Error('fixture file is not marked test_fixture');
     } catch (error) {
       document.getElementById('summary-note').replaceChildren(el('span', { className: 'notice error', text: `The tracker data could not be loaded (${error.message}).` }));
       return;
     }
     try { byRef = indexThreads(await load('/data/ct_ltcop_legislative_threads.json')); } catch (error) { console.error('Storylines failed to load', error); }
+    try { proposals = new Map((await load('/data/ct_ltcop_proposals_2027.json')).proposals.map((p) => [p.id, p])); } catch (error) { proposals = new Map(); }
+    if (fixture) document.getElementById('summary-note').before(el('p', { className: 'notice error fixture-banner', role: 'note', text: 'TEST FIXTURE MODE: these bills are test data, not General Assembly bills.' }));
     const fill = (id, opts) => opts.forEach(([v, t]) => document.getElementById(id).append(el('option', { value: v, text: t })));
     fill('f-list', data.lists.map((l) => [String(l.id), `${l.name}: ${l.description}`]));
     fill('f-status', data.statuses.filter((s) => data.bills.some((b) => b.status === s.id)).map((s) => [s.id, s.label]));

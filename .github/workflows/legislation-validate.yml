@@ -14,12 +14,17 @@ on:
       - 'data/ct_implementation.json'
       - 'data/ct_ltc_authorities.json'
       - 'data/ct_ltcop_*.json'
+      - 'data/testimony_by_proposal.json'
+      - '_dev/fixtures/**'
       - 'data/ct_legislative_research_stats.json'
       - 'legislation/**'
       - 'scripts/validate_ct_*.py'
       - 'scripts/test_ct_*.py'
       - 'scripts/export_public_policy.py'
       - 'scripts/build_ct_law_page.py'
+      - 'Assets/ct-legislative-*.js'
+      - 'Assets/ct-session-tracker.js'
+      - 'Assets/ct-proposals-2027.js'
   push:
     branches: [main]
     paths:
@@ -29,12 +34,17 @@ on:
       - 'data/ct_implementation.json'
       - 'data/ct_ltc_authorities.json'
       - 'data/ct_ltcop_*.json'
+      - 'data/testimony_by_proposal.json'
+      - '_dev/fixtures/**'
       - 'data/ct_legislative_research_stats.json'
       - 'legislation/**'
       - 'scripts/validate_ct_*.py'
       - 'scripts/test_ct_*.py'
       - 'scripts/export_public_policy.py'
       - 'scripts/build_ct_law_page.py'
+      - 'Assets/ct-legislative-*.js'
+      - 'Assets/ct-session-tracker.js'
+      - 'Assets/ct-proposals-2027.js'
 
 permissions:
   contents: read
@@ -61,8 +71,11 @@ jobs:
           python scripts/validate_ct_legislative_threads.py
           python scripts/validate_ct_session_tracker.py
           python scripts/validate_ct_policy.py
+          python scripts/validate_ct_proposals_2027.py
+          python scripts/validate_ct_testimony_by_proposal.py
       - name: Tests
         run: |
           python scripts/test_ct_legislative_tracker.py
           python scripts/test_ct_legislative_threads.py
           python scripts/test_ct_policy.py
+          python scripts/test_ct_proposals_2027.py

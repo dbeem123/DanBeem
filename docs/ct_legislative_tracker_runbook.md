@@ -93,3 +93,27 @@ Statuses during the session: `introduced`, `hearing`, `committee_passed`, `passe
 3. Set the next session in `session`.
 4. Start `legislation/2028/` by copying the 2027 page and data file. Reset the copied data file: set the 2028 session dates, set `report.label` to `Pre-session` with `final` false, and empty `bills` and `also_enacted`.
 5. Link the new page from `/legislation/`.
+
+## 2027 proposals workspace (`/legislation/2027/#proposals-title`)
+Data: `data/ct_ltcop_proposals_2027.json` (16 proposals, ids `p27-<n>-<m>`, deep link `/legislation/2027/#p27-6-3`). Script: `Assets/ct-proposals-2027.js`. Independent research: neutral questions from public sources, never Program positions.
+
+**Local-only files.** Two folders never reach danbeem.xyz. `_dev/` (committed) holds TEST fixtures; GitHub Pages (Jekyll) does not publish folders whose names start with an underscore, and the pages read fixtures only on a local server with `?fixture=1`. `_local-review/` (never committed; list it in `.git/info/exclude`) may hold a local extension script that the 2027 page loads only on localhost. `scripts/validate_ct_proposals_2027.py` fails if `_local-review/` is tracked or if any fixture sits under `data/`, and `scripts/test_ct_proposals_2027.py` fails if any 8-word run of local review wording appears in a public file (it runs only where those files exist).
+
+**Linking a verified bill.** Never before the bill is on cga.ct.gov.
+1. Add the bill to `data/ct_ltcop_bill_tracker_2027.json` as in the weekly steps above.
+2. Add `"proposals": [{"id": "p27-6-3", "relation": "whole"}]`. Relations: `whole`, `partial`, `substitute` (provisions moved into a substitute), `omnibus` (inside an omnibus or budget bill); add `"provisions": "sections 3-5"` when partial. One bill may carry several proposals; one proposal may have several bills.
+3. Optional fields the workspace shows: `versions` [{label, url, date}], `hearing` {date, url}, `testimony_url`, `olr_url`, `ofa_url` (leave out until published), `next_deadline` {date, what, source_url} (only confirmed deadlines), `action_history` [{date, action}] (append only), `last_verified`.
+4. Set the proposal's `status` (`bill_filed`, `in_substitute`, later `enacted` or `not_enacted`) and append a `history` entry. Never remove history.
+5. Run `python scripts/validate_ct_proposals_2027.py` and `python scripts/test_ct_proposals_2027.py`.
+
+**Weekly (after each LTCOP list or CGA update).** Run `python scripts/ct_proposals_weekly_check.py`. It flags status mismatches, entries not verified in 7 days, changes since the last commit (status, actions, links), and any shrinking history. Add `--check-links` on a machine with network access to test every https link. There is no live sync with the General Assembly; every change is made by hand from the official page.
+
+**Test fixtures.** `_dev/fixtures/ct_ltcop_bill_tracker_2027.test_fixture.json` (TEST bills) and `_dev/fixtures/testimony_by_proposal.test_fixture.json` (TEST past testimony) load only on a local server with `?fixture=1` and show a red TEST FIXTURE label. They are not published. Never copy them into `data/`; the validators refuse TEST entries there.
+
+**Testimony builder.** `/legislation/#testimony-builder` now starts from a 2027 proposal too (`/legislation/?start=proposal:p27-6-3#testimony-builder`), with setting, the speaker's own position (support, oppose, support with changes, informational), the speaker's own resident impact statement and ask, and written or two-minute oral output. A proposal with no verified bill produces a policy statement with no bill number. Nothing typed is stored or sent.
+
+**Five parts per section.** Every proposal needs a permanent id/link, a plain-language `summary` (120 words or fewer), `current_law`, `ct_history` (state "none found" as an entry when there is none), `reading` and `open_questions` (kinds: research, implementation, verification). Each law and history entry carries `verification`: `verified`, `verified_unofficial` (confirm on the official site) or `needs_verification`; the page shows a badge for the last two and the testimony builder adds "[needs verification]" inline.
+
+**Facts only.** The public file holds verified facts and neutral questions. Update current law, bill history, statuses, dates and links whenever they are verified; the weekly check reads only public data.
+
+**Past testimony.** `data/testimony_by_proposal.json` lists earlier public-hearing testimony by proposal id (`by_proposal`, all 16 keys, empty lists allowed). Each entry: `id`, `year`, `bill`, optional `bill_title` and `committee`, `author` and/or `organization`, `position_stated` (as stated in the testimony), `date`, `cga_url`, `verification` (`verified` or `needs_verification`), `verified_date`, optional `note`. Only verified entries with an https cga.ct.gov link are shown on the page ("Past testimony (public record)", separate from 2027 bills) and offered in the testimony builder as historical references. To load a research file kept outside the repo: `python scripts/import_testimony_by_proposal.py <file.json>` (dry run; accepts keys like `1.1` or `p27-1-1`; everything starts unverified unless marked verified with a cga.ct.gov link), add `--write`, open each link to confirm, then run `python scripts/validate_ct_testimony_by_proposal.py`.

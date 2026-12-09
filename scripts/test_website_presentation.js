@@ -431,7 +431,7 @@ async function main() {
 
     await visit('/legislation/');
     await page.locator('#topics .topic').first().waitFor();
-    assert.equal(await page.locator('#topics .topic').count(), 9);
+    assert.equal(await page.locator('#topics .topic').count(), 10);
     assert.ok(await page.locator('#past-bills tbody tr').count() >= 30);
     await page.locator('#past-outcome').selectOption('failed');
     assert.ok(await page.locator('#past-bills tbody tr').count() >= 5);
@@ -441,7 +441,7 @@ async function main() {
     console.log('PASS legislative tracker: topics, stats, filters, CSV');
 
     // Topic browser: one panel at a time, click and keyboard, deep links.
-    assert.equal(await page.locator('#topic-nav [role="tab"]').count(), 9);
+    assert.equal(await page.locator('#topic-nav [role="tab"]').count(), 10);
     assert.equal(await page.locator('#topics .topic:visible').count(), 1);
     await page.locator('#tab-discharge_rights').click();
     assert.equal(await page.locator('#tab-discharge_rights').getAttribute('aria-selected'), 'true');
@@ -502,9 +502,9 @@ async function main() {
     const storageBefore = await page.evaluate(() => JSON.stringify(Object.entries(localStorage)));
     await page.locator('#builder-start').selectOption('thread:staffing-floor');
     let draft = await page.locator('#builder-output').inputValue();
-    assert.match(draft, /^Storyline: Raising the staffing floor/);
+    assert.match(draft, /^Testimony of \[Your name, town and role\]\nRe: Policy statement: Raising the staffing floor/);
     assert.ok(draft.includes('[No published Long Term Care Ombudsman Program position is quoted for this topic.]'));
-    assert.match(draft, /Draft generated from danbeem\.xyz research data on .+\. Verify before submitting\.$/);
+    assert.match(draft, /Prepared with danbeem\.xyz research data on .+\. Verify every fact and citation before submitting\. Listing is not a position of the Long Term Care Ombudsman Program\.$/);
     const statBoxes = page.locator('#builder-stats input');
     for (let i = 0; i < await statBoxes.count(); i += 1) if (!(await statBoxes.nth(i).isDisabled())) await statBoxes.nth(i).check();
     assert.equal(await page.locator('#builder-stats input:checked').count(), 5);
@@ -513,7 +513,7 @@ async function main() {
     const dl = page.waitForEvent('download');
     await page.locator('#builder-download').click();
     const file = await dl;
-    assert.match(file.suggestedFilename(), /^testimony-draft-\d{4}-\d{2}-\d{2}\.txt$/);
+    assert.match(file.suggestedFilename(), /^testimony-written-\d{4}-\d{2}-\d{2}\.txt$/);
     assert.equal(await page.evaluate(() => JSON.stringify(Object.entries(localStorage))), storageBefore);
     console.log('PASS testimony builder: placeholder, five-stat cap, download, nothing stored');
 

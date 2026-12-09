@@ -136,6 +136,7 @@ def render(doc: dict) -> str:
     head = re.sub(r"<title>.*?</title>", "<title>Connecticut Long-Term Care Law, Word for Word | CT Long-Term Care Advocacy</title>", head, flags=re.S)
     head = re.sub(r'<meta name="description" content="[^"]*"', '<meta name="description" content="Connecticut nursing home and residential care home statutes and regulations, and the federal Ombudsman rule, quoted exactly from official copies with sources and dates."', head)
     head = head.replace('<script defer src="/Assets/ct-session-tracker.js"></script>', "")
+    head = head.replace('\n  <script defer src="/Assets/ct-proposals-2027.js"></script>', "")
     head = re.sub(r"\s*<style>.*?</style>", "", head, count=1, flags=re.S) + style
     body_start = tpl.index("<body")
     pre_main = tpl[body_start:tpl.index("<main")]

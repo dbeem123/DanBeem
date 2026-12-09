@@ -1,0 +1,3179 @@
+{
+ "schema_version": "ct-ltc-proposals-2027-1.0",
+ "last_updated": "2026-12-08",
+ "label": "Independent research workspace. Not a position of the Long Term Care Ombudsman Program.",
+ "disclaimer": "Independent research by the site author for following 2027 long-term care proposals. Not produced by, affiliated with or endorsed by the Connecticut Long Term Care Ombudsman Program or any State agency. A proposal listed here is a topic to follow, not a position.",
+ "method": {
+  "crosswalk_levels": [
+   {
+    "id": "close",
+    "label": "Close coverage",
+    "detail": "An existing storyline or watch item follows this same question."
+   },
+   {
+    "id": "related",
+    "label": "Related coverage",
+    "detail": "A topic, storyline event or act on the site touches the subject, but not this proposed change."
+   },
+   {
+    "id": "law_only",
+    "label": "Law reference only",
+    "detail": "Only the current-law page quotes the controlling text; nothing tracks the question."
+   },
+   {
+    "id": "none",
+    "label": "No coverage",
+    "detail": "Nothing on the site addresses the subject."
+   }
+  ],
+  "rechecked": "2026-12-08",
+  "note": "Rechecked against the live data files on the branch base (main at 1011549d). The earlier audit counted seven items without close coverage and nine with related coverage; this recheck separates law-page-only coverage."
+ },
+ "proposal_statuses": [
+  {
+   "id": "no_bill",
+   "label": "No bill identified",
+   "detail": "No verified 2027 bill yet. Never shown with a bill number."
+  },
+  {
+   "id": "bill_filed",
+   "label": "Bill filed",
+   "detail": "At least one verified 2027 bill carries this proposal."
+  },
+  {
+   "id": "in_substitute",
+   "label": "In a substitute or omnibus bill",
+   "detail": "Provisions moved into a substitute, another bill or an omnibus."
+  },
+  {
+   "id": "enacted",
+   "label": "Enacted",
+   "detail": "Signed into a public act (in whole or part)."
+  },
+  {
+   "id": "not_enacted",
+   "label": "Not enacted",
+   "detail": "Session ended without passage."
+  }
+ ],
+ "bill_relations": [
+  {
+   "id": "whole",
+   "label": "Carries the proposal"
+  },
+  {
+   "id": "partial",
+   "label": "Carries part of it"
+  },
+  {
+   "id": "substitute",
+   "label": "Moved into a substitute"
+  },
+  {
+   "id": "omnibus",
+   "label": "Inside an omnibus or budget bill"
+  }
+ ],
+ "settings": [
+  {
+   "id": "NH",
+   "label": "Nursing homes"
+  },
+  {
+   "id": "RCH",
+   "label": "Residential care homes"
+  },
+  {
+   "id": "MRC",
+   "label": "Assisted living (MRC/ALSA)"
+  }
+ ],
+ "areas": [
+  {
+   "id": 1,
+   "label": "Resident rights, transfer and discharge"
+  },
+  {
+   "id": 2,
+   "label": "Ownership, management and financial accountability"
+  },
+  {
+   "id": 3,
+   "label": "Resident and family experience as a quality measure"
+  },
+  {
+   "id": 4,
+   "label": "Staffing, workforce and resident safety"
+  },
+  {
+   "id": 5,
+   "label": "Residential care home safety"
+  },
+  {
+   "id": 6,
+   "label": "Dignity and living conditions"
+  },
+  {
+   "id": 7,
+   "label": "Oversight, early intervention and advocacy"
+  }
+ ],
+ "proposals": [
+  {
+   "id": "p27-1-1",
+   "number": "1.1",
+   "area": 1,
+   "settings": [
+    "NH",
+    "RCH"
+   ],
+   "title": "Uniform transfer and discharge protections across nursing homes and residential care homes",
+   "question": "Should nursing homes and residential care homes follow one set of transfer and discharge definitions, notice and appeal rules, using the federal nursing home standard as the frame?",
+   "affects": "Residents of Connecticut's 191 nursing homes and 95 residential care homes who face a transfer or discharge, their representatives, DPH hearing staff and the Ombudsman program, which receives discharge notices.",
+   "committees_recent": [
+    {
+     "name": "Aging",
+     "basis": "2025 HB 6771 (PA 25-16), which changed residential care home discharge notices",
+     "bill_id": "2025-hb6771"
+    }
+   ],
+   "topics": [
+    "discharge_rights",
+    "community_settings"
+   ],
+   "threads": [
+    "discharge-protections"
+   ],
+   "watch": [],
+   "stat_keys": [
+    "ltcop_discharge_complaints",
+    "ltcop_transfer_category",
+    "snf_count",
+    "rch_count"
+   ],
+   "crosswalk": {
+    "level": "close",
+    "note": "The Discharge and transfer protections storyline follows notice and appeal changes for both settings (PA 22-57, PA 22-58, PA 23-48, PA 25-16). No storyline item yet compares the two statutes side by side.",
+    "refs": [
+     {
+      "kind": "thread",
+      "ref": "discharge-protections"
+     },
+     {
+      "kind": "topic",
+      "ref": "discharge_rights"
+     },
+     {
+      "kind": "act",
+      "ref": "2025-hb6771"
+     },
+     {
+      "kind": "act",
+      "ref": "2023-hb5781"
+     },
+     {
+      "kind": "act",
+      "ref": "2022-hb5313"
+     },
+     {
+      "kind": "law",
+      "ref": "ct-cgs-19a-535-a"
+     },
+     {
+      "kind": "law",
+      "ref": "ct-cgs-19a-535a-b"
+     }
+    ]
+   },
+   "see_also": [
+    "p27-1-2"
+   ],
+   "current_law": [
+    {
+     "citation": "Conn. Gen. Stat. §19a-535(c)",
+     "plain": "Nursing homes: written notice with reasons, effective date, destination and appeal rights, with copies to the Ombudsman.",
+     "url": "/legislation/law/#ct-cgs-19a-535-c",
+     "authority_id": "ct-cgs-19a-535-c",
+     "basis": "Official copy saved 2026-11-12, quoted word for word on the law page",
+     "verification": "verified",
+     "official_url": "https://www.cga.ct.gov/2026/sup/chap_368v.htm#sec_19a-535",
+     "official_basis": "Official CGA 2026 Supplement text (includes 2025 acts), read 2026-12-08"
+    },
+    {
+     "citation": "Conn. Gen. Stat. §19a-535a(c)-(g), as amended by PA 25-16 §3",
+     "plain": "Residential care homes (from Oct. 1, 2025): at least 30 days' written notice naming the destination, with an attestation that it was sent to the Ombudsman portal the same day; written updates when information changes; discharge plan within 7 days; a hearing request within 10 days of the notice or of an updated location stays the move; hearing within 7 business days and a decision within 20 days after the record closes; emergency orders on sworn affidavit. No late-appeal good-cause provision was found.",
+     "url": "https://www.cga.ct.gov/2025/ACT/PA/PDF/2025PA-00016-R00HB-06771-PA.PDF",
+     "basis": "Public act text read 2026-12-08 (summarized)",
+     "verification": "verified",
+     "official_url": "https://www.cga.ct.gov/2026/sup/chap_368v.htm#sec_19a-535a",
+     "official_basis": "Official CGA 2026 Supplement text (includes 2025 acts), read 2026-12-08"
+    },
+    {
+     "citation": "Conn. Gen. Stat. §19a-535(g), as amended by PA 25-16 §7",
+     "plain": "Nursing homes must consider a resident's proximity to family and other support networks when helping find a placement (effective on passage, 2025).",
+     "url": "https://www.cga.ct.gov/2025/ACT/PA/PDF/2025PA-00016-R00HB-06771-PA.PDF",
+     "basis": "Public act text read 2026-12-08 (summarized)",
+     "verification": "verified",
+     "official_url": "https://www.cga.ct.gov/2026/sup/chap_368v.htm#sec_19a-535",
+     "official_basis": "Official CGA 2026 Supplement text (includes 2025 acts), read 2026-12-08"
+    }
+   ],
+   "federal": [
+    {
+     "citation": "42 CFR §483.15(c)",
+     "plain": "Federal nursing home rules: permitted grounds, written notice in a language the resident understands with a copy to the Ombudsman, generally 30 days ahead, and notice contents including appeal rights and Ombudsman contact. Residential care homes are not federally certified.",
+     "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title42-vol5/pdf/CFR-2025-title42-vol5-sec483-15.pdf",
+     "basis": "Official annual CFR edition (Oct. 1, 2025) on govinfo.gov, read 2026-12-08; eCFR returned an access-request page",
+     "verification": "verified",
+     "official_url": "https://www.govinfo.gov/content/pkg/CFR-2025-title42-vol5/pdf/CFR-2025-title42-vol5-sec483-15.pdf",
+     "official_basis": "Official annual CFR edition (Oct. 1, 2025) on govinfo.gov, read 2026-12-08; eCFR returned an access-request page"
+    }
+   ],
+   "ct_history": [
+    {
+     "ref": "2022-hb5313",
+     "text": "PA 22-57: electronic reporting of involuntary transfers and discharges to the Ombudsman portal for both settings.",
+     "verification": "verified",
+     "outcome": "enacted"
+    },
+    {
+     "ref": "2022-hb5500",
+     "text": "PA 22-58: residential care home discharge notices must list Ombudsman and Disability Rights Connecticut contacts.",
+     "verification": "verified",
+     "outcome": "enacted"
+    },
+    {
+     "ref": "2023-hb5781",
+     "text": "PA 23-48: same-day Ombudsman notice of nursing home involuntary transfers and discharges.",
+     "verification": "verified",
+     "outcome": "enacted"
+    },
+    {
+     "ref": "2025-hb6771",
+     "text": "PA 25-16 §3: residential care home notices must name the destination and attest to same-day portal submission; an updated destination opens a new 10-day appeal.",
+     "verification": "verified",
+     "outcome": "enacted"
+    },
+    {
+     "ref": null,
+     "url": "https://www.cga.ct.gov/asp/cgabillstatus/cgabillstatus.asp?selBillType=Bill&which_year=2025&bill_num=HB06972",
+     "text": "2025 HB 6972 (residential care home notices naming the destination and same-day Ombudsman portal submission): Aging Committee favorable, tabled for the House calendar; not enacted as a separate bill. Similar provisions were enacted in PA 25-16 §3.",
+     "verification": "verified",
+     "outcome": "not_enacted"
+    },
+    {
+     "ref": null,
+     "url": "https://www.cga.ct.gov/asp/cgabillstatus/cgabillstatus.asp?selBillType=Bill&which_year=2025&bill_num=HB06987",
+     "text": "2025 HB 6987 (closures and evacuations, including proximity to family in placement): Aging Committee favorable substitute, referred to Appropriations; not enacted as a separate bill. The proximity provision and the evacuation working group appear in PA 25-16.",
+     "verification": "verified",
+     "outcome": "not_enacted"
+    }
+   ],
+   "competing_views": [
+    {
+     "text": "State Long-Term Care Ombudsman (2025, HB 6972): supported the bill and asked that a residential care home notice not sent to the Ombudsman be invalid.",
+     "source_url": "https://www.cga.ct.gov/aspx/CGADisplayTestimonies/CGADisplayTestimony.aspx?bill=HB-06972&doc_year=2025"
+    },
+    {
+     "text": "Connecticut Legal Services (2025, HB 6972): residential care home residents have many fewer protections than nursing home residents; naming the destination and same-day notice matter given the short timeline.",
+     "source_url": "https://www.cga.ct.gov/aspx/CGADisplayTestimonies/CGADisplayTestimony.aspx?bill=HB-06972&doc_year=2025"
+    },
+    {
+     "text": "Connecticut Association of Residential Care Homes and an operator (2025, HB 6972): opposed, saying DPH had not fully implemented the 2022 forms required by §19a-535a and describing difficulty moving a resident who needed a higher level of care.",
+     "source_url": "https://www.cga.ct.gov/aspx/CGADisplayTestimonies/CGADisplayTestimony.aspx?bill=HB-06972&doc_year=2025"
+    },
+    {
+     "text": "Connecticut Association of Health Care Facilities (2025, HB 6987): called a proximity-to-family requirement unnecessary because §19a-535(e) already requires discharge plans to consider placement near relatives.",
+     "source_url": "https://www.cga.ct.gov/aspx/CGADisplayTestimonies/CGADisplayTestimony.aspx?bill=HB-06987&doc_year=2025"
+    }
+   ],
+   "reading": [
+    {
+     "title": "Law page: §19a-535 and §19a-535a, word for word",
+     "url": "/legislation/law/#conn-gen-stat-19a-535",
+     "why": "Exact current text for both settings, saved from the official chapter page.",
+     "official": true
+    },
+    {
+     "title": "Public Act 25-16 (text)",
+     "url": "https://www.cga.ct.gov/2025/ACT/PA/PDF/2025PA-00016-R00HB-06771-PA.PDF",
+     "why": "Section 3 is the current residential care home notice and appeal text; section 7 adds proximity to family for nursing homes.",
+     "official": true
+    },
+    {
+     "title": "OLR summary of PA 25-16",
+     "url": "https://prdext3.cga.ct.gov/2025/SUM/PDF/2025SUM00016-R02HB-06771-SUM.PDF",
+     "why": "Most recent change to residential care home notices and appeals (§3).",
+     "official": true
+    },
+    {
+     "title": "42 CFR §483.15 (Cornell LII copy)",
+     "url": "https://www.law.cornell.edu/cfr/text/42/483.15",
+     "why": "The federal nursing home standard the question asks about; not re-read in this pass.",
+     "official": false
+    },
+    {
+     "title": "PA 23-48 §§1-3 (nursing home notice, appeal and Ombudsman invalidation)",
+     "url": "https://www.cga.ct.gov/2023/act/pa/pdf/2023PA-00048-R00HB-05781-PA.pdf",
+     "why": "Nursing-home notices use 60-day appeal and 20-day stay-preserving request with good cause; same-day Ombudsman notice and invalidation are enacted.",
+     "official": true,
+     "source_type": "enacted act",
+     "pinpoint": "ss.1-3; PDF pp.1-4",
+     "date": "from passage",
+     "scope": "Opened supporting passage; not a clearance of every subsequent amendment."
+    }
+   ],
+   "status": "no_bill",
+   "bills": [],
+   "last_verified": "2026-12-08",
+   "history": [
+    {
+     "date": "2026-12-08",
+     "change": "Added to the 2027 workspace with crosswalk and source notes. No 2027 bill identified."
+    },
+    {
+     "date": "2026-12-08",
+     "change": "v2: added plain-language summary, open research questions and per-claim verification; applied primary-source checks."
+    },
+    {
+     "date": "2026-12-08",
+     "change": "v4 research pass: official CGA, govinfo CFR and CMS sources; earlier bills labeled enacted or not enacted; hearing testimony and competing views added; 2027 filing check."
+    },
+    {
+     "date": "2026-12-08",
+     "change": "v5 reconciliation with an independent evidence audit: signed-act pinpoints for PA 26-68 §§188, 446, 451 and PA 26-76 §§43-44; CMS guidance read from the official cms.gov package; audit sources imported with their scope; corrections to framing."
+    }
+   ],
+   "open_questions": [
+    {
+     "text": "Does any residential care home rule let a resident appeal after the ten-day window for good cause? None appears in PA 25-16 §3.",
+     "kind": "research"
+    },
+    {
+     "text": "How are departures labeled voluntary recorded, and are they reported anywhere?",
+     "kind": "research"
+    },
+    {
+     "text": "What happens to a residential care home resident's place during a temporary absence, such as a hospital stay? Not yet researched.",
+     "kind": "verification"
+    },
+    {
+     "text": "How many residential care home discharge appeals does DPH hear each year, and with what outcomes? (Not found.)",
+     "kind": "research"
+    },
+    {
+     "text": "Refresh the law page copy of §19a-535a to include PA 25-16.",
+     "kind": "verification"
+    }
+   ],
+   "summary": "Connecticut has two discharge laws: one for nursing homes (§19a-535) and one for residential care homes (§19a-535a). Public Act 25-16 added residential care home protections in 2025: the notice must name the destination and confirm same-day reporting to the Ombudsman, and residents get ten days to appeal (again after any change of destination) with the move stayed. This topic follows whether the two settings' rules should line up further.",
+   "filing_check": {
+    "text": "No 2027 bill verified. On 2026-12-08 the CGA bill status page returned \"Bill not found in Database\" for 2027 bills; the 2027 session convenes January 6, 2027.",
+    "checked": "2026-12-08",
+    "url": "https://www.cga.ct.gov/asp/cgabillstatus/cgabillstatus.asp?selBillType=Bill&which_year=2027&bill_num=HB05001"
+   },
+   "problem": "A resident who is told to leave a nursing home or residential care home is losing a home. The two settings follow different Connecticut laws with different notice, appeal and reporting rules, and residential care homes are not covered by the federal nursing home rules. Moves described as voluntary may not produce any notice at all."
+  },
+  {
+   "id": "p27-1-2",
+   "number": "1.2",
+   "area": 1,
+   "settings": [
+    "NH"
+   ],
+   "title": "Nursing home readmission and reserve-bed enforcement",
+   "question": "How is a nursing home's refusal to readmit a resident after a hospital stay or a favorable appeal enforced today, and should enforcement change?",
+   "affects": "Nursing home residents who are hospitalized or appeal a discharge, their families, DSS (which pays reserved-bed days and hears readmission appeals) and DPH.",
+   "committees_recent": [],
+   "topics": [
+    "discharge_rights"
+   ],
+   "threads": [
+    "discharge-protections"
+   ],
+   "watch": [],
+   "stat_keys": [
+    "ltcop_discharge_complaints",
+    "ltcop_transfer_category"
+   ],
+   "crosswalk": {
+    "level": "related",
+    "note": "The Discharge and transfer topic records the 2011 readmission and appeal law (PA 11-236) as background, and the law page quotes §19a-537 and §19a-537a. No storyline event or watch item follows readmission enforcement.",
+    "refs": [
+     {
+      "kind": "topic",
+      "ref": "discharge_rights"
+     },
+     {
+      "kind": "thread",
+      "ref": "discharge-protections"
+     },
+     {
+      "kind": "law",
+      "ref": "ct-cgs-19a-537-a"
+     },
+     {
+      "kind": "law",
+      "ref": "ct-cgs-19a-537a-intro"
+     }
+    ]
+   },
+   "see_also": [
+    "p27-1-1"
+   ],
+   "current_law": [
+    {
+     "citation": "Conn. Gen. Stat. §19a-537(e)",
+     "plain": "After a bed-hold period ends, readmission to the first available bed.",
+     "url": "/legislation/law/#ct-cgs-19a-537-e",
+     "authority_id": "ct-cgs-19a-537-e",
+     "basis": "Official copy saved 2026-11-12, quoted word for word on the law page",
+     "verification": "verified",
+     "official_url": "https://www.cga.ct.gov/current/pub/chap_368v.htm#sec_19a-537",
+     "official_basis": "Official CGA chapter page (statutes revised to Jan. 1, 2025), read 2026-12-08; not listed in the 2026 Supplement; not referenced in PA 26-68, 26-76 or 26-103 except as noted (other 2026 acts not cleared)"
+    },
+    {
+     "citation": "Conn. Gen. Stat. §19a-537(c)-(d)",
+     "plain": "A Medicaid resident's bed is reserved for at least 15 days during a hospital stay unless the hospital confirms the resident will not return; DSS pays the per diem rate for up to 7 days, and 8 more, only when the home documents a low vacancy rate and hospital contact, and up to 21 home-leave days.",
+     "url": "https://www.cga.ct.gov/current/pub/chap_368v.htm#sec_19a-537",
+     "basis": "Official CGA text (statutes revised to Jan. 1, 2025, which include 2024 acts), read 2026-12-08",
+     "verification": "verified"
+    },
+    {
+     "citation": "Conn. Gen. Stat. §19a-537(g)-(h)",
+     "plain": "A home with concerns about readmission must request a consultation within 24 hours of the hospital's notice and hold the bed while it runs (up to three business days). A home may refuse only if needs cannot be met, care is no longer needed, or safety would be endangered, and must give written notice with appeal rights; DSS holds a hearing within 15 days and may order readmission.",
+     "url": "https://www.cga.ct.gov/current/pub/chap_368v.htm#sec_19a-537",
+     "basis": "Official CGA text (statutes revised to Jan. 1, 2025, which include 2024 acts), read 2026-12-08",
+     "verification": "verified"
+    },
+    {
+     "citation": "Conn. Gen. Stat. §19a-537(i)",
+     "plain": "Existing rule, daily violations: Complaint to DSS after a refused readmission; each day may be a separate violation, except while a consultation or hearing is pending if the home acted in good faith.",
+     "url": "/legislation/law/#ct-cgs-19a-537-i",
+     "authority_id": "ct-cgs-19a-537-i",
+     "basis": "Official copy saved 2026-11-12, quoted word for word on the law page",
+     "verification": "verified",
+     "official_url": "https://www.cga.ct.gov/current/pub/chap_368v.htm#sec_19a-537",
+     "official_basis": "Official CGA chapter page (statutes revised to Jan. 1, 2025), read 2026-12-08; not listed in the 2026 Supplement; not referenced in PA 26-68, 26-76 or 26-103 except as noted (other 2026 acts not cleared)"
+    },
+    {
+     "citation": "Conn. Gen. Stat. §19a-537a(1)",
+     "plain": "Existing rule, penalty: DSS may impose a penalty of not more than $8,500 for each violation of §19a-537.",
+     "url": "/legislation/law/#ct-cgs-19a-537a-1",
+     "authority_id": "ct-cgs-19a-537a-1",
+     "basis": "Official copy saved 2026-11-12, quoted word for word on the law page",
+     "verification": "verified",
+     "official_url": "https://www.cga.ct.gov/current/pub/chap_368v.htm#sec_19a-537a",
+     "official_basis": "Official CGA chapter page (statutes revised to Jan. 1, 2025), read 2026-12-08; not listed in the 2026 Supplement; not referenced in PA 26-68, 26-76 or 26-103 except as noted (other 2026 acts not cleared)"
+    },
+    {
+     "citation": "Conn. Gen. Stat. §19a-537a(2)",
+     "plain": "Existing rule, reserve-payment recoupment: DSS shall recoup reserve-bed payments when the bed was given away, the resident was not expected back, first-available-bed or priority rules were broken, or records were missing.",
+     "url": "/legislation/law/#ct-cgs-19a-537a-2",
+     "authority_id": "ct-cgs-19a-537a-2",
+     "basis": "Official copy saved 2026-11-12, quoted word for word on the law page",
+     "verification": "verified",
+     "official_url": "https://www.cga.ct.gov/current/pub/chap_368v.htm#sec_19a-537a",
+     "official_basis": "Official CGA chapter page (statutes revised to Jan. 1, 2025), read 2026-12-08; not listed in the 2026 Supplement; not referenced in PA 26-68, 26-76 or 26-103 except as noted (other 2026 acts not cleared)"
+    },
+    {
+     "citation": "Conn. Gen. Stat. §19a-537a(4)",
+     "plain": "Existing rule, process: before a penalty or recoupment DSS gives notice; the home may request a hearing under chapter 54 within 15 days of the notice, and DSS stays the penalty or recoupment until the hearing outcome.",
+     "url": "https://www.cga.ct.gov/current/pub/chap_368v.htm#sec_19a-537a",
+     "basis": "Official CGA chapter page (statutes revised to Jan. 1, 2025), read 2026-12-08; not listed in the 2026 Supplement; not referenced in PA 26-68, 26-76 or 26-103 except as noted (other 2026 acts not cleared)",
+     "verification": "verified"
+    },
+    {
+     "citation": "PA 26-68 §188",
+     "plain": "Repeals and re-enacts §19a-537(a) (definitions of vacancy, nursing home and hospital) with one change: \"hospital for [mental illness] psychiatric disabilities\". No other change to §19a-537 or §19a-537a appears in the act.",
+     "url": "https://www.cga.ct.gov/2026/ACT/PA/PDF/2026PA-00068-R00SB-00001-PA.PDF#page=255",
+     "basis": "Signed act PDF, §188 read in full at printed pp. 255-256 of 745 on 2026-12-08; effective from passage",
+     "verification": "verified",
+     "official_url": "https://www.cga.ct.gov/2026/ACT/PA/PDF/2026PA-00068-R00SB-00001-PA.PDF",
+     "official_basis": "Official public act PDF, read 2026-12-08 (pp. 255-256 of 745)"
+    }
+   ],
+   "federal": [
+    {
+     "citation": "42 CFR §483.15(d)-(e)",
+     "plain": "Federal nursing home rules: written bed-hold notice before a hospital transfer or therapeutic leave, and a written policy letting a resident whose absence exceeds the state bed-hold period return to the previous room if available or the first available semi-private bed.",
+     "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title42-vol5/pdf/CFR-2025-title42-vol5-sec483-15.pdf",
+     "basis": "Official annual CFR edition (Oct. 1, 2025) on govinfo.gov, read 2026-12-08; eCFR returned an access-request page",
+     "verification": "verified",
+     "official_url": "https://www.govinfo.gov/content/pkg/CFR-2025-title42-vol5/pdf/CFR-2025-title42-vol5-sec483-15.pdf",
+     "official_basis": "Official annual CFR edition (Oct. 1, 2025) on govinfo.gov, read 2026-12-08; eCFR returned an access-request page"
+    }
+   ],
+   "ct_history": [
+    {
+     "ref": null,
+     "text": "PA 11-236 §2 (2011) built the current §19a-537 structure: bed reservation separate from conditional Medicaid payment, first-available-bed priority, consultation, refusal grounds and daily violations.",
+     "verification": "verified",
+     "outcome": "enacted",
+     "url": "https://www.cga.ct.gov/2011/act/pa/2011PA-00236-R00HB-06552-PA.htm"
+    },
+    {
+     "ref": null,
+     "url": "https://www.cga.ct.gov/2026/TOB/H/PDF/2026HB-05513-R01-HB.PDF",
+     "text": "2026 HB 5513 §3 proposed the same terminology change to §19a-537(a)(3) (committee bill, not enacted as a separate bill); the change was enacted through PA 26-68 §188.",
+     "verification": "verified",
+     "outcome": "not_enacted"
+    }
+   ],
+   "competing_views": [],
+   "reading": [
+    {
+     "title": "Law page: §19a-537 and §19a-537a",
+     "url": "/legislation/law/#conn-gen-stat-19a-537",
+     "why": "Exact current bed-reserve and readmission text.",
+     "official": true
+    },
+    {
+     "title": "Discharge and transfer topic",
+     "url": "/legislation/#topic-discharge_rights",
+     "why": "Complaint counts with periods, and the pre-2021 history.",
+     "official": true
+    },
+    {
+     "title": "42 CFR 483.15 (eCFR)",
+     "url": "https://www.ecfr.gov/current/title-42/section-483.15",
+     "why": "Return after a bed hold, expected-return discharge process, pending-appeal limitation and nonpayment definition are distinct.",
+     "official": true,
+     "source_type": "federal regulation",
+     "pinpoint": "483.15(c)(1)(i)(E), (c)(1)(ii), (d), (e)(1)",
+     "date": "current eCFR displayed through 2026-11-16",
+     "scope": "Opened supporting passage; not a clearance of every subsequent amendment."
+    }
+   ],
+   "status": "no_bill",
+   "bills": [],
+   "last_verified": "2026-12-08",
+   "history": [
+    {
+     "date": "2026-12-08",
+     "change": "Added to the 2027 workspace with crosswalk and source notes. No 2027 bill identified."
+    },
+    {
+     "date": "2026-12-08",
+     "change": "v2: added plain-language summary, open research questions and per-claim verification; applied primary-source checks."
+    },
+    {
+     "date": "2026-12-08",
+     "change": "v4 research pass: official CGA, govinfo CFR and CMS sources; earlier bills labeled enacted or not enacted; hearing testimony and competing views added; 2027 filing check."
+    },
+    {
+     "date": "2026-12-08",
+     "change": "v5 reconciliation with an independent evidence audit: signed-act pinpoints for PA 26-68 §§188, 446, 451 and PA 26-76 §§43-44; CMS guidance read from the official cms.gov package; audit sources imported with their scope; corrections to framing."
+    }
+   ],
+   "open_questions": [
+    {
+     "text": "How many readmission-refusal complaints and hearings does DSS handle, and how long do they take? (Not found.)",
+     "kind": "research"
+    },
+    {
+     "text": "How much has DSS assessed or recouped under §19a-537a? (Not found.)",
+     "kind": "research"
+    },
+    {
+     "text": "How do pending insurance authorizations and expired Medicaid level-of-care approvals affect readmission disputes in practice?",
+     "kind": "implementation"
+    },
+    {
+     "text": "Confirm the PA 26-68 §188 changes to §19a-537(a).",
+     "kind": "verification"
+    },
+    {
+     "text": "How many readmission hearings and §19a-537a penalties or recoupments has DSS issued in recent years? Not found in public sources checked.",
+     "kind": "research"
+    }
+   ],
+   "summary": "When a nursing home resident goes to the hospital, state law requires many homes to hold the bed for a period and then readmit the resident to the first available bed. Existing law already treats each day of an unlawful refusal as a separate violation (with good-faith exceptions), allows penalties up to $8,500 per violation and requires DSS to take back reserved-bed payments in listed cases. This topic follows how well those rules are enforced in practice.",
+   "filing_check": {
+    "text": "No 2027 bill verified. On 2026-12-08 the CGA bill status page returned \"Bill not found in Database\" for 2027 bills; the 2027 session convenes January 6, 2027.",
+    "checked": "2026-12-08",
+    "url": "https://www.cga.ct.gov/asp/cgabillstatus/cgabillstatus.asp?selBillType=Bill&which_year=2027&bill_num=HB05001"
+   },
+   "problem": "When a nursing home resident goes to the hospital, Connecticut law says the home must hold the bed for a period and then take the resident back to the first available bed. Residents and advocates report refusals after hospital stays, which can leave a person stranded in a hospital or moved to an unfamiliar home. The law already has hearings, daily violations and payment recoupment; the question is whether they work in practice."
+  },
+  {
+   "id": "p27-2-1",
+   "number": "2.1",
+   "area": 2,
+   "settings": [
+    "NH"
+   ],
+   "title": "Ownership, management and financial accountability",
+   "question": "Who is accountable for resident care when a nursing home's license, management, finances and property are held by different entities, and what does the state review?",
+   "affects": "Nursing home residents, licensees, owners, property and management companies, DSS (rates and cost reports) and DPH (licensing).",
+   "committees_recent": [
+    {
+     "name": "Aging",
+     "basis": "2026 SB 125 (PA 26-103), investment-entity ownership reporting",
+     "bill_id": "2026-sb125"
+    },
+    {
+     "name": "Human Services",
+     "basis": "2026 SB 328, minimum direct-care spending (not enacted)",
+     "bill_id": "2026-sb328"
+    }
+   ],
+   "topics": [
+    "ownership_finance"
+   ],
+   "threads": [
+    "ownership-transparency",
+    "direct-care-spending"
+   ],
+   "watch": [
+    "2027-watch-ownership",
+    "2027-watch-direct-care-spending"
+   ],
+   "stat_keys": [
+    "for_profit_homes",
+    "low_star_homes"
+   ],
+   "crosswalk": {
+    "level": "close",
+    "note": "The Nursing home financial transparency storyline and the ownership-reporting watch item follow this question (PA 23-48 cost report summaries, PA 24-141 receivership and management oversight, PA 26-103 investment-entity reporting).",
+    "refs": [
+     {
+      "kind": "thread",
+      "ref": "ownership-transparency"
+     },
+     {
+      "kind": "thread",
+      "ref": "direct-care-spending"
+     },
+     {
+      "kind": "watch",
+      "ref": "2027-watch-ownership"
+     },
+     {
+      "kind": "watch",
+      "ref": "2027-watch-direct-care-spending"
+     },
+     {
+      "kind": "act",
+      "ref": "2026-sb125"
+     },
+     {
+      "kind": "act",
+      "ref": "2024-hb5046"
+     }
+    ]
+   },
+   "see_also": [
+    "p27-2-2",
+    "p27-7-1"
+   ],
+   "current_law": [
+    {
+     "citation": "PA 26-103 §1(b)-(c)",
+     "plain": "Annual DSS reports on investment entities with a 5% or greater interest, from February 15, 2027; DSS gives written notice within 14 days of a missed report and may impose $1,000 a day if it is more than 30 days late; fair hearing available.",
+     "url": "https://www.cga.ct.gov/2026/ACT/PA/PDF/2026PA-00103-R00SB-00125-PA.PDF",
+     "basis": "Public act text read 2026-12-08 (summarized)",
+     "verification": "verified"
+    },
+    {
+     "citation": "PA 26-103 §1(d)",
+     "plain": "By January 1, 2028 DSS identifies feasible security instruments; from July 1, 2028 homes with a 5% investment entity must show security equal to 90 days of operating costs, unless DSS finds no feasible instrument.",
+     "url": "https://www.cga.ct.gov/2026/ACT/PA/PDF/2026PA-00103-R00SB-00125-PA.PDF",
+     "basis": "Public act text read 2026-12-08 (summarized)",
+     "verification": "verified"
+    },
+    {
+     "citation": "PA 26-103 §1(e)-(i)",
+     "plain": "From February 1, 2028 the licensee keeps full governance control and attests yearly that no investment entity controls resident care; one-year waiver possible; up to $2,000 per missed attestation.",
+     "url": "https://www.cga.ct.gov/2026/ACT/PA/PDF/2026PA-00103-R00SB-00125-PA.PDF",
+     "basis": "Public act text read 2026-12-08 (summarized)",
+     "verification": "verified"
+    },
+    {
+     "citation": "PA 26-103 §2",
+     "plain": "DSS study (with DPH) of the disclosures, quality by ownership type, and a five-year limit on property sale or transfer without DPH approval; report due February 15, 2028. A study, not a current requirement.",
+     "url": "https://www.cga.ct.gov/2026/ACT/PA/PDF/2026PA-00103-R00SB-00125-PA.PDF",
+     "basis": "Public act text read 2026-12-08 (summarized)",
+     "verification": "verified"
+    },
+    {
+     "citation": "Conn. Gen. Stat. §19a-561",
+     "plain": "Management services certificates: disclosure of 5% owners, joint plans of correction, penalties up to $20,000 when three or more managed homes are penalized in 12 months.",
+     "url": "https://www.cga.ct.gov/2026/sup/chap_368v.htm#sec_19a-561",
+     "basis": "Official CGA 2026 Supplement page (includes 2025 acts), read 2026-12-08; not a clearance of all 2026 acts. 2026 note: PA 26-68 and PA 26-76 both amended penalties for operating without a license or a §19a-561 certificate (those sections not fully read)",
+     "verification": "verified"
+    },
+    {
+     "citation": "PA 23-48 §9 (§17b-340(a), existing text reproduced)",
+     "plain": "Certain interim rate increases can be rescinded or recovered on specified sales within five years.",
+     "url": "https://www.cga.ct.gov/2023/act/pa/pdf/2023PA-00048-R00HB-05781-PA.pdf",
+     "basis": "Independent evidence audit (2026-12-08): opened §9, p. 17; scope: existing text reproduced in a 2023 act; later amendments not cleared",
+     "verification": "verified",
+     "verification_note": "Reproduced text in a 2023 act; current wording not re-read."
+    }
+   ],
+   "federal": [],
+   "ct_history": [
+    {
+     "ref": "2023-hb5781",
+     "text": "PA 23-48: narrative financial summaries with cost reports; DSS posts them yearly.",
+     "verification": "verified",
+     "outcome": "enacted"
+    },
+    {
+     "ref": "2024-hb5046",
+     "text": "PA 24-141: receivership changes and tighter management company oversight.",
+     "verification": "verified",
+     "outcome": "enacted"
+    },
+    {
+     "ref": "2026-sb125",
+     "text": "PA 26-103: investment-entity ownership reporting and attestation.",
+     "verification": "verified",
+     "outcome": "enacted"
+    },
+    {
+     "ref": "2026-sb328",
+     "text": "2026 SB 328 (80% of revenue to direct care) tabled; not enacted.",
+     "verification": "verified",
+     "outcome": "not_enacted"
+    }
+   ],
+   "competing_views": [
+    {
+     "text": "State Long-Term Care Ombudsman (2026, SB 125): supported limits on investment-driven ownership and a required minimum ownership period.",
+     "source_url": "https://www.cga.ct.gov/aspx/CGADisplayTestimonies/CGADisplayTestimony.aspx?bill=SB-00125&doc_year=2026"
+    },
+    {
+     "text": "Statewide Coalition of Presidents of Resident Councils (2026, SB 125): residents feel ownership decisions in staffing, maintenance and supplies.",
+     "source_url": "https://www.cga.ct.gov/aspx/CGADisplayTestimonies/CGADisplayTestimony.aspx?bill=SB-00125&doc_year=2026"
+    },
+    {
+     "text": "Connecticut Association of Health Care Facilities (2026, SB 125): opposed the bill as raised and urged starting from a 2025 amendment aligned with federal ownership definitions.",
+     "source_url": "https://www.cga.ct.gov/aspx/CGADisplayTestimonies/CGADisplayTestimony.aspx?bill=SB-00125&doc_year=2026"
+    },
+    {
+     "text": "On the 2026 80% direct-care spending bill (SB 328), DSS supported the principle but warned of unintended effects; LeadingAge and the facilities association opposed; the Ombudsman supported the intent but not the narrow direct-care definition as drafted.",
+     "source_url": "https://www.cga.ct.gov/aspx/CGADisplayTestimonies/CGADisplayTestimony.aspx?bill=SB-00328&doc_year=2026"
+    },
+    {
+     "text": "Connecticut Legal Services (2025, SB 1332): strongly supported prohibiting private equity companies and REITs from acquiring or increasing ownership or control of nursing homes.",
+     "source_url": "https://www.cga.ct.gov/aspx/CGADisplayTestimonies/CGADisplayTestimony.aspx?bill=SB-01332&doc_year=2025"
+    },
+    {
+     "text": "DSS (2025, SB 1332): supported more ownership transparency, stronger oversight of acquisitions through the certificate of need process, and exploring other capital sources for homes. These are different mechanisms from one another and from what PA 26-103 enacted (disclosure, conditional security, governance attestation and a study).",
+     "source_url": "https://www.cga.ct.gov/aspx/CGADisplayTestimonies/CGADisplayTestimony.aspx?bill=SB-01332&doc_year=2025"
+    }
+   ],
+   "reading": [
+    {
+     "title": "Ownership storyline",
+     "url": "/legislation/#thread-ownership-transparency",
+     "why": "Every sourced event since 2022 on this question.",
+     "official": true
+    },
+    {
+     "title": "PA 26-103 section-by-section (this page)",
+     "url": "https://www.cga.ct.gov/2026/ACT/PA/PDF/2026PA-00103-R00SB-00125-PA.PDF",
+     "why": "Exact disclosure, penalty, security, governance and study dates.",
+     "official": true
+    },
+    {
+     "title": "PA 26-103 text",
+     "url": "https://www.cga.ct.gov/2026/ACT/PA/PDF/2026PA-00103-R00SB-00125-PA.PDF",
+     "why": "The newest ownership reporting duty and its dates.",
+     "official": true
+    },
+    {
+     "title": "Owners and affiliations tool",
+     "url": "/staffing/tools/nursing-home-ownership-staffing-explorer.html",
+     "why": "CMS ownership data for each home.",
+     "official": true
+    },
+    {
+     "title": "2026 SB 125 bill history (enacted as PA 26-103)",
+     "url": "https://www.cga.ct.gov/ASP/CGABILLSTATUS/cgabillstatus.asp?selBillType=Bill&bill_num=SB00125&which_year=2026",
+     "why": "SB125 was enacted as PA26-103 and signed June 4, 2026.",
+     "official": true,
+     "source_type": "official bill history",
+     "pinpoint": "Bill History, 2026-06-04 entry",
+     "date": "2026-06-04",
+     "scope": "Opened supporting passage; not a clearance of every subsequent amendment."
+    }
+   ],
+   "status": "no_bill",
+   "bills": [],
+   "last_verified": "2026-12-08",
+   "history": [
+    {
+     "date": "2026-12-08",
+     "change": "Added to the 2027 workspace with crosswalk and source notes. No 2027 bill identified."
+    },
+    {
+     "date": "2026-12-08",
+     "change": "v2: added plain-language summary, open research questions and per-claim verification; applied primary-source checks."
+    },
+    {
+     "date": "2026-12-08",
+     "change": "v4 research pass: official CGA, govinfo CFR and CMS sources; earlier bills labeled enacted or not enacted; hearing testimony and competing views added; 2027 filing check."
+    },
+    {
+     "date": "2026-12-08",
+     "change": "v5 reconciliation with an independent evidence audit: signed-act pinpoints for PA 26-68 §§188, 446, 451 and PA 26-76 §§43-44; CMS guidance read from the official cms.gov package; audit sources imported with their scope; corrections to framing."
+    }
+   ],
+   "open_questions": [
+    {
+     "text": "What will the first investment-entity reports (due February 15, 2027) show? Not yet published.",
+     "kind": "research"
+    },
+    {
+     "text": "Which existing processes (change of ownership under §19a-493, certificate of need) review property transactions today?",
+     "kind": "verification"
+    },
+    {
+     "text": "No Connecticut data located on nursing home property transactions.",
+     "kind": "research"
+    },
+    {
+     "text": "How would any new rule coordinate with the PA 26-103 dates and definitions?",
+     "kind": "implementation"
+    }
+   ],
+   "summary": "Nursing home ownership is often split among a licensee, property owners, management companies and investors. Public Act 26-103 (2026) requires annual reports to DSS on investment entities holding 5% or more from February 15, 2027, a conditional 90-day operating-cost security from July 1, 2028, licensee governance control and attestations from February 1, 2028, and a DSS study, due February 15, 2028, of limiting property sales within five years of acquisition. This topic follows what accountability remains after those steps.",
+   "filing_check": {
+    "text": "No 2027 bill verified. On 2026-12-08 the CGA bill status page returned \"Bill not found in Database\" for 2027 bills; the 2027 session convenes January 6, 2027.",
+    "checked": "2026-12-08",
+    "url": "https://www.cga.ct.gov/asp/cgabillstatus/cgabillstatus.asp?selBillType=Bill&which_year=2027&bill_num=HB05001"
+   },
+   "problem": "Many Connecticut nursing homes are owned through layered companies, with property, management and services held by related parties. When money flows to those parties or the property is sold and leased back, it can be hard for regulators and residents to see who controls care and who answers for problems."
+  },
+  {
+   "id": "p27-2-2",
+   "number": "2.2",
+   "area": 2,
+   "settings": [
+    "NH"
+   ],
+   "title": "Management company liability for resident abuse and neglect",
+   "question": "Should the management services certificate law state that certificate holders and their principals can be held responsible for resident abuse and neglect, and how?",
+   "affects": "Nursing home residents and families, management services certificate holders and their owners and officers, and DPH (which issues certificates).",
+   "committees_recent": [],
+   "topics": [
+    "ownership_finance",
+    "quality_oversight"
+   ],
+   "threads": [
+    "ownership-transparency"
+   ],
+   "watch": [],
+   "stat_keys": [
+    "harm_citations_3yr",
+    "ij_citations_3yr"
+   ],
+   "crosswalk": {
+    "level": "related",
+    "note": "The ownership storyline records PA 24-141's management company changes (disclosure, DPH approval, penalties, joint correction plans), and the Management companies tool lists which homes each company has managed. Nothing on the site follows liability for abuse or neglect.",
+    "refs": [
+     {
+      "kind": "thread",
+      "ref": "ownership-transparency"
+     },
+     {
+      "kind": "act",
+      "ref": "2024-hb5046"
+     },
+     {
+      "kind": "tool",
+      "ref": "/staffing/tools/nursing-home-management-companies.html"
+     }
+    ]
+   },
+   "see_also": [
+    "p27-2-1"
+   ],
+   "current_law": [
+    {
+     "citation": "Conn. Gen. Stat. §19a-561",
+     "plain": "Management services certificates: application disclosures (5% owners, lowered by PA 24-141), DPH approval before managing a new facility, joint plans of correction, civil penalties.",
+     "url": "https://www.cga.ct.gov/2026/sup/chap_368v.htm#sec_19a-561",
+     "basis": "Official CGA 2026 Supplement page (includes 2025 acts), read 2026-12-08; not a clearance of all 2026 acts. 2026 note: PA 26-68 and PA 26-76 both amended penalties for operating without a license or a §19a-561 certificate (those sections not fully read)",
+     "verification": "verified"
+    },
+    {
+     "citation": "Conn. Gen. Stat. §19a-528a(a)-(b)",
+     "plain": "Acquisition (change-in-ownership) applications carry a first-page notice of possible civil, criminal and administrative liability for abuse or neglect; the notice does not expand liability; applicants with listed penalty or sanction histories are barred from further acquisitions for five years absent good cause (5% threshold from P.A. 23-122).",
+     "url": "https://www.cga.ct.gov/current/pub/chap_368v.htm#sec_19a-528a",
+     "basis": "Official CGA text (statutes revised to Jan. 1, 2025, which include 2024 acts), read 2026-12-08",
+     "verification": "verified",
+     "official_url": "https://www.cga.ct.gov/current/pub/chap_368v.htm#sec_19a-528a",
+     "official_basis": "Official CGA text (statutes revised to Jan. 1, 2025, which include 2024 acts), read 2026-12-08"
+    },
+    {
+     "citation": "PA 25-39 §16 (§19a-561(k))",
+     "plain": "A joint licensee and management company plan of correction accepted by DPH is an order; a violation may result in certificate discipline. Effective Oct. 1, 2025.",
+     "url": "https://www.cga.ct.gov/2025/ACT/PA/PDF/2025PA-00039-R00HB-07136-PA.PDF",
+     "basis": "Independent evidence audit (2026-12-08): opened §16, pp. 11-12; scope: enacted act; later amendments not cleared",
+     "verification": "verified"
+    }
+   ],
+   "federal": [],
+   "ct_history": [
+    {
+     "ref": "2024-hb5046",
+     "text": "PA 24-141: management certificate applicants disclose 5% owners and compliance history; penalties up to $20,000 and joint correction plans.",
+     "verification": "verified",
+     "outcome": "enacted"
+    }
+   ],
+   "competing_views": [
+    {
+     "text": "State Long-Term Care Ombudsman (2024, HB 5046): supported certification so only entities with records of compliance run operations.",
+     "source_url": "https://www.cga.ct.gov/aspx/CGADisplayTestimonies/CGADisplayTestimony.aspx?bill=HB-05046&doc_year=2024"
+    },
+    {
+     "text": "LeadingAge Connecticut (2024, HB 5046): did not oppose added DPH oversight of management companies.",
+     "source_url": "https://www.cga.ct.gov/aspx/CGADisplayTestimonies/CGADisplayTestimony.aspx?bill=HB-05046&doc_year=2024"
+    }
+   ],
+   "reading": [
+    {
+     "title": "Management companies tool",
+     "url": "/staffing/tools/nursing-home-management-companies.html",
+     "why": "Which homes each company has managed, from public data.",
+     "official": true
+    },
+    {
+     "title": "PA 24-141 text",
+     "url": "https://www.cga.ct.gov/2024/ACT/PA/PDF/2024PA-00141-R00HB-05046-PA.PDF",
+     "why": "The 2024 management oversight changes.",
+     "official": true
+    }
+   ],
+   "status": "no_bill",
+   "bills": [],
+   "last_verified": "2026-12-08",
+   "history": [
+    {
+     "date": "2026-12-08",
+     "change": "Added to the 2027 workspace with crosswalk and source notes. No 2027 bill identified."
+    },
+    {
+     "date": "2026-12-08",
+     "change": "v2: added plain-language summary, open research questions and per-claim verification; applied primary-source checks."
+    },
+    {
+     "date": "2026-12-08",
+     "change": "v4 research pass: official CGA, govinfo CFR and CMS sources; earlier bills labeled enacted or not enacted; hearing testimony and competing views added; 2027 filing check."
+    },
+    {
+     "date": "2026-12-08",
+     "change": "v5 reconciliation with an independent evidence audit: signed-act pinpoints for PA 26-68 §§188, 446, 451 and PA 26-76 §§43-44; CMS guidance read from the official cms.gov package; audit sources imported with their scope; corrections to framing."
+    }
+   ],
+   "open_questions": [
+    {
+     "text": "Has DPH taken certificate actions under §19a-561 since 2024? (Not found.)",
+     "kind": "research"
+    },
+    {
+     "text": "Would a notice on management certificate applications change anything without a separate duty?",
+     "kind": "implementation"
+    },
+    {
+     "text": "Confirm §19a-528a on cga.ct.gov.",
+     "kind": "verification"
+    }
+   ],
+   "summary": "Management companies run day-to-day operations at many nursing homes under a DPH certificate (§19a-561). For buyers of a nursing home, §19a-528a already requires a first-page notice that owners and officers may face civil, criminal and administrative liability for abuse or neglect, while stating that the notice does not expand liability. This topic follows whether management companies should get a similar notice or a defined duty.",
+   "filing_check": {
+    "text": "No 2027 bill verified. On 2026-12-08 the CGA bill status page returned \"Bill not found in Database\" for 2027 bills; the 2027 session convenes January 6, 2027.",
+    "checked": "2026-12-08",
+    "url": "https://www.cga.ct.gov/asp/cgabillstatus/cgabillstatus.asp?selBillType=Bill&which_year=2027&bill_num=HB05001"
+   },
+   "problem": "A management company can run a nursing home day to day without holding its license. Connecticut certifies these companies and can discipline them, but the acquisition application's liability notice does not appear on the management certificate application, and it is unclear how far responsibility for abuse or neglect reaches."
+  },
+  {
+   "id": "p27-3-1",
+   "number": "3.1",
+   "area": 3,
+   "settings": [
+    "NH"
+   ],
+   "title": "CoreQ satisfaction scores, corrective action and Medicaid quality incentives",
+   "question": "Should low resident and family satisfaction (CoreQ) results lead to required improvement steps and affect Medicaid quality payments?",
+   "affects": "Nursing home residents and families, resident and family councils, homes receiving Medicaid quality payments, and DSS.",
+   "committees_recent": [
+    {
+     "name": "Aging",
+     "basis": "2026 SB 289, quality metrics program funding (not enacted)",
+     "bill_id": "2026-sb289"
+    }
+   ],
+   "topics": [
+    "quality_oversight",
+    "ownership_finance"
+   ],
+   "threads": [],
+   "watch": [
+    "2027-watch-quality-metrics"
+   ],
+   "stat_keys": [
+    "low_star_homes"
+   ],
+   "crosswalk": {
+    "level": "related",
+    "note": "The quality-metrics watch item follows 2026 SB 289 and the quality metrics program. The site has no CoreQ results and nothing on corrective action tied to satisfaction scores.",
+    "refs": [
+     {
+      "kind": "watch",
+      "ref": "2027-watch-quality-metrics"
+     },
+     {
+      "kind": "act",
+      "ref": "2025-hb7287"
+     },
+     {
+      "kind": "act",
+      "ref": "2026-sb1"
+     }
+    ]
+   },
+   "see_also": [
+    "p27-7-4",
+    "p27-7-1"
+   ],
+   "current_law": [
+    {
+     "citation": "Conn. Gen. Stat. §17b-340d(a)(2)",
+     "plain": "Homes report quality metrics. As amended by PA 25-168 (effective Oct. 1, 2025), on or after October 1, 2026 DSS may, within appropriations designated for it, establish a quality metrics program paying homes for high-quality outcomes, evaluated on CMS national quality measures and state-administered consumer satisfaction measures. DSS must report on implementation by February 1, 2027.",
+     "url": "https://www.cga.ct.gov/2026/sup/chap_319y.htm#sec_17b-340d",
+     "basis": "Official CGA 2026 Supplement page (includes 2025 acts), read 2026-12-08; not a clearance of all 2026 acts, and PA 26-68 §446 (re-enacted the same text as (A))",
+     "verification": "verified"
+    },
+    {
+     "citation": "PA 26-68 §446 (§17b-340d(a)(2)(B))",
+     "plain": "From FY 2029 DSS distributes a $10 million annual pool of enhanced Medicaid quality performance payments based on quality score points (CMS long-stay measures, a consumer satisfaction survey and DPH data may be used). Special focus facilities, candidates and homes with an abuse icon are ineligible; payments may be prorated. (§447 concerns minimum occupancy, not quality.)",
+     "url": "https://www.cga.ct.gov/2026/ACT/PA/PDF/2026PA-00068-R00SB-00001-PA.PDF#page=682",
+     "basis": "Signed act, §446 read at printed pp. 682-684 of 745, 2026-12-08; effective from passage",
+     "verification": "verified"
+    },
+    {
+     "citation": "DSS 2025 CoreQ results",
+     "plain": "178 facilities; 3,544 resident and 3,634 family surveys; statewide average 3.24 (residents) and 3.43 (families) in 2025, versus 3.34 and 3.42 in 2024; not reportable below 15 completed surveys, or at 15-19 with response rates under 80% (residents) or 50% (families).",
+     "url": "https://portal.ct.gov/dss/-/media/departments-and-agencies/dss/medicaid-nursing-home-reimbursement/2025-coreq-final-results_full-2024-vs-2025_pdf.pdf?rev=8c54bdb7d530480d9219f73578687842&hash=0932211AD65059A6355BE5CE891EC0BE",
+     "basis": "DSS PDF read 2026-12-08",
+     "verification": "verified"
+    },
+    {
+     "citation": "UConn Center on Aging CoreQ methodology and 2024 results",
+     "plain": "Satisfaction is the percentage of respondents scoring 3 or higher on a 1-5 scale; results with too few responses are \"not reportable,\" which is not a failing score. In 2024 the lowest reportable facility mean scores were 2.5 (residents) and 2.2 (families).",
+     "url": "https://health.uconn.edu/aging/wp-content/uploads/sites/102/2025/04/UConn-Center-on-Aging-CoreQ-Nursing-Homes-webinar-2025.pdf",
+     "basis": "Independent evidence audit (2026-12-08): opened slides 4-8; scope: primary data and methodology, April 2025",
+     "verification": "verified"
+    }
+   ],
+   "federal": [
+    {
+     "citation": "42 CFR §483.75(c)(1), (d), (f)",
+     "plain": "Nursing home QAPI programs must already use resident and representative feedback, take corrective action and monitor that improvements are sustained.",
+     "url": "https://www.ecfr.gov/current/title-42/section-483.75",
+     "basis": "Independent evidence audit (2026-12-08): opened 483.75(c)(1), (d), (f); scope: federal regulation",
+     "verification": "verified"
+    }
+   ],
+   "ct_history": [
+    {
+     "ref": "2025-hb7287",
+     "text": "PA 25-168 (2025 budget) amended §17b-340d(a)(2): on or after October 1, 2026 DSS may establish a quality metrics program within designated appropriations, using CMS measures and state consumer satisfaction measures, with a report due February 1, 2027.",
+     "verification": "verified",
+     "outcome": "enacted"
+    },
+    {
+     "ref": "2026-sb289",
+     "text": "2026 SB 289 would have funded the quality metrics program ($1.25M state share FY 27, $2.5M FY 28 per the fiscal note); not enacted.",
+     "verification": "verified",
+     "outcome": "not_enacted"
+    },
+    {
+     "ref": null,
+     "text": "PA 26-68 §446 added enhanced quality performance payments from a $10 million pool beginning FY 2029.",
+     "verification": "verified",
+     "outcome": "enacted",
+     "url": "https://www.cga.ct.gov/2026/ACT/PA/PDF/2026PA-00068-R00SB-00001-PA.PDF#page=682"
+    }
+   ],
+   "competing_views": [
+    {
+     "text": "State Long-Term Care Ombudsman (2026, SB 289): supported tying payments to quality and consumer satisfaction and asked that homes consistently in low categories work with a state-approved quality improvement expert.",
+     "source_url": "https://www.cga.ct.gov/aspx/CGADisplayTestimonies/CGADisplayTestimony.aspx?bill=SB-00289&doc_year=2026"
+    },
+    {
+     "text": "DSS (2026, SB 289): strongly supported a $10 million performance pool from FY 2029 and a Medicaid utilization pool.",
+     "source_url": "https://www.cga.ct.gov/aspx/CGADisplayTestimonies/CGADisplayTestimony.aspx?bill=SB-00289&doc_year=2026"
+    },
+    {
+     "text": "Connecticut Association of Health Care Facilities (2026, SB 289): asked that an inflation adjustment to Medicaid rates be added.",
+     "source_url": "https://www.cga.ct.gov/aspx/CGADisplayTestimonies/CGADisplayTestimony.aspx?bill=SB-00289&doc_year=2026"
+    },
+    {
+     "text": "DSS (2025, SB 1333): opposed a working group on value-based reimbursement as duplicating the quality metrics program it had already developed with stakeholders, including CoreQ.",
+     "source_url": "https://www.cga.ct.gov/aspx/CGADisplayTestimonies/CGADisplayTestimony.aspx?bill=SB-01333&doc_year=2025"
+    }
+   ],
+   "reading": [
+    {
+     "title": "DSS 2025 CoreQ results (PDF)",
+     "url": "https://portal.ct.gov/dss/-/media/departments-and-agencies/dss/medicaid-nursing-home-reimbursement/2025-coreq-final-results_full-2024-vs-2025_pdf.pdf?rev=8c54bdb7d530480d9219f73578687842&hash=0932211AD65059A6355BE5CE891EC0BE",
+     "why": "Facility and survey counts, averages and reportability rules.",
+     "official": true
+    },
+    {
+     "title": "LTCOP: Understanding the CoreQ survey",
+     "url": "https://portal.ct.gov/ltcop/coreq",
+     "why": "LTCOP's published explainer: annual survey of all Medicaid-certified homes by the UConn Center on Aging; DSS publishes results.",
+     "official": true
+    },
+    {
+     "title": "DSS quality program overview (Aug 2023)",
+     "url": "https://portal.ct.gov/-/media/departments-and-agencies/dss/medicaid-nursing-home-reimbursement/quality-program-overview_2023sept.pdf",
+     "why": "Lists the seven measures, including CoreQ, and how payments are computed.",
+     "official": true
+    },
+    {
+     "title": "2026 SB 289 fiscal note",
+     "url": "https://prdext3.cga.ct.gov/2026/FC/PDF/2026SB-00289-R000079-FC.PDF",
+     "why": "Cost estimates for funding the program.",
+     "official": true
+    },
+    {
+     "title": "DSS acuity-based methodology and CoreQ page",
+     "url": "https://portal.ct.gov/dss/health-and-home-care/medicaid-nursing-home-reimbursement/nursing-home-reimbursement-acuity-based-methodology",
+     "why": "DSS publishes 2024 and 2025 CoreQ results and describes quality-metric/shadow-rate implementation.",
+     "official": true,
+     "source_type": "agency implementation",
+     "pinpoint": "Consumer Satisfaction; Sept 6, 2023 implementation sections",
+     "date": "retrieved 2026-12-08",
+     "scope": "Opened supporting passage; not a clearance of every subsequent amendment."
+    }
+   ],
+   "status": "no_bill",
+   "bills": [],
+   "last_verified": "2026-12-08",
+   "history": [
+    {
+     "date": "2026-12-08",
+     "change": "Added to the 2027 workspace with crosswalk and source notes. No 2027 bill identified."
+    },
+    {
+     "date": "2026-12-08",
+     "change": "v2: added plain-language summary, open research questions and per-claim verification; applied primary-source checks."
+    },
+    {
+     "date": "2026-12-08",
+     "change": "v4 research pass: official CGA, govinfo CFR and CMS sources; earlier bills labeled enacted or not enacted; hearing testimony and competing views added; 2027 filing check."
+    },
+    {
+     "date": "2026-12-08",
+     "change": "v5 reconciliation with an independent evidence audit: signed-act pinpoints for PA 26-68 §§188, 446, 451 and PA 26-76 §§43-44; CMS guidance read from the official cms.gov package; audit sources imported with their scope; corrections to framing."
+    }
+   ],
+   "open_questions": [
+    {
+     "text": "Does §17b-340d(a)(2) expressly include consumer satisfaction? Needs a word-for-word read.",
+     "kind": "verification"
+    },
+    {
+     "text": "What weight does CoreQ carry in the current DSS quality payment? The August 2023 slides gave it no points.",
+     "kind": "verification"
+    },
+    {
+     "text": "How many homes score at each level, and how many are not reportable? (Workbook not yet analyzed.)",
+     "kind": "research"
+    },
+    {
+     "text": "How are small homes with too few responses scored?",
+     "kind": "implementation"
+    },
+    {
+     "text": "Watch for the DSS quality metrics program report due February 1, 2027 under §17b-340d(a)(2).",
+     "kind": "research"
+    }
+   ],
+   "summary": "Every Medicaid-certified nursing home takes part in CoreQ, an annual resident and family satisfaction survey run for DSS by the UConn Center on Aging. The 2025 results cover 178 facilities, 3,544 resident surveys and 3,634 family surveys; a respondent counts as satisfied at 3 or higher. PA 26-68 added an enhanced Medicaid performance payment from FY 2029. This topic follows whether low scores should require improvement steps.",
+   "filing_check": {
+    "text": "No 2027 bill verified. On 2026-12-08 the CGA bill status page returned \"Bill not found in Database\" for 2027 bills; the 2027 session convenes January 6, 2027.",
+    "checked": "2026-12-08",
+    "url": "https://www.cga.ct.gov/asp/cgabillstatus/cgabillstatus.asp?selBillType=Bill&which_year=2027&bill_num=HB05001"
+   },
+   "problem": "Connecticut asks nursing home residents and families every year whether they are satisfied (the CoreQ survey), and the results are public. Low scores do not by themselves require a home to change anything. The state is now building quality payments that use these measures, which raises the question of what should happen to homes that score poorly."
+  },
+  {
+   "id": "p27-4-1",
+   "number": "4.1",
+   "area": 4,
+   "settings": [
+    "NH",
+    "RCH",
+    "MRC"
+   ],
+   "title": "Staffing standards, acuity and enforcement",
+   "question": "How is the nursing home staffing minimum enforced, does it reflect resident acuity, and what staffing applies in other settings with secured units?",
+   "affects": "Nursing home residents and staff, DPH (enforcement), DSS (rates), and residents of residential care homes and assisted living with secured units.",
+   "committees_recent": [
+    {
+     "name": "Human Services",
+     "basis": "2026 SB 328 (direct-care spending)",
+     "bill_id": "2026-sb328"
+    }
+   ],
+   "topics": [
+    "staffing_workforce"
+   ],
+   "threads": [
+    "staffing-floor",
+    "staffing-ratios",
+    "direct-care-spending"
+   ],
+   "watch": [
+    "2027-watch-staffing",
+    "2027-watch-direct-care-spending"
+   ],
+   "stat_keys": [
+    "homes_below_300",
+    "homes_below_084",
+    "median_direct_care",
+    "homes_below_360",
+    "contract_10pct_homes"
+   ],
+   "crosswalk": {
+    "level": "close",
+    "note": "Three staffing storylines and the staffing watch item follow the hours floor, ratios and direct-care spending. Penalty levels for missing the minimum and acuity-based staffing are not separately tracked.",
+    "refs": [
+     {
+      "kind": "thread",
+      "ref": "staffing-floor"
+     },
+     {
+      "kind": "thread",
+      "ref": "staffing-ratios"
+     },
+     {
+      "kind": "watch",
+      "ref": "2027-watch-staffing"
+     },
+     {
+      "kind": "topic",
+      "ref": "staffing_workforce"
+     }
+    ]
+   },
+   "see_also": [
+    "p27-5-2",
+    "p27-7-1"
+   ],
+   "current_law": [
+    {
+     "citation": "Conn. Gen. Stat. §19a-563h(b)",
+     "plain": "Minimum staffing of three hours of direct care per resident per day. The section itself sets no penalty.",
+     "url": "https://www.cga.ct.gov/2026/sup/chap_368v.htm#sec_19a-563h",
+     "basis": "Official CGA 2026 Supplement page (includes 2025 acts), read 2026-12-08; not a clearance of all 2026 acts",
+     "verification": "verified"
+    }
+   ],
+   "federal": [
+    {
+     "citation": "90 FR 55687 (Dec. 3, 2025)",
+     "plain": "The interim final rule removes the federal 3.48 hours-per-resident-day and 24/7 RN provisions and restores prior nurse-staffing text, effective February 2, 2026. Federal rules still require sufficient nursing staff to meet residents' needs (42 CFR 483.35).",
+     "url": "https://www.federalregister.gov/documents/2025/12/03/2025-21792/medicare-and-medicaid-programs-repeal-of-minimum-staffing-standards-for-long-term-care-facilities",
+     "basis": "Independent evidence audit (2026-12-08): opened 90 FR 55687, Dates and Part III, pp. 55688-55689; scope: federal rule text; later federal action not cleared",
+     "verification": "verified"
+    }
+   ],
+   "ct_history": [
+    {
+     "ref": "2021-sb1030",
+     "text": "PA 21-185 set the three-hour minimum.",
+     "verification": "verified",
+     "outcome": "enacted"
+    },
+    {
+     "ref": "2023-sb1026",
+     "text": "2023 SB 1026 (4.10 hours) tabled; not enacted.",
+     "verification": "verified",
+     "outcome": "not_enacted"
+    },
+    {
+     "ref": "2025-sb1279",
+     "text": "2025 SB 1279 (3.60 hours) not enacted.",
+     "verification": "verified",
+     "outcome": "not_enacted"
+    },
+    {
+     "ref": "2024-sb1",
+     "text": "PA 24-19 defined direct care for the three-hour minimum.",
+     "verification": "verified",
+     "outcome": "enacted"
+    },
+    {
+     "ref": null,
+     "url": "https://www.cga.ct.gov/2025/FC/PDF/2025SB-01279-R000101-FC.PDF",
+     "verification": "verified",
+     "outcome": "not_enacted",
+     "text": "2025 SB 1279 substitute (File 101): OFA estimated $24.2 million facility cost and $12.1 million state cost for its 3.6-hour version. DSS hearing testimony addressed the earlier staged 3.6/4.1-hour version; the two estimates concern different versions. Last action: Senate calendar, March 18, 2025."
+    }
+   ],
+   "competing_views": [
+    {
+     "text": "State Long-Term Care Ombudsman (2025, SB 1279): supported moving to 3.6 and then 4.1 hours.",
+     "source_url": "https://www.cga.ct.gov/aspx/CGADisplayTestimonies/CGADisplayTestimony.aspx?bill=SB-01279&doc_year=2025"
+    },
+    {
+     "text": "Connecticut Legal Services (2025, SB 1279): supported the staged 3.6- and 4.1-hour minimums with RN, LPN and aide components and stricter penalties.",
+     "source_url": "https://www.cga.ct.gov/aspx/CGADisplayTestimonies/CGADisplayTestimony.aspx?bill=SB-01279&doc_year=2025"
+    },
+    {
+     "text": "A Hamden nursing home resident (2025, SB 1279): described two aides for 31 residents on his unit and said recent increases had not reached his daily care.",
+     "source_url": "https://www.cga.ct.gov/aspx/CGADisplayTestimonies/CGADisplayTestimony.aspx?bill=SB-01279&doc_year=2025"
+    },
+    {
+     "text": "DSS (2025, SB 1279): could not support the bill because its costs were not in the Governor's budget.",
+     "source_url": "https://www.cga.ct.gov/aspx/CGADisplayTestimonies/CGADisplayTestimony.aspx?bill=SB-01279&doc_year=2025"
+    },
+    {
+     "text": "Connecticut Association of Health Care Facilities and LeadingAge Connecticut (2025, SB 1279): opposed, citing immediate Medicaid costs and loss of flexibility from fixed RN, LPN and aide minimums.",
+     "source_url": "https://www.cga.ct.gov/aspx/CGADisplayTestimonies/CGADisplayTestimony.aspx?bill=SB-01279&doc_year=2025"
+    }
+   ],
+   "reading": [
+    {
+     "title": "Staffing topic and storylines",
+     "url": "/legislation/#topic-staffing_workforce",
+     "why": "Current numbers with periods and denominators, and every proposal since 2021.",
+     "official": true
+    },
+    {
+     "title": "Daily staffing vs. CT minimums",
+     "url": "/staffing/tools/nursing-home-daily-minimums.html",
+     "why": "Every reported day against the state minimum.",
+     "official": true
+    },
+    {
+     "title": "2025 SB 1279 bill history",
+     "url": "https://www.cga.ct.gov/ASP/CGABILLSTATUS/cgabillstatus.asp?selBillType=Bill&bill_num=SB01279&which_year=2025",
+     "why": "Official history ends with Senate calendar placement March18; no enactment shown.",
+     "official": true,
+     "source_type": "official bill history",
+     "pinpoint": "Bill History, final entry",
+     "date": "2025-03-18",
+     "scope": "Opened supporting passage; not a clearance of every subsequent amendment."
+    }
+   ],
+   "status": "no_bill",
+   "bills": [],
+   "last_verified": "2026-12-08",
+   "history": [
+    {
+     "date": "2026-12-08",
+     "change": "Added to the 2027 workspace with crosswalk and source notes. No 2027 bill identified."
+    },
+    {
+     "date": "2026-12-08",
+     "change": "v2: added plain-language summary, open research questions and per-claim verification; applied primary-source checks."
+    },
+    {
+     "date": "2026-12-08",
+     "change": "v4 research pass: official CGA, govinfo CFR and CMS sources; earlier bills labeled enacted or not enacted; hearing testimony and competing views added; 2027 filing check."
+    },
+    {
+     "date": "2026-12-08",
+     "change": "v5 reconciliation with an independent evidence audit: signed-act pinpoints for PA 26-68 §§188, 446, 451 and PA 26-76 §§43-44; CMS guidance read from the official cms.gov package; audit sources imported with their scope; corrections to framing."
+    }
+   ],
+   "open_questions": [
+    {
+     "text": "Which penalty class does DPH use for staffing violations, and how often? (Not located.)",
+     "kind": "research"
+    },
+    {
+     "text": "What acuity measure would be used? DSS already uses case mix in rates (§17b-340d).",
+     "kind": "implementation"
+    },
+    {
+     "text": "2024 SB 273 (staffing) not yet checked.",
+     "kind": "verification"
+    }
+   ],
+   "summary": "Connecticut requires at least three hours of direct care per nursing home resident per day (§19a-563h). A federal minimum adopted in 2024 was repealed by an interim final rule effective February 2, 2026, so the state standard is the only numeric floor. This topic follows how the state minimum is enforced and whether it reflects residents' needs.",
+   "filing_check": {
+    "text": "No 2027 bill verified. On 2026-12-08 the CGA bill status page returned \"Bill not found in Database\" for 2027 bills; the 2027 session convenes January 6, 2027.",
+    "checked": "2026-12-08",
+    "url": "https://www.cga.ct.gov/asp/cgabillstatus/cgabillstatus.asp?selBillType=Bill&which_year=2027&bill_num=HB05001"
+   },
+   "problem": "Connecticut requires at least three hours of direct care per resident per day, but the staffing section itself carries no penalty, and the number does not change with how sick or dependent residents are. Residents describe long waits for help on short-staffed shifts."
+  },
+  {
+   "id": "p27-4-2",
+   "number": "4.2",
+   "area": 4,
+   "settings": [
+    "NH",
+    "RCH"
+   ],
+   "title": "Worker felony arrest and case-status reporting, plus related facility safety measures",
+   "question": "Should workers in licensed long-term care facilities report felony arrests and case outcomes after hire, and what related facility safety rules apply?",
+   "affects": "Licensed facility workers, employers, licensing boards, residents who wander or use monitoring devices, and DPH.",
+   "committees_recent": [],
+   "topics": [
+    "quality_oversight",
+    "staffing_workforce"
+   ],
+   "threads": [],
+   "watch": [],
+   "stat_keys": [
+    "ij_citations_3yr"
+   ],
+   "crosswalk": {
+    "level": "related",
+    "note": "The act list includes PA 25-16 §1 (criminal history and abuse background checks for all long-term care facility hires). Nothing on the site follows reporting after hire or the related safety rules.",
+    "refs": [
+     {
+      "kind": "act",
+      "ref": "2025-hb6771"
+     },
+     {
+      "kind": "topic",
+      "ref": "quality_oversight"
+     }
+    ]
+   },
+   "see_also": [
+    "p27-5-2"
+   ],
+   "current_law": [
+    {
+     "citation": "Conn. Gen. Stat. §19a-491c, as amended by PA 25-16 §1",
+     "plain": "Background search program covers individuals a facility will hire or contract with and volunteers who regularly do similar work; a search within the prior three years with no disqualifying offense can count; DPH may suspend the requirement in an emergency. Effective Oct. 1, 2025.",
+     "url": "https://www.cga.ct.gov/2026/sup/chap_368v.htm#sec_19a-491c",
+     "basis": "Official CGA 2026 Supplement page (includes 2025 acts), read 2026-12-08; not a clearance of all 2026 acts; PA 25-16 §1 also read",
+     "verification": "verified"
+    },
+    {
+     "citation": "Conn. Gen. Stat. §19a-491a(c) (as reproduced in PA 23-48 §8)",
+     "plain": "Nursing homes must carry malpractice insurance of at least $1 million per occurrence and $3 million aggregate; residential care homes are treated differently by express exception.",
+     "url": "https://www.cga.ct.gov/2023/act/pa/pdf/2023PA-00048-R00HB-05781-PA.pdf",
+     "basis": "Independent evidence audit (2026-12-08): opened §8, p. 11; scope: existing text reproduced July 2023; later amendments not cleared",
+     "verification": "verified",
+     "verification_note": "Reproduced text in a 2023 act; current wording not re-read."
+    }
+   ],
+   "federal": [
+    {
+     "citation": "42 CFR §483.12",
+     "plain": "Federal nursing home rules: report alleged abuse, neglect, exploitation and injuries of unknown source to the administrator and the state survey agency within 2 hours (abuse or serious injury) or 24 hours, and annually notify covered individuals of their duty to report crimes under section 1150B of the Social Security Act. These rules cover reporting of events, not employees' own arrests.",
+     "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title42-vol5/pdf/CFR-2025-title42-vol5-sec483-12.pdf",
+     "basis": "Official annual CFR edition (Oct. 1, 2025) on govinfo.gov, read 2026-12-08; eCFR returned an access-request page",
+     "verification": "verified",
+     "official_url": "https://www.govinfo.gov/content/pkg/CFR-2025-title42-vol5/pdf/CFR-2025-title42-vol5-sec483-12.pdf",
+     "official_basis": "Official annual CFR edition (Oct. 1, 2025) on govinfo.gov, read 2026-12-08; eCFR returned an access-request page"
+    }
+   ],
+   "ct_history": [
+    {
+     "ref": "2025-hb6771",
+     "text": "PA 25-16 §1 background checks for all long-term care hires.",
+     "verification": "verified",
+     "outcome": "enacted"
+    }
+   ],
+   "competing_views": [],
+   "reading": [
+    {
+     "title": "OLR summary of PA 25-16",
+     "url": "https://prdext3.cga.ct.gov/2025/SUM/PDF/2025SUM00016-R02HB-06771-SUM.PDF",
+     "why": "The current background check rule (§1).",
+     "official": true
+    }
+   ],
+   "status": "no_bill",
+   "bills": [],
+   "last_verified": "2026-12-08",
+   "history": [
+    {
+     "date": "2026-12-08",
+     "change": "Added to the 2027 workspace with crosswalk and source notes. No 2027 bill identified."
+    },
+    {
+     "date": "2026-12-08",
+     "change": "v2: added plain-language summary, open research questions and per-claim verification; applied primary-source checks."
+    },
+    {
+     "date": "2026-12-08",
+     "change": "v4 research pass: official CGA, govinfo CFR and CMS sources; earlier bills labeled enacted or not enacted; hearing testimony and competing views added; 2027 filing check."
+    },
+    {
+     "date": "2026-12-08",
+     "change": "v5 reconciliation with an independent evidence audit: signed-act pinpoints for PA 26-68 §§188, 446, 451 and PA 26-76 §§43-44; CMS guidance read from the official cms.gov package; audit sources imported with their scope; corrections to framing."
+    }
+   ],
+   "open_questions": [
+    {
+     "text": "Which professional licensing boards already require self-reporting of charges or convictions? A profession-by-profession check is needed.",
+     "kind": "research"
+    },
+    {
+     "text": "How would reporting protect due process for people charged but not convicted?",
+     "kind": "implementation"
+    },
+    {
+     "text": "Related facility safety rules not yet researched.",
+     "kind": "research"
+    }
+   ],
+   "summary": "Since October 1, 2025, long-term care facilities must run criminal history and patient abuse background checks on people they hire or contract with, and on regular volunteers (§19a-491c, as amended by PA 25-16 §1). Connecticut has no general rule requiring workers to report arrests after they are hired. This topic follows that gap and related safety rules.",
+   "filing_check": {
+    "text": "No 2027 bill verified. On 2026-12-08 the CGA bill status page returned \"Bill not found in Database\" for 2027 bills; the 2027 session convenes January 6, 2027.",
+    "checked": "2026-12-08",
+    "url": "https://www.cga.ct.gov/asp/cgabillstatus/cgabillstatus.asp?selBillType=Bill&which_year=2027&bill_num=HB05001"
+   },
+   "problem": "Background checks happen at hiring. If a nursing home worker is later arrested for a serious crime, no Connecticut rule found so far requires the worker to tell the employer or licensing board, so a facility may not learn of it."
+  },
+  {
+   "id": "p27-5-1",
+   "number": "5.1",
+   "area": 5,
+   "settings": [
+    "RCH"
+   ],
+   "title": "Residential care home emergency preparedness, evacuation and mutual aid",
+   "question": "Should every residential care home keep an emergency and evacuation plan and take part in a state-designated mutual aid platform, as studied by the PA 25-16 working group?",
+   "affects": "Residents of 95 residential care homes (2,707 beds, FFY 2025), home operators, DPH, DSS, emergency management and the Ombudsman program.",
+   "committees_recent": [
+    {
+     "name": "Aging",
+     "basis": "2025 HB 6771 (PA 25-16), which created the working group",
+     "bill_id": "2025-hb6771"
+    }
+   ],
+   "topics": [
+    "community_settings",
+    "closures_capacity"
+   ],
+   "threads": [
+    "discharge-protections"
+   ],
+   "watch": [],
+   "stat_keys": [
+    "rch_count",
+    "nf_closures"
+   ],
+   "crosswalk": {
+    "level": "related",
+    "note": "The discharge storyline records the PA 25-16 §8 evacuation and mutual-aid working group (met September to December 2025). No item follows legislation on its recommendations.",
+    "refs": [
+     {
+      "kind": "thread",
+      "ref": "discharge-protections"
+     },
+     {
+      "kind": "act",
+      "ref": "2025-hb6771"
+     },
+     {
+      "kind": "topic",
+      "ref": "community_settings"
+     }
+    ]
+   },
+   "see_also": [
+    "p27-5-2"
+   ],
+   "current_law": [
+    {
+     "citation": "PA 25-16 §8",
+     "plain": "The State Ombudsman, with the Commissioners of Public Health and Social Services, convenes a working group on residential care home evacuation procedures and whether to require a mutual aid digital platform; at least two residential care home representatives; report to the Human Services, Public Health and Aging committees not later than January 1, 2026. Effective from passage.",
+     "url": "https://www.cga.ct.gov/2025/ACT/PA/PDF/2025PA-00016-R00HB-06771-PA.PDF",
+     "basis": "Public act text read 2026-12-08 (summarized)",
+     "verification": "verified",
+     "official_url": "https://www.cga.ct.gov/2025/ACT/PA/PDF/2025PA-00016-R00HB-06771-PA.PDF",
+     "official_basis": "Official public act PDF, read 2026-12-08"
+    },
+    {
+     "citation": "RCSA §19-13-D6",
+     "plain": "Residential care home regulations: reports of disasters to DPH within 72 hours and egress rules; no general emergency plan requirement found.",
+     "url": "https://www.law.cornell.edu/regulations/connecticut/Regs-Conn-State-Agencies-SS-19-13-D6",
+     "basis": "Unofficial copy (Cornell LII, amended 2/17/2023). Confirm on eRegulations.",
+     "verification": "verified_unofficial"
+    },
+    {
+     "citation": "Workgroup status (LTCOP page)",
+     "plain": "The program's workgroup page lists meetings on Sept. 23, Oct. 21, Nov. 18 and Dec. 16, 2025. When checked on 2026-12-08 it showed no posted report. The Dec. 16, 2025 agenda lists preparation of final recommendations due January 1, 2026.",
+     "url": "https://portal.ct.gov/ltcop/rch-evacuation-workgroup",
+     "basis": "State agency web page and posted agenda, read 2026-12-08",
+     "verification": "verified"
+    }
+   ],
+   "federal": [],
+   "ct_history": [
+    {
+     "ref": "2025-hb6771",
+     "text": "PA 25-16 §8 created the working group, chaired by the State Ombudsman.",
+     "verification": "verified",
+     "outcome": "enacted"
+    },
+    {
+     "ref": null,
+     "url": "https://www.cga.ct.gov/asp/cgabillstatus/cgabillstatus.asp?selBillType=Bill&which_year=2025&bill_num=HB06987",
+     "text": "2025 HB 6987 proposed property insurance for evacuated residents, a bed availability database and the working group; Aging Committee favorable substitute, referred to Appropriations; not enacted as a separate bill. The working group was enacted in PA 25-16 §8.",
+     "verification": "verified",
+     "outcome": "not_enacted"
+    }
+   ],
+   "competing_views": [
+    {
+     "text": "State Long-Term Care Ombudsman (2025, HB 6987): supported real-time bed data, insurance for property lost in evacuations, benefit transfer and a DSS role.",
+     "source_url": "https://www.cga.ct.gov/aspx/CGADisplayTestimonies/CGADisplayTestimony.aspx?bill=HB-06987&doc_year=2025"
+    },
+    {
+     "text": "DPH (2025, HB 6987): said a study was unnecessary because it reviews facility emergency plans, including transportation, at licensure inspections.",
+     "source_url": "https://www.cga.ct.gov/aspx/CGADisplayTestimonies/CGADisplayTestimony.aspx?bill=HB-06987&doc_year=2025"
+    },
+    {
+     "text": "DSS (2025, HB 6987): opposed a benefits-transfer section as duplicating its existing eligibility-system process and asked that a housing study not rely on the CHESS program. These were positions on specific mechanisms, not on emergency coordination as a goal.",
+     "source_url": "https://www.cga.ct.gov/aspx/CGADisplayTestimonies/CGADisplayTestimony.aspx?bill=HB-06987&doc_year=2025"
+    },
+    {
+     "text": "LeadingAge Connecticut (2025, HB 6987): nursing home transport planning already sits in the DPH-overseen Long-Term Care Mutual Aid Plan.",
+     "source_url": "https://www.cga.ct.gov/aspx/CGADisplayTestimonies/CGADisplayTestimony.aspx?bill=HB-06987&doc_year=2025"
+    },
+    {
+     "text": "Residential care home operators (2025, HB 6987): opposed the personal-property insurance mandate given flat rates, while supporting study of transportation, bed tracking and automated benefit transfer.",
+     "source_url": "https://www.cga.ct.gov/aspx/CGADisplayTestimonies/CGADisplayTestimony.aspx?bill=HB-06987&doc_year=2025"
+    }
+   ],
+   "reading": [
+    {
+     "title": "LTCOP: RCH Evacuation Workgroup page",
+     "url": "https://portal.ct.gov/ltcop/rch-evacuation-workgroup",
+     "why": "LTCOP's published page on the working group: legal basis, members, meeting dates, agendas and minutes.",
+     "official": true
+    },
+    {
+     "title": "RCH Evacuation and Mutual Aid Workgroup (LTCOP page, agendas and minutes)",
+     "url": "https://portal.ct.gov/ltcop/rch-evacuation-workgroup",
+     "why": "Meeting record for the PA 25-16 §8 working group; the Nov. 18, 2025 minutes record a presentation on the Long-Term Care Mutual Aid Plan system.",
+     "official": true
+    }
+   ],
+   "status": "no_bill",
+   "bills": [],
+   "last_verified": "2026-12-08",
+   "history": [
+    {
+     "date": "2026-12-08",
+     "change": "Added to the 2027 workspace with crosswalk and source notes. No 2027 bill identified."
+    },
+    {
+     "date": "2026-12-08",
+     "change": "v2: added plain-language summary, open research questions and per-claim verification; applied primary-source checks."
+    },
+    {
+     "date": "2026-12-08",
+     "change": "v4 research pass: official CGA, govinfo CFR and CMS sources; earlier bills labeled enacted or not enacted; hearing testimony and competing views added; 2027 filing check."
+    },
+    {
+     "date": "2026-12-08",
+     "change": "v5 reconciliation with an independent evidence audit: signed-act pinpoints for PA 26-68 §§188, 446, 451 and PA 26-76 §§43-44; CMS guidance read from the official cms.gov package; audit sources imported with their scope; corrections to framing."
+    }
+   ],
+   "open_questions": [
+    {
+     "text": "Locate the official copy of the working group report (due January 1, 2026). Checked 2026-12-08: the LTCOP workgroup page, the LTCOP workgroups list and the OLR 2026 Acts Affecting Seniors report; none posts it.",
+     "kind": "verification"
+    },
+    {
+     "text": "Where is the working group's report? It was not found on the public page. Do not attribute recommendations to it until it is posted.",
+     "kind": "verification"
+    },
+    {
+     "text": "Confirm RCSA §19-13-D6 on eRegulations.",
+     "kind": "verification"
+    },
+    {
+     "text": "Who would pay for a platform, and could costs be reported for rates?",
+     "kind": "implementation"
+    }
+   ],
+   "summary": "Residential care homes serve about 2,700 residents in 95 homes (FFY 2025). PA 25-16 §8 required the State Ombudsman, with DPH and DSS, to convene a working group on residential care home evacuations and a mutual aid digital platform, reporting by January 1, 2026. This topic follows emergency planning duties for these homes.",
+   "filing_check": {
+    "text": "No 2027 bill verified. On 2026-12-08 the CGA bill status page returned \"Bill not found in Database\" for 2027 bills; the 2027 session convenes January 6, 2027.",
+    "checked": "2026-12-08",
+    "url": "https://www.cga.ct.gov/asp/cgabillstatus/cgabillstatus.asp?selBillType=Bill&which_year=2027&bill_num=HB05001"
+   },
+   "problem": "Residential care homes are small, often older buildings that house people who may need help to leave in an emergency. Unlike nursing homes, they are not covered by federal emergency preparedness rules or, by default, the statewide mutual aid system nursing homes use to find beds and transport during an evacuation."
+  },
+  {
+   "id": "p27-5-2",
+   "number": "5.2",
+   "area": 5,
+   "settings": [
+    "RCH"
+   ],
+   "title": "Residential care home secured units, supervision, safety devices and restraints",
+   "question": "Should Connecticut set standards for secured residential care home units, supervision, exits, and the use of bed rails, alarms and similar devices that can limit movement?",
+   "affects": "Residential care home residents with dementia or other needs who live in secured units or use monitoring devices, operators and DPH.",
+   "committees_recent": [],
+   "topics": [
+    "community_settings",
+    "dignity_autonomy"
+   ],
+   "threads": [],
+   "watch": [],
+   "stat_keys": [
+    "rch_count"
+   ],
+   "crosswalk": {
+    "level": "law_only",
+    "note": "The law page quotes §19a-562, whose definition of a dementia special care unit includes residential care homes that lock or secure residents, and the community settings topic notes its 2006 origin. No storyline, watch item or bill follows this question.",
+    "refs": [
+     {
+      "kind": "law",
+      "ref": "ct-cgs-19a-562-a"
+     },
+     {
+      "kind": "topic",
+      "ref": "community_settings"
+     }
+    ]
+   },
+   "see_also": [
+    "p27-4-2",
+    "p27-4-1",
+    "p27-5-1"
+   ],
+   "current_law": [
+    {
+     "citation": "Conn. Gen. Stat. §19a-562",
+     "plain": "Defines dementia special care units or programs, including residential care homes that lock or secure residents, and sets disclosure duties.",
+     "url": "/legislation/law/#ct-cgs-19a-562-a",
+     "authority_id": "ct-cgs-19a-562-a",
+     "basis": "Official copy saved 2026-11-12, quoted word for word on the law page",
+     "verification": "verified"
+    },
+    {
+     "citation": "Conn. Gen. Stat. §19a-562a",
+     "plain": "Training for staff of nursing homes and dementia special care units.",
+     "url": "/legislation/law/#ct-cgs-19a-562a-a",
+     "authority_id": "ct-cgs-19a-562a-a",
+     "basis": "Official copy saved 2026-11-12, quoted word for word on the law page",
+     "verification": "verified"
+    },
+    {
+     "citation": "RCSA §19-13-D6",
+     "plain": "No restraint or secured-unit standard found; attendant staffing minimums by shift.",
+     "url": "https://www.law.cornell.edu/regulations/connecticut/Regs-Conn-State-Agencies-SS-19-13-D6",
+     "basis": "Unofficial copy (Cornell LII). Confirm on eRegulations.",
+     "verification": "verified_unofficial"
+    },
+    {
+     "citation": "PA 26-28 §1",
+     "plain": "Residents of residential care homes may use their own virtual monitoring technology, with notice, roommate consent, privacy and immunity provisions. Effective Oct. 1, 2026. Monitoring rights do not authorize secured exits or confinement.",
+     "url": "https://www.cga.ct.gov/2026/ACT/PA/PDF/2026PA-00028-R00HB-05142-PA.PDF",
+     "basis": "Independent evidence audit (2026-12-08): opened §1, pp. 1-4; scope: enacted act",
+     "verification": "verified"
+    }
+   ],
+   "federal": [
+    {
+     "citation": "42 CFR §483.12(a)(2)",
+     "plain": "Federal nursing home rule: residents are free from physical or chemical restraints imposed for discipline or convenience and not required to treat medical symptoms; when indicated, the least restrictive alternative for the least time, with ongoing re-evaluation. Residential care homes are not federally certified nursing homes.",
+     "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title42-vol5/pdf/CFR-2025-title42-vol5-sec483-12.pdf",
+     "basis": "Official annual CFR edition (Oct. 1, 2025) on govinfo.gov, read 2026-12-08; eCFR returned an access-request page",
+     "verification": "verified",
+     "official_url": "https://www.govinfo.gov/content/pkg/CFR-2025-title42-vol5/pdf/CFR-2025-title42-vol5-sec483-12.pdf",
+     "official_basis": "Official annual CFR edition (Oct. 1, 2025) on govinfo.gov, read 2026-12-08; eCFR returned an access-request page"
+    },
+    {
+     "citation": "42 CFR §441.301(c)(4)",
+     "plain": "Medicaid home and community-based settings must ensure freedom from restraint and individual autonomy; specified modifications (for example to freedom of movement) need individualized justification in the person-centered plan.",
+     "url": "https://www.ecfr.gov/current/title-42/section-441.301",
+     "basis": "Independent evidence audit (2026-12-08): opened 441.301(c)(4)(iii)-(vi), especially (vi)(F); scope: federal regulation; applies to Medicaid HCBS settings, not to every residential care home",
+     "verification": "verified"
+    }
+   ],
+   "ct_history": [
+    {
+     "ref": null,
+     "text": "CGS §19a-562, which defines dementia special care units including residential care homes that lock or secure residents, traces to P.A. 06-195 (site background entry). No later bill on residential care home secured units was found in the site's 2021-2026 records.",
+     "verification": "verified",
+     "outcome": "enacted"
+    }
+   ],
+   "competing_views": [],
+   "reading": [
+    {
+     "title": "Law page: §19a-562",
+     "url": "/legislation/law/#conn-gen-stat-19a-562",
+     "why": "Exact text of the dementia special care unit definition.",
+     "official": true
+    },
+    {
+     "title": "RCSA §19-13-D6 (DSS-posted copy)",
+     "url": "https://portal.ct.gov/-/media/Departments-and-Agencies/DSS/Health-and-Home-Care/Reimbursement/RCH/RCH-Public-Health-Code.pdf",
+     "why": "RCH social/personal-care scope and RCH construction applicability are distinct from nursing-home rules.",
+     "official": true,
+     "source_type": "agency posted regulation copy",
+     "pinpoint": "19-13-D6(a)(17), (b)A; printed pp.42-43",
+     "date": "posted copy marked 4-02; subsequent amendments not fully cleared",
+     "scope": "Opened supporting passage; not a clearance of every subsequent amendment."
+    }
+   ],
+   "status": "no_bill",
+   "bills": [],
+   "last_verified": "2026-12-08",
+   "history": [
+    {
+     "date": "2026-12-08",
+     "change": "Added to the 2027 workspace with crosswalk and source notes. No 2027 bill identified."
+    },
+    {
+     "date": "2026-12-08",
+     "change": "v2: added plain-language summary, open research questions and per-claim verification; applied primary-source checks."
+    },
+    {
+     "date": "2026-12-08",
+     "change": "v4 research pass: official CGA, govinfo CFR and CMS sources; earlier bills labeled enacted or not enacted; hearing testimony and competing views added; 2027 filing check."
+    },
+    {
+     "date": "2026-12-08",
+     "change": "v5 reconciliation with an independent evidence audit: signed-act pinpoints for PA 26-68 §§188, 446, 451 and PA 26-76 §§43-44; CMS guidance read from the official cms.gov package; audit sources imported with their scope; corrections to framing."
+    }
+   ],
+   "open_questions": [
+    {
+     "text": "How many residential care homes operate secured units? (Not found.)",
+     "kind": "research"
+    },
+    {
+     "text": "Which fire occupancy rules and legal authority apply to keeping a resident in a secured unit?",
+     "kind": "verification"
+    },
+    {
+     "text": "When do Medicaid HCBS settings rules apply to residential care home residents?",
+     "kind": "verification"
+    }
+   ],
+   "summary": "Some residential care homes lock or secure areas for residents with dementia. Connecticut's dementia special care unit law (§19a-562) covers residential care homes that do this and requires disclosures, but no residential care home standard for secured units, restraints or devices such as bed rails was found in the regulations checked. This topic follows that gap.",
+   "filing_check": {
+    "text": "No 2027 bill verified. On 2026-12-08 the CGA bill status page returned \"Bill not found in Database\" for 2027 bills; the 2027 session convenes January 6, 2027.",
+    "checked": "2026-12-08",
+    "url": "https://www.cga.ct.gov/asp/cgabillstatus/cgabillstatus.asp?selBillType=Bill&which_year=2027&bill_num=HB05001"
+   },
+   "problem": "Some residential care homes lock doors or use alarms and devices to keep residents with dementia or other needs safe. Connecticut has no residential care home rule found so far on secured units, supervision levels or restraint-like devices, so residents' freedom of movement depends on each home's practice."
+  },
+  {
+   "id": "p27-6-1",
+   "number": "6.1",
+   "area": 6,
+   "settings": [
+    "NH"
+   ],
+   "title": "Phaseout of three- and four-bed nursing home rooms",
+   "question": "What happens to three- and four-bed rooms after the July 1, 2026 limit on new admissions, and should the phaseout go further while protecting current residents?",
+   "affects": "Nursing home residents in three- and four-bed rooms, homes with such rooms, DPH and DSS (bed counts and rates).",
+   "committees_recent": [
+    {
+     "name": "Aging",
+     "basis": "2026 SB 123 (PA 26-74), bed moratorium exception",
+     "bill_id": "2026-sb123"
+    }
+   ],
+   "topics": [
+    "closures_capacity",
+    "dignity_autonomy"
+   ],
+   "threads": [
+    "room-size-capacity"
+   ],
+   "watch": [],
+   "stat_keys": [
+    "snf_count",
+    "avg_daily_residents"
+   ],
+   "crosswalk": {
+    "level": "close",
+    "note": "The Room size and capacity storyline follows the two-bed limit from PA 24-141 through the 2026 waivers and its July 1, 2027 end date.",
+    "refs": [
+     {
+      "kind": "thread",
+      "ref": "room-size-capacity"
+     },
+     {
+      "kind": "act",
+      "ref": "2024-hb5046"
+     },
+     {
+      "kind": "act",
+      "ref": "2026-sb1"
+     },
+     {
+      "kind": "act",
+      "ref": "2026-sb477"
+     }
+    ]
+   },
+   "see_also": [
+    "p27-6-2"
+   ],
+   "current_law": [
+    {
+     "citation": "Conn. Gen. Stat. §19a-521b(b)-(c), as re-enacted by PA 26-68 §451",
+     "plain": "From July 1, 2026 a nursing home may not place a newly admitted resident in a room with more than two beds; a violation is class B, limited to one violation per newly admitted resident per calendar year (§19a-521b(b) as re-enacted by PA 26-68 §451). DSS may recalculate rates for bed reductions and allow fair rent for conversions (§19a-521b(c)).",
+     "url": "https://www.cga.ct.gov/2026/ACT/PA/PDF/2026PA-00068-R00SB-00001-PA.PDF#page=688",
+     "basis": "Signed PA 26-68 §451 (re-enacts §19a-521b, effective July 1, 2026), printed pp. 688-690 of 745, read 2026-12-08",
+     "verification": "verified"
+    },
+    {
+     "citation": "PA 26-68 §451 (§19a-521b(d)); PA 26-76 §§43-44",
+     "plain": "Exceptions in 2026 acts: DPH may waive the two-bed limit for a home actively developing a new small-house nursing facility, one home per project, not beyond July 1, 2027 (§19a-521b(d)). PA 26-76 §43 lets DSS find bed need below 96% occupancy for relocations that create rooms of no more than two beds (§17b-355(d)); §44 exempts a state-established nursing home for people leaving correctional facilities or served by DMHAS from §19a-521b(b) where in conflict (§17b-372a). Both effective from passage.",
+     "url": "https://www.cga.ct.gov/2026/ACT/PA/PDF/2026PA-00068-R00SB-00001-PA.PDF#page=689",
+     "basis": "Signed PA 26-68 (printed pp. 688-690) and PA 26-76 (printed pp. 32-34 of 112), read 2026-12-08",
+     "verification": "verified",
+     "official_url": "https://www.cga.ct.gov/2026/ACT/PA/PDF/2026PA-00076-R00SB-00477-PA.PDF#page=32",
+     "official_basis": "PA 26-76 §§43-44"
+    }
+   ],
+   "federal": [
+    {
+     "citation": "42 CFR §483.90(e)(1)",
+     "plain": "Bedrooms may hold no more than four residents; no more than two in facilities newly certified or with plans approved after November 28, 2016.",
+     "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title42-vol5/pdf/CFR-2025-title42-vol5-sec483-90.pdf",
+     "basis": "Official annual CFR edition (Oct. 1, 2025) on govinfo.gov, read 2026-12-08; eCFR returned an access-request page",
+     "verification": "verified",
+     "official_url": "https://www.govinfo.gov/content/pkg/CFR-2025-title42-vol5/pdf/CFR-2025-title42-vol5-sec483-90.pdf",
+     "official_basis": "Official annual CFR edition (Oct. 1, 2025) on govinfo.gov, read 2026-12-08; eCFR returned an access-request page"
+    },
+    {
+     "citation": "42 CFR §483.10(e)(4)-(8)",
+     "plain": "Federal resident rights on room changes and return are separate from an occupancy phaseout.",
+     "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title42-vol5/pdf/CFR-2025-title42-vol5-sec483-10.pdf",
+     "basis": "Independent evidence audit (2026-12-08): opened 483.10(e)(4)-(8); scope: federal regulation",
+     "verification": "verified"
+    }
+   ],
+   "ct_history": [
+    {
+     "ref": "2024-hb5046",
+     "text": "PA 24-141 set the two-bed limit for new admissions.",
+     "verification": "verified",
+     "outcome": "enacted"
+    },
+    {
+     "ref": null,
+     "text": "PA 26-68 §451 re-enacted §19a-521b with a small-house waiver ending July 1, 2027.",
+     "verification": "verified",
+     "outcome": "enacted",
+     "url": "https://www.cga.ct.gov/2026/ACT/PA/PDF/2026PA-00068-R00SB-00001-PA.PDF#page=688"
+    },
+    {
+     "ref": null,
+     "text": "PA 26-76 §§43-44: bed-need flexibility for relocations to two-bed configurations; exemption for a DOC/DMHAS nursing home.",
+     "verification": "verified",
+     "outcome": "enacted",
+     "url": "https://www.cga.ct.gov/2026/ACT/PA/PDF/2026PA-00076-R00SB-00477-PA.PDF#page=32"
+    }
+   ],
+   "competing_views": [
+    {
+     "text": "State Long-Term Care Ombudsman (2024, HB 5046): supported a two-bed limit and asked that it happen through attrition within residents' room-change rights.",
+     "source_url": "https://www.cga.ct.gov/aspx/CGADisplayTestimonies/CGADisplayTestimony.aspx?bill=HB-05046&doc_year=2024"
+    },
+    {
+     "text": "Statewide Coalition of Presidents of Resident Councils (2024, HB 5046): sharing a room with up to three others harms sleep, privacy and dignity.",
+     "source_url": "https://www.cga.ct.gov/aspx/CGADisplayTestimonies/CGADisplayTestimony.aspx?bill=HB-05046&doc_year=2024"
+    },
+    {
+     "text": "LeadingAge Connecticut (2024, HB 5046): supported the concept but asked for capital funding and the option to reduce licensed beds.",
+     "source_url": "https://www.cga.ct.gov/aspx/CGADisplayTestimonies/CGADisplayTestimony.aspx?bill=HB-05046&doc_year=2024"
+    }
+   ],
+   "reading": [
+    {
+     "title": "Room size storyline",
+     "url": "/legislation/#thread-room-size-capacity",
+     "why": "Every step of the limit with sources.",
+     "official": true
+    },
+    {
+     "title": "OLR 2026 Acts Affecting Seniors",
+     "url": "https://prdext3.cga.ct.gov/2026/rpt/pdf/2026-R-0085.pdf",
+     "why": "The 2026 waiver and bed-need changes.",
+     "official": true
+    },
+    {
+     "title": "CT-TWOBED-BASE",
+     "url": "https://www.cga.ct.gov/2024/act/Pa/pdf/2024PA-00141-R00HB-05046-PA.PDF",
+     "why": "PA24-141 adds newly-admitted-resident limit from July1 2026, ClassB treatment with one-per-resident annual limitation and rate-adjustment authority.",
+     "official": true,
+     "source_type": "enacted act",
+     "pinpoint": "s.1, 19a-521b(b)-(c); pp.1-2",
+     "date": "from passage; operative admissions date 2026-07-01",
+     "scope": "Opened supporting passage; not a clearance of every subsequent amendment."
+    },
+    {
+     "title": "FED-ROOM-MOVE",
+     "url": "https://www.ecfr.gov/current/title-42/section-483.10",
+     "why": "Resident room-change and return rights remain separate from an occupancy phaseout.",
+     "official": true,
+     "source_type": "federal regulation",
+     "pinpoint": "483.10(e)(4)-(8)",
+     "date": "current eCFR displayed through 2026-11-13",
+     "scope": "Opened supporting passage; not a clearance of every subsequent amendment."
+    }
+   ],
+   "status": "no_bill",
+   "bills": [],
+   "last_verified": "2026-12-08",
+   "history": [
+    {
+     "date": "2026-12-08",
+     "change": "Added to the 2027 workspace with crosswalk and source notes. No 2027 bill identified."
+    },
+    {
+     "date": "2026-12-08",
+     "change": "v2: added plain-language summary, open research questions and per-claim verification; applied primary-source checks."
+    },
+    {
+     "date": "2026-12-08",
+     "change": "v4 research pass: official CGA, govinfo CFR and CMS sources; earlier bills labeled enacted or not enacted; hearing testimony and competing views added; 2027 filing check."
+    },
+    {
+     "date": "2026-12-08",
+     "change": "v5 reconciliation with an independent evidence audit: signed-act pinpoints for PA 26-68 §§188, 446, 451 and PA 26-76 §§43-44; CMS guidance read from the official cms.gov package; audit sources imported with their scope; corrections to framing."
+    }
+   ],
+   "open_questions": [
+    {
+     "text": "How many three- and four-bed rooms remain? (Not found.)",
+     "kind": "research"
+    },
+    {
+     "text": "Does readmission after a hospital stay count as a new admission under §19a-521b?",
+     "kind": "implementation"
+    },
+    {
+     "text": "Confirm §19a-521b on cga.ct.gov.",
+     "kind": "verification"
+    }
+   ],
+   "summary": "Since July 1, 2026, Connecticut nursing homes may not place a newly admitted resident in a room with more than two beds (§19a-521b). Current residents do not have to move. Two 2026 laws added exceptions: a small-house development waiver that cannot run past July 1, 2027, and an exception for certain state-established homes. This topic follows the rest of the phaseout.",
+   "filing_check": {
+    "text": "No 2027 bill verified. On 2026-12-08 the CGA bill status page returned \"Bill not found in Database\" for 2027 bills; the 2027 session convenes January 6, 2027.",
+    "checked": "2026-12-08",
+    "url": "https://www.cga.ct.gov/asp/cgabillstatus/cgabillstatus.asp?selBillType=Bill&which_year=2027&bill_num=HB05001"
+   },
+   "problem": "Some Connecticut nursing home residents still share a room with two or three other people. Since July 1, 2026 new admissions may not go into rooms with more than two beds, but existing three- and four-bed rooms and 2026 waivers keep the practice going."
+  },
+  {
+   "id": "p27-6-2",
+   "number": "6.2",
+   "area": 6,
+   "settings": [
+    "NH",
+    "RCH"
+   ],
+   "title": "Resident room window standards",
+   "question": "Are Connecticut's resident room window standards adequate for light, air and safety?",
+   "affects": "Residents of nursing homes and other licensed long-term care settings, and facilities planning renovations or new construction.",
+   "committees_recent": [],
+   "topics": [
+    "dignity_autonomy"
+   ],
+   "threads": [],
+   "watch": [],
+   "stat_keys": [],
+   "crosswalk": {
+    "level": "law_only",
+    "note": "The law page quotes RCSA §19-13-D8t(v), the nursing home physical plant rules that include window sill height and storm or insulated windows. No storyline, watch item or bill follows window standards.",
+    "refs": [
+     {
+      "kind": "law",
+      "ref": "ct-rcsa-19-13-d8t-v"
+     },
+     {
+      "kind": "topic",
+      "ref": "dignity_autonomy"
+     }
+    ]
+   },
+   "see_also": [
+    "p27-6-1"
+   ],
+   "current_law": [
+    {
+     "citation": "RCSA §19-13-D8t(v)",
+     "plain": "Nursing home physical plant standards, including window sills no higher than three feet and storm or insulated glass.",
+     "url": "/legislation/law/#ct-rcsa-19-13-d8t-v",
+     "authority_id": "ct-rcsa-19-13-d8t-v",
+     "basis": "Official copy saved 2026-11-12, quoted word for word on the law page",
+     "verification": "verified"
+    },
+    {
+     "citation": "RCSA §19-13-D6",
+     "plain": "Residential care homes: sills no higher than three feet; screens on operable windows.",
+     "url": "https://www.law.cornell.edu/regulations/connecticut/Regs-Conn-State-Agencies-SS-19-13-D6",
+     "basis": "Unofficial copy (Cornell LII). Confirm on eRegulations.",
+     "verification": "verified_unofficial"
+    },
+    {
+     "citation": "RCSA §19-13-D8t(c)(1)-(5)",
+     "plain": "Nursing home physical plant rules include a waiver procedure, with conditions protecting health and safety.",
+     "url": "https://eregulations.ct.gov/eRegsPortal/Browse/RCSA/Title_19Subtitle_19-13-DSection_19-13-d8t/",
+     "basis": "Independent evidence audit (2026-12-08): opened 19-13-D8t(c)(1)-(5); scope: eRegulations page last updated 2026-03-19",
+     "verification": "verified"
+    }
+   ],
+   "federal": [
+    {
+     "citation": "42 CFR §483.90(e)(1)(vi)",
+     "plain": "Each bedroom must have at least one window to the outside.",
+     "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title42-vol5/pdf/CFR-2025-title42-vol5-sec483-90.pdf",
+     "basis": "Official annual CFR edition (Oct. 1, 2025) on govinfo.gov, read 2026-12-08; eCFR returned an access-request page",
+     "verification": "verified",
+     "official_url": "https://www.govinfo.gov/content/pkg/CFR-2025-title42-vol5/pdf/CFR-2025-title42-vol5-sec483-90.pdf",
+     "official_basis": "Official annual CFR edition (Oct. 1, 2025) on govinfo.gov, read 2026-12-08; eCFR returned an access-request page"
+    }
+   ],
+   "ct_history": [
+    {
+     "ref": null,
+     "text": "No Connecticut bill on resident room windows was found in the site's 2021-2026 bill and act records. Earlier history not yet searched.",
+     "verification": "verified",
+     "outcome": "background"
+    }
+   ],
+   "competing_views": [],
+   "reading": [
+    {
+     "title": "Law page: RCSA §19-13-D8t(v)",
+     "url": "/legislation/law/#ct-rcsa-19-13-d8t-v",
+     "why": "Exact current nursing home window text.",
+     "official": true
+    },
+    {
+     "title": "RCSA §19-13-D6 windows (DSS-posted copy)",
+     "url": "https://portal.ct.gov/-/media/Departments-and-Agencies/DSS/Health-and-Home-Care/Reimbursement/RCH/RCH-Public-Health-Code.pdf",
+     "why": "RCH rules distinguish new work/ownership changes and specify sill height and insulated/storm glazing.",
+     "official": true,
+     "source_type": "agency posted regulation copy",
+     "pinpoint": "19-13-D6(b)A and B(3); printed pp.42-43",
+     "date": "posted copy marked 4-02; current-code clearance incomplete",
+     "scope": "Opened supporting passage; not a clearance of every subsequent amendment."
+    }
+   ],
+   "status": "no_bill",
+   "bills": [],
+   "last_verified": "2026-12-08",
+   "history": [
+    {
+     "date": "2026-12-08",
+     "change": "Added to the 2027 workspace with crosswalk and source notes. No 2027 bill identified."
+    },
+    {
+     "date": "2026-12-08",
+     "change": "v2: added plain-language summary, open research questions and per-claim verification; applied primary-source checks."
+    },
+    {
+     "date": "2026-12-08",
+     "change": "v4 research pass: official CGA, govinfo CFR and CMS sources; earlier bills labeled enacted or not enacted; hearing testimony and competing views added; 2027 filing check."
+    },
+    {
+     "date": "2026-12-08",
+     "change": "v5 reconciliation with an independent evidence audit: signed-act pinpoints for PA 26-68 §§188, 446, 451 and PA 26-76 §§43-44; CMS guidance read from the official cms.gov package; audit sources imported with their scope; corrections to framing."
+    }
+   ],
+   "open_questions": [
+    {
+     "text": "How do the standards differ for new construction, renovation and existing buildings, and what waivers are outstanding?",
+     "kind": "research"
+    },
+    {
+     "text": "How do building and fire codes interact with window rules?",
+     "kind": "verification"
+    },
+    {
+     "text": "No Connecticut bill history on windows found.",
+     "kind": "research"
+    }
+   ],
+   "summary": "Windows affect light, air, comfort and safety in residents' rooms. Nursing home rules (RCSA §19-13-D8t) already set sill heights, storm or insulated glass and screens; residential care home rules (§19-13-D6) set sills and screens; federal rules require at least one window to the outside. This topic follows whether those standards are enough and how they apply to existing buildings.",
+   "filing_check": {
+    "text": "No 2027 bill verified. On 2026-12-08 the CGA bill status page returned \"Bill not found in Database\" for 2027 bills; the 2027 session convenes January 6, 2027.",
+    "checked": "2026-12-08",
+    "url": "https://www.cga.ct.gov/asp/cgabillstatus/cgabillstatus.asp?selBillType=Bill&which_year=2027&bill_num=HB05001"
+   },
+   "problem": "Natural light, fresh air and a draft-free room affect comfort and health. Connecticut's nursing home building code sets some window rules, but this research brief asks whether glass area, operable windows and drafts are covered well enough, especially in older buildings."
+  },
+  {
+   "id": "p27-6-3",
+   "number": "6.3",
+   "area": 6,
+   "settings": [
+    "NH",
+    "RCH"
+   ],
+   "title": "Personal needs allowance increase and indexing",
+   "question": "Should the monthly personal needs allowance for Medicaid residents of long-term care facilities rise from $75 and be adjusted each year?",
+   "affects": "Medicaid residents of nursing homes and other long-term care facilities who keep the allowance from their income, and DSS.",
+   "committees_recent": [
+    {
+     "name": "Aging",
+     "basis": "2026 HB 5300, allowance cost-of-living adjustment (not enacted)",
+     "bill_id": "2026-hb5300"
+    }
+   ],
+   "topics": [
+    "aging_financing",
+    "dignity_autonomy"
+   ],
+   "threads": [
+    "paying-for-care"
+   ],
+   "watch": [
+    "2027-watch-pna"
+   ],
+   "stat_keys": [
+    "avg_daily_residents"
+   ],
+   "crosswalk": {
+    "level": "close",
+    "note": "The personal needs allowance watch item and the Paying for care storyline follow the 2021 increase to $75 and 2026 HB 5300.",
+    "refs": [
+     {
+      "kind": "watch",
+      "ref": "2027-watch-pna"
+     },
+     {
+      "kind": "thread",
+      "ref": "paying-for-care"
+     },
+     {
+      "kind": "bill",
+      "ref": "2026-hb5300"
+     },
+     {
+      "kind": "act",
+      "ref": "2021-sb1202"
+     }
+    ]
+   },
+   "see_also": [],
+   "current_law": [
+    {
+     "citation": "DSS program standards (effective July 1, 2026)",
+     "plain": "DSS lists separate figures: $75 personal needs allowance for nursing facility residents; $34.75 personal needs allowance for boarding-home (rated housing, including residential care home) residents under the State Supplement; and a $469.70 boarding-home income disregard (from Jan. 1, 2026). These are different calculations.",
+     "url": "https://portal.ct.gov/dss/-/media/departments-and-agencies/dss/fact-sheets-and-issue-briefs/fact-sheets/dss-program-standards-chart-effective-070126.pdf",
+     "basis": "Independent evidence audit (2026-12-08): opened p. 1, SNF PNA and AABD/MAABD fields; scope: agency chart; amounts as of July 1, 2026",
+     "verification": "verified"
+    },
+    {
+     "citation": "Personal needs allowance amount",
+     "plain": "$75 a month under current law, per OLR as cited in the 2026 HB 5300 fiscal note.",
+     "url": "https://prdext3.cga.ct.gov/2026/FC/PDF/2026HB-05300-R000043-FC.PDF",
+     "basis": "Fiscal note read 2026-12-08",
+     "verification": "verified"
+    },
+    {
+     "citation": "Conn. Gen. Stat. §17b-106(b) and §17b-272",
+     "plain": "§17b-272 sets the personal needs allowance for Medicaid residents of long-term care facilities at $75 a month; §17b-106(b) provides a state supplement payment for Medicaid and SSI recipients in long-term care facilities sufficient to raise their allowance to $75 a month, paid to the facility for the resident's account.",
+     "url": "https://www.cga.ct.gov/2026/sup/chap_319s.htm#sec_17b-106",
+     "basis": "Official CGA 2026 Supplement page (includes 2025 acts), read 2026-12-08; not a clearance of all 2026 acts; §17b-272 from the statutes revised to Jan. 1, 2025; neither section appears in PA 26-68, 26-76 or 26-103",
+     "verification": "verified",
+     "verification_note": "Complete population coverage of both sections and all 2026 acts not cleared."
+    }
+   ],
+   "federal": [
+    {
+     "citation": "42 CFR §435.725(c)(1)(i)",
+     "plain": "The protected personal needs allowance for an institutionalized aged, blind or disabled individual must be at least $30 a month, \"reasonable in amount for clothing and other personal needs\" (§435.725(c)(1)(i)).",
+     "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title42-vol4/pdf/CFR-2025-title42-vol4-sec435-725.pdf",
+     "basis": "Official annual CFR (Oct. 1, 2025 edition) on govinfo.gov, read 2026-12-08",
+     "verification": "verified"
+    },
+    {
+     "citation": "42 CFR §483.10(f)(11)(i)(E)",
+     "plain": "During a covered Medicare or Medicaid stay, a nursing home may not charge residents for routine personal hygiene items and services (for example soap, toothpaste, shaving supplies, incontinence supplies). The allowance is for personal-choice and noncovered items.",
+     "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title42-vol5/pdf/CFR-2025-title42-vol5-sec483-10.pdf",
+     "basis": "Official annual CFR (Oct. 1, 2025 edition) on govinfo.gov, read 2026-12-08",
+     "verification": "verified"
+    }
+   ],
+   "ct_history": [
+    {
+     "ref": "2021-sb1202",
+     "text": "June Special Session PA 21-2 raised the allowance from $60 to $75.",
+     "verification": "verified",
+     "outcome": "enacted"
+    },
+    {
+     "ref": null,
+     "text": "2025 HB 6775 kept the $75 base and proposed annual increases of 25% of the SSI cost-of-living adjustment (facility definition did not include residential care homes). OFA estimated $0.5-0.8 million in FY 26 and $1-1.6 million in FY 27. Aging Committee favorable; referred to Appropriations April 29, 2025; not enacted.",
+     "verification": "verified",
+     "url": "https://www.cga.ct.gov/2025/TOB/H/PDF/2025HB-06775-R01-HB.PDF",
+     "outcome": "not_enacted"
+    },
+    {
+     "ref": "2026-hb5300",
+     "text": "2026 HB 5300: annual increase equal to 25% of the SSI cost-of-living adjustment; fiscal note about $600,000 in FY 27 and $1.2 million in FY 28; returned from Appropriations and remained on the House calendar; not enacted.",
+     "verification": "verified",
+     "outcome": "not_enacted"
+    }
+   ],
+   "competing_views": [
+    {
+     "text": "State Long-Term Care Ombudsman, a regional ombudsman, the resident council coalition and Connecticut Legal Services (2025-2026, HB 6775 and HB 5300): the allowance is residents' main money of their own and should keep pace with costs; CLS noted HB 6775 did not raise the $75 base.",
+     "source_url": "https://www.cga.ct.gov/aspx/CGADisplayTestimonies/CGADisplayTestimony.aspx?bill=HB-05300&doc_year=2026"
+    },
+    {
+     "text": "Resident council leaders (2026, HB 5300): a $25 facility haircut uses about a third of the allowance; residents trade off laundry, clothing and grooming.",
+     "source_url": "https://www.cga.ct.gov/aspx/CGADisplayTestimonies/CGADisplayTestimony.aspx?bill=HB-05300&doc_year=2026"
+    },
+    {
+     "text": "DSS (2025 and 2026): could not support the bills because costs were not in the Governor's budget, noting Connecticut's $75 is as high as or higher than most Northeast states and above the $30 federal minimum.",
+     "source_url": "https://www.cga.ct.gov/aspx/CGADisplayTestimonies/CGADisplayTestimony.aspx?bill=HB-05300&doc_year=2026"
+    },
+    {
+     "text": "LeadingAge Connecticut & Rhode Island (2026, HB 5300): supported the concept.",
+     "source_url": "https://www.cga.ct.gov/aspx/CGADisplayTestimonies/CGADisplayTestimony.aspx?bill=HB-05300&doc_year=2026"
+    }
+   ],
+   "reading": [
+    {
+     "title": "2026 HB 5300 fiscal note",
+     "url": "https://prdext3.cga.ct.gov/2026/FC/PDF/2026HB-05300-R000043-FC.PDF",
+     "why": "Current $75 amount and cost of a 25% SSI COLA indexing.",
+     "official": true
+    },
+    {
+     "title": "Paying for care storyline",
+     "url": "/legislation/#thread-paying-for-care",
+     "why": "The 2021 increase and the 2026 attempt.",
+     "official": true
+    },
+    {
+     "title": "2025 HB 6775 bill history",
+     "url": "https://prdext3.cga.ct.gov/2025/cbs/H/pdf/HB-6775.pdf",
+     "why": "The 2025 attempt and where it stopped.",
+     "official": true
+    },
+    {
+     "title": "DSS residential care homes page (rated-housing PNA and disregard)",
+     "url": "https://portal.ct.gov/dss/health-and-home-care/long-term-care/residential-care-homes-rch",
+     "why": "DSS states rated-housing PNA remains $34.75 and disregard increases to $469.70 Jan2026.",
+     "official": true,
+     "source_type": "agency implementation",
+     "pinpoint": "General Information; Jan2026 and July2024 notices",
+     "date": "2026-01-01 disregard; posted PNA retained",
+     "scope": "Opened supporting passage; not a clearance of every subsequent amendment."
+    },
+    {
+     "title": "2025 HB 6775 OFA fiscal note",
+     "url": "https://www.cga.ct.gov/2025/FN/PDF/2025HB-06775-R000025-FN.PDF",
+     "why": "OFA estimates FY26 $0.5-0.8m and FY27 $1-1.6m; assumes approximately $6-9 annual increment.",
+     "official": true,
+     "source_type": "official fiscal note",
+     "pinpoint": "p.1, Explanation",
+     "date": "2025-02-26",
+     "scope": "Opened supporting passage; not a clearance of every subsequent amendment."
+    },
+    {
+     "title": "2025 HB 6775 bill history",
+     "url": "https://www.cga.ct.gov/ASP/CGABILLSTATUS/cgabillstatus.asp?selBillType=Bill&bill_num=HB06775&which_year=2025",
+     "why": "History ends with House referral to Appropriations April29 2025, no enactment recorded.",
+     "official": true,
+     "source_type": "official bill history",
+     "pinpoint": "Bill History",
+     "date": "2025-04-29 final entry",
+     "scope": "Opened supporting passage; not a clearance of every subsequent amendment."
+    },
+    {
+     "title": "2026 HB 5300 bill history",
+     "url": "https://www.cga.ct.gov/ASP/CGABILLSTATUS/cgabillstatus.asp?selBillType=Bill&bill_num=HB05300&which_year=2026",
+     "why": "2026 successor HB5300 returned from Appropriations and remained on House calendar; official LTCOP page says it did not pass.",
+     "official": true,
+     "source_type": "official bill history",
+     "pinpoint": "Bill History, Apr13-15 entries",
+     "date": "2026-04-15 final entry",
+     "scope": "Opened supporting passage; not a clearance of every subsequent amendment."
+    },
+    {
+     "title": "FED-PNA-COVERED-ITEMS",
+     "url": "https://www.ecfr.gov/current/title-42/section-483.10",
+     "why": "Routine personal hygiene supplies/services covered by Medicare/Medicaid may not be charged to personal funds.",
+     "official": true,
+     "source_type": "federal regulation",
+     "pinpoint": "483.10(f)(11)(i)(E), (ii)(D)",
+     "date": "current eCFR through 2026-11-13",
+     "scope": "Opened supporting passage; not a clearance of every subsequent amendment."
+    }
+   ],
+   "status": "no_bill",
+   "bills": [],
+   "last_verified": "2026-12-08",
+   "history": [
+    {
+     "date": "2026-12-08",
+     "change": "Added to the 2027 workspace with crosswalk and source notes. No 2027 bill identified."
+    },
+    {
+     "date": "2026-12-08",
+     "change": "v2: added plain-language summary, open research questions and per-claim verification; applied primary-source checks."
+    },
+    {
+     "date": "2026-12-08",
+     "change": "v4 research pass: official CGA, govinfo CFR and CMS sources; earlier bills labeled enacted or not enacted; hearing testimony and competing views added; 2027 filing check."
+    },
+    {
+     "date": "2026-12-08",
+     "change": "v5 reconciliation with an independent evidence audit: signed-act pinpoints for PA 26-68 §§188, 446, 451 and PA 26-76 §§43-44; CMS guidance read from the official cms.gov package; audit sources imported with their scope; corrections to framing."
+    }
+   ],
+   "open_questions": [
+    {
+     "text": "Which institutions and residents do §17b-106(b) and §17b-272 cover (for example, are residential care homes included)?",
+     "kind": "verification"
+    },
+    {
+     "text": "How many residents receive the allowance? (Not found in the fiscal note.)",
+     "kind": "research"
+    },
+    {
+     "text": "How would different indexing methods compare over time?",
+     "kind": "implementation"
+    }
+   ],
+   "summary": "Medicaid residents of nursing homes keep a small monthly personal needs allowance from their income for personal items. In Connecticut it is $75, set in 2021. Bills to add annual cost-of-living increases were reported favorably in 2025 (HB 6775) and 2026 (HB 5300) but did not pass. This topic follows the amount and indexing.",
+   "filing_check": {
+    "text": "No 2027 bill verified. On 2026-12-08 the CGA bill status page returned \"Bill not found in Database\" for 2027 bills; the 2027 session convenes January 6, 2027.",
+    "checked": "2026-12-08",
+    "url": "https://www.cga.ct.gov/asp/cgabillstatus/cgabillstatus.asp?selBillType=Bill&which_year=2027&bill_num=HB05001"
+   },
+   "problem": "Medicaid nursing home residents keep $75 a month of their own income for personal-choice items and services the home does not cover, such as clothing, haircuts, a phone or gifts; routine hygiene supplies are covered by the home. The amount was last raised in 2021 and does not rise with prices. Residential care home residents have a separate, lower allowance ($34.75) under a different program."
+  },
+  {
+   "id": "p27-7-1",
+   "number": "7.1",
+   "area": 7,
+   "settings": [
+    "NH"
+   ],
+   "title": "Oversight coordination and early intervention in high-risk facilities",
+   "question": "Should state agencies identify facilities with repeated staffing, care or safety problems earlier and act before serious harm, with better follow-through on corrective action?",
+   "affects": "Residents of homes with repeated problems, DPH, DSS, the Ombudsman program and homes under corrective action.",
+   "committees_recent": [],
+   "topics": [
+    "quality_oversight"
+   ],
+   "threads": [
+    "ownership-transparency"
+   ],
+   "watch": [],
+   "stat_keys": [
+    "harm_citations_3yr",
+    "ij_citations_3yr",
+    "federal_fines_3yr",
+    "low_star_homes"
+   ],
+   "crosswalk": {
+    "level": "related",
+    "note": "The quality and oversight topic covers inspections and penalties, and the ownership storyline records PA 24-141 receivership and plan-of-correction penalties and PA 25-96 disciplinary grounds. No item follows early-intervention coordination.",
+    "refs": [
+     {
+      "kind": "topic",
+      "ref": "quality_oversight"
+     },
+     {
+      "kind": "act",
+      "ref": "2024-hb5046"
+     },
+     {
+      "kind": "act",
+      "ref": "2025-hb6978"
+     }
+    ]
+   },
+   "see_also": [
+    "p27-7-2",
+    "p27-7-3",
+    "p27-7-4",
+    "p27-4-1",
+    "p27-3-1",
+    "p27-2-1"
+   ],
+   "current_law": [
+    {
+     "citation": "PA 25-96",
+     "plain": "DPH may discipline institutions for a substantial failure to comply, including a civil penalty of up to $25,000; no penalty for violations arising from complaints filed before July 1, 2024, except abuse or neglect violations as defined in 42 CFR 483.5.",
+     "url": "https://www.cga.ct.gov/2025/ACT/PA/PDF/2025PA-00096-R00HB-06978-PA.PDF",
+     "basis": "Signed act read 2026-12-08 (printed pp. 8-9)",
+     "verification": "verified"
+    },
+    {
+     "citation": "Conn. Gen. Stat. §§19a-496(b), 17b-357, 19a-543",
+     "plain": "Plan-of-correction duties, DSS remedies including temporary management, and receivership grounds, the existing toolset.",
+     "url": "https://www.cga.ct.gov/current/pub/chap_368v.htm#sec_19a-496",
+     "basis": "Official CGA chapter page (statutes revised to Jan. 1, 2025), read 2026-12-08; not listed in the 2026 Supplement (other 2026 acts not cleared); §17b-357 from chapter 319y",
+     "verification": "verified",
+     "official_url": "https://www.cga.ct.gov/current/pub/chap_319y.htm#sec_17b-357",
+     "official_basis": "§17b-357 (chapter 319y)"
+    }
+   ],
+   "federal": [],
+   "ct_history": [
+    {
+     "ref": "2024-hb5046",
+     "text": "PA 24-141: receivership triggers, plan-of-correction penalties.",
+     "verification": "verified",
+     "outcome": "enacted"
+    },
+    {
+     "ref": "2025-hb6978",
+     "text": "PA 25-96: wider DPH disciplinary grounds.",
+     "verification": "verified",
+     "outcome": "enacted"
+    }
+   ],
+   "competing_views": [
+    {
+     "text": "Connecticut Association of Health Care Facilities (2024, HB 5046): opposed loosening the receivership standard as drafted and offered substitute language.",
+     "source_url": "https://www.cga.ct.gov/aspx/CGADisplayTestimonies/CGADisplayTestimony.aspx?bill=HB-05046&doc_year=2024"
+    },
+    {
+     "text": "Nursing home administrators (2024, HB 5046): opposed letting receivers be people other than licensed nursing home administrators.",
+     "source_url": "https://www.cga.ct.gov/aspx/CGADisplayTestimonies/CGADisplayTestimony.aspx?bill=HB-05046&doc_year=2024"
+    }
+   ],
+   "reading": [
+    {
+     "title": "Inspections tool",
+     "url": "/staffing/tools/nursing-home-inspections.html",
+     "why": "Citations, complaints and resident rights findings for each home.",
+     "official": true
+    },
+    {
+     "title": "Persistent staffing patterns",
+     "url": "/staffing/tools/nursing-home-persistent-staffing-patterns.html",
+     "why": "Homes low for several quarters in a row.",
+     "official": true
+    },
+    {
+     "title": "PA 24-141 §6 (plans of correction)",
+     "url": "https://www.cga.ct.gov/2024/act/Pa/pdf/2024PA-00141-R00HB-05046-PA.PDF",
+     "why": "Accepted correction plans must specify action, dates, monitoring and responsible role; failure can support discipline.",
+     "official": true,
+     "source_type": "enacted act",
+     "pinpoint": "s.6, 19a-496(b); pp.10-11",
+     "date": "from passage",
+     "scope": "Opened supporting passage; not a clearance of every subsequent amendment."
+    }
+   ],
+   "status": "no_bill",
+   "bills": [],
+   "last_verified": "2026-12-08",
+   "history": [
+    {
+     "date": "2026-12-08",
+     "change": "Added to the 2027 workspace with crosswalk and source notes. No 2027 bill identified."
+    },
+    {
+     "date": "2026-12-08",
+     "change": "v2: added plain-language summary, open research questions and per-claim verification; applied primary-source checks."
+    },
+    {
+     "date": "2026-12-08",
+     "change": "v4 research pass: official CGA, govinfo CFR and CMS sources; earlier bills labeled enacted or not enacted; hearing testimony and competing views added; 2027 filing check."
+    },
+    {
+     "date": "2026-12-08",
+     "change": "v5 reconciliation with an independent evidence audit: signed-act pinpoints for PA 26-68 §§188, 446, 451 and PA 26-76 §§43-44; CMS guidance read from the official cms.gov package; audit sources imported with their scope; corrections to framing."
+    }
+   ],
+   "open_questions": [
+    {
+     "text": "What triggers do DPH and DSS use today to flag a high-risk home? No published criteria found.",
+     "kind": "research"
+    },
+    {
+     "text": "What information can the Ombudsman share under 45 CFR §1324.11(e)(3) without disclosing cases?",
+     "kind": "implementation"
+    },
+    {
+     "text": "Read §§19a-496(b), 17b-357 and 19a-543 as amended by PA 24-141.",
+     "kind": "verification"
+    }
+   ],
+   "summary": "DPH and DSS already have tools when a nursing home is in trouble: plans of correction, penalties, temporary management and receivership, several strengthened in 2024 (PA 24-141) and 2025 (PA 25-96). This topic follows whether the agencies should act earlier and more predictably on homes with repeated problems.",
+   "filing_check": {
+    "text": "No 2027 bill verified. On 2026-12-08 the CGA bill status page returned \"Bill not found in Database\" for 2027 bills; the 2027 session convenes January 6, 2027.",
+    "checked": "2026-12-08",
+    "url": "https://www.cga.ct.gov/asp/cgabillstatus/cgabillstatus.asp?selBillType=Bill&which_year=2027&bill_num=HB05001"
+   },
+   "problem": "Problems at struggling nursing homes often show up early in complaints, staffing data and repeat citations before a crisis. Connecticut agencies have strong tools, including temporary managers and receivership, but no defined process was found for spotting high-risk homes early and agreeing on who acts."
+  },
+  {
+   "id": "p27-7-2",
+   "number": "7.2",
+   "area": 7,
+   "settings": [
+    "NH",
+    "RCH",
+    "MRC"
+   ],
+   "title": "Ombudsman access to resident records and internal investigations",
+   "question": "Which resident records may Ombudsman representatives see under Connecticut law, with the consent federal law requires, and should state law say so more precisely?",
+   "affects": "Residents and their representatives, facilities, and Ombudsman representatives.",
+   "committees_recent": [],
+   "topics": [
+    "ombudsman_program"
+   ],
+   "threads": [],
+   "watch": [],
+   "stat_keys": [
+    "ltcop_complaints",
+    "ltcop_visits"
+   ],
+   "crosswalk": {
+    "level": "related",
+    "note": "The act list includes PA 24-39 (Ombudsman-related notice and records access changes for assisted living), and the law page quotes the federal access rule and Connecticut's Ombudsman regulations. No storyline or watch item follows records access.",
+    "refs": [
+     {
+      "kind": "act",
+      "ref": "2024-hb5001"
+     },
+     {
+      "kind": "topic",
+      "ref": "ombudsman_program"
+     },
+     {
+      "kind": "law",
+      "ref": "45cfr-1324-11-e"
+     },
+     {
+      "kind": "law",
+      "ref": "ct-rcsa-17b-411-9-b"
+     }
+    ]
+   },
+   "see_also": [
+    "p27-7-1",
+    "p27-7-3"
+   ],
+   "current_law": [
+    {
+     "citation": "Conn. Gen. Stat. §17a-878(a) (formerly §17a-415)",
+     "plain": "Access to facilities and residents, and to medical and social records, including the discharge plan (added by PA 23-48), with permission of the resident or legal representative, when the resident cannot consent and has none, or in a complaint investigation when the representative refuses and is believed not to act in the resident's interest. Renumbered in 2023.",
+     "url": "https://www.cga.ct.gov/current/pub/chap_319l.htm#sec_17a-878",
+     "basis": "Official CGA text (statutes revised to Jan. 1, 2025, which include 2024 acts), read 2026-12-08",
+     "verification": "verified",
+     "official_url": "https://www.cga.ct.gov/current/pub/chap_319l.htm#sec_17a-878",
+     "official_basis": "Official CGA text (statutes revised to Jan. 1, 2025, which include 2024 acts), read 2026-12-08"
+    },
+    {
+     "citation": "RCSA §17b-411-9(b)",
+     "plain": "Prompt access to a resident's records by the State Ombudsman or designee, under listed conditions.",
+     "url": "/legislation/law/#ct-rcsa-17b-411-9-b",
+     "authority_id": "ct-rcsa-17b-411-9-b",
+     "basis": "Official copy saved 2026-11-12, quoted word for word on the law page",
+     "verification": "verified"
+    }
+   ],
+   "federal": [
+    {
+     "citation": "45 CFR §1324.11(e)(2)",
+     "plain": "Federal procedures for Ombudsman access to residents and records, including consent rules and that HIPAA does not bar access.",
+     "url": "/legislation/law/#45cfr-1324-11-e",
+     "authority_id": "45cfr-1324-11-e",
+     "basis": "Official copy saved 2026-11-12, quoted word for word on the law page",
+     "verification": "verified"
+    },
+    {
+     "citation": "42 CFR §483.75(h)",
+     "plain": "A state or the Secretary may not require disclosure of quality assessment and assurance committee records except insofar as related to the committee's compliance. This protects committee records, not every document a facility labels quality assurance.",
+     "url": "https://www.ecfr.gov/current/title-42/section-483.75",
+     "basis": "Independent evidence audit (2026-12-08): opened 42 CFR 483.75(h); scope: federal regulation",
+     "verification": "verified"
+    }
+   ],
+   "ct_history": [
+    {
+     "ref": "2024-hb5001",
+     "text": "PA 24-39: Ombudsman-related notice and records access changes for assisted living agencies and managed residential communities.",
+     "verification": "verified",
+     "outcome": "enacted"
+    },
+    {
+     "ref": null,
+     "text": "PA 23-48 added the discharge plan to the records the Ombudsman may access; the section was renumbered from §17a-415 to §17a-878 in 2023.",
+     "verification": "verified_unofficial",
+     "url": "https://www.cga.ct.gov/current/pub/chap_319l.htm#sec_17a-878",
+     "outcome": "enacted",
+     "verification_note": "Official history note confirms the PA 23-48 §2 amendment; the year of renumbering from §17a-415 is not yet confirmed from an official source."
+    }
+   ],
+   "competing_views": [],
+   "reading": [
+    {
+     "title": "Law page: 45 CFR §1324.11(e)",
+     "url": "/legislation/law/#45cfr-1324-11-e",
+     "why": "The federal access and consent rules, word for word.",
+     "official": true
+    },
+    {
+     "title": "Colorado C.R.S. 26-11.5-108 (unofficial copy)",
+     "url": "https://colorado.public.law/statutes/crs_26-11.5-108",
+     "why": "A comparison state's access statute: immediate access with ID; records with consent.",
+     "official": false
+    },
+    {
+     "title": "PA 23-48 §2 (Ombudsman records access)",
+     "url": "https://www.cga.ct.gov/2023/act/pa/pdf/2023PA-00048-R00HB-05781-PA.pdf",
+     "why": "Connecticut expressly includes discharge plans and provides specified no-consent/conflict access scenarios.",
+     "official": true,
+     "source_type": "enacted act",
+     "pinpoint": "s.2, 17a-878(a); pp.3-4",
+     "date": "from passage",
+     "scope": "Opened supporting passage; not a clearance of every subsequent amendment."
+    },
+    {
+     "title": "45 CFR 1324.11(e)(2) (eCFR)",
+     "url": "https://www.ecfr.gov/current/title-45/section-1324.11",
+     "why": "Federal rule includes other records, copies, documented accessible/oral consent, Ombudsman approval conditions and HIPAA clarification.",
+     "official": true,
+     "source_type": "federal regulation",
+     "pinpoint": "1324.11(e)(2)(iv)-(vii)",
+     "date": "current eCFR through 2026-11-25",
+     "scope": "Opened supporting passage; not a clearance of every subsequent amendment."
+    }
+   ],
+   "status": "no_bill",
+   "bills": [],
+   "last_verified": "2026-12-08",
+   "history": [
+    {
+     "date": "2026-12-08",
+     "change": "Added to the 2027 workspace with crosswalk and source notes. No 2027 bill identified."
+    },
+    {
+     "date": "2026-12-08",
+     "change": "v2: added plain-language summary, open research questions and per-claim verification; applied primary-source checks."
+    },
+    {
+     "date": "2026-12-08",
+     "change": "v4 research pass: official CGA, govinfo CFR and CMS sources; earlier bills labeled enacted or not enacted; hearing testimony and competing views added; 2027 filing check."
+    },
+    {
+     "date": "2026-12-08",
+     "change": "v5 reconciliation with an independent evidence audit: signed-act pinpoints for PA 26-68 §§188, 446, 451 and PA 26-76 §§43-44; CMS guidance read from the official cms.gov package; audit sources imported with their scope; corrections to framing."
+    }
+   ],
+   "open_questions": [
+    {
+     "text": "Read §17a-878 on cga.ct.gov (only an unofficial copy was read).",
+     "kind": "verification"
+    },
+    {
+     "text": "Which records are protected quality assurance committee records, and which (such as incident reports) are not?",
+     "kind": "verification"
+    },
+    {
+     "text": "How often are access requests delayed or refused? (No data.)",
+     "kind": "research"
+    }
+   ],
+   "summary": "The Ombudsman's state access law was renumbered in 2023 to §17a-878 (formerly §17a-415). It gives access to facilities, residents and medical and social records with resident or representative permission, or in listed cases without it; PA 23-48 added discharge plans. Federal rules (45 CFR §1324.11(e)(2)) spell out timely access, copies and consent methods. This topic follows whether state law should match more closely.",
+   "filing_check": {
+    "text": "No 2027 bill verified. On 2026-12-08 the CGA bill status page returned \"Bill not found in Database\" for 2027 bills; the 2027 session convenes January 6, 2027.",
+    "checked": "2026-12-08",
+    "url": "https://www.cga.ct.gov/asp/cgabillstatus/cgabillstatus.asp?selBillType=Bill&which_year=2027&bill_num=HB05001"
+   },
+   "problem": "Ombudsman representatives may see a resident's records with permission, but facilities sometimes withhold incident reports or internal investigations by calling them confidential or quality-assurance documents. Without those records it is harder to help a resident who was harmed."
+  },
+  {
+   "id": "p27-7-3",
+   "number": "7.3",
+   "area": 7,
+   "settings": [
+    "NH",
+    "RCH",
+    "MRC"
+   ],
+   "title": "Interference with and retaliation against Ombudsmen",
+   "question": "How is interference with or retaliation against Ombudsman representatives investigated and enforced today, given that current law already applies a class B penalty (§17a-878(b), formerly §17a-415(b)), and should that change?",
+   "affects": "Ombudsman representatives, residents who seek advocacy, facilities and their staff, and the agency that would investigate.",
+   "committees_recent": [],
+   "topics": [
+    "ombudsman_program"
+   ],
+   "threads": [],
+   "watch": [],
+   "stat_keys": [
+    "ltcop_visits",
+    "ltcop_volunteers"
+   ],
+   "crosswalk": {
+    "level": "law_only",
+    "note": "The law page quotes 45 CFR §1324.15(i) (state mechanisms to prohibit and investigate interference, retaliation and reprisals) and RCSA §17b-411-9 (access without willful interference). The site's retaliation items concern residents (PA 26-44), not Ombudsmen. No storyline or watch item follows this question.",
+    "refs": [
+     {
+      "kind": "law",
+      "ref": "45cfr-1324-15-i"
+     },
+     {
+      "kind": "law",
+      "ref": "ct-rcsa-17b-411-9-a"
+     },
+     {
+      "kind": "act",
+      "ref": "2026-hb5141"
+     }
+    ]
+   },
+   "see_also": [
+    "p27-7-2",
+    "p27-7-1"
+   ],
+   "current_law": [
+    {
+     "citation": "Conn. Gen. Stat. §17a-878(b) (formerly §17a-415(b))",
+     "plain": "Willful interference with Ombudsman representatives, facility retaliation or reprisals against residents, staff or others who cooperate, refusal of entry or cooperation, and blocking free communication are \"subject to the penalty prescribed for a class B violation under section 19a-527.\" The section does not say which agency investigates or assesses the penalty.",
+     "url": "https://www.cga.ct.gov/current/pub/chap_319l.htm#sec_17a-878",
+     "basis": "Official CGA chapter page (statutes revised to Jan. 1, 2025), read 2026-12-08; not listed in the 2026 Supplement; not referenced in PA 26-68, 26-76 or 26-103 except as noted (other 2026 acts not cleared). History note lists P.A. 87-166 and P.A. 99-176",
+     "verification": "verified"
+    },
+    {
+     "citation": "Conn. Gen. Stat. §19a-527",
+     "plain": "Class A violations: civil penalty of not more than $20,000; class B violations (potential for death or serious harm in the foreseeable future): not more than $10,000. §19a-527(1)-(2).",
+     "url": "https://www.cga.ct.gov/current/pub/chap_368v.htm#sec_19a-527",
+     "basis": "Official CGA chapter page (statutes revised to Jan. 1, 2025), read 2026-12-08; not listed in the 2026 Supplement; not referenced in PA 26-68, 26-76 or 26-103 except as noted (other 2026 acts not cleared)",
+     "verification": "verified"
+    },
+    {
+     "citation": "RCSA §17b-411-9(a)(4)",
+     "plain": "Private access to residents without willful interference from the facility or the resident's representative.",
+     "url": "/legislation/law/#ct-rcsa-17b-411-9-a",
+     "authority_id": "ct-rcsa-17b-411-9-a",
+     "basis": "Official copy saved 2026-11-12, quoted word for word on the law page",
+     "verification": "verified"
+    }
+   ],
+   "federal": [
+    {
+     "citation": "45 CFR §1324.15(i)",
+     "plain": "The State agency must have mechanisms to prohibit and investigate interference, retaliation and reprisals.",
+     "url": "/legislation/law/#45cfr-1324-15-i",
+     "authority_id": "45cfr-1324-15-i",
+     "basis": "Official copy saved 2026-11-12, quoted word for word on the law page",
+     "verification": "verified"
+    },
+    {
+     "citation": "45 CFR §1324.11(e)(3), (e)(7)-(8)",
+     "plain": "The Ombudsman determines positions independently; state review must observe the Office's record-disclosure limits.",
+     "url": "https://www.ecfr.gov/current/title-45/section-1324.11",
+     "basis": "Independent evidence audit (2026-12-08): opened 1324.11(e)(3), (e)(7)-(8); scope: federal regulation",
+     "verification": "verified"
+    }
+   ],
+   "ct_history": [
+    {
+     "ref": null,
+     "text": "P.A. 99-176 added the access provisions and the willful-interference and retaliation language to the Ombudsman statute (then §17a-415, now §17a-878); P.A. 87-166 set the class B penalty reference.",
+     "verification": "verified",
+     "url": "https://www.cga.ct.gov/current/pub/chap_319l.htm#sec_17a-878",
+     "outcome": "enacted"
+    }
+   ],
+   "competing_views": [],
+   "reading": [
+    {
+     "title": "Law page: 45 CFR §1324.15(i)",
+     "url": "/legislation/law/#45cfr-1324-15-i",
+     "why": "The federal requirement, word for word.",
+     "official": true
+    },
+    {
+     "title": "Colorado C.R.S. 26-11.5-109 (unofficial copy)",
+     "url": "https://colorado.public.law/statutes/crs_26-11.5-109",
+     "why": "Comparison: Colorado's Department of Human Services investigates; up to $2,500 per interference violation and up to $5,000 per retaliation violation, with notice and hearing.",
+     "official": false
+    },
+    {
+     "title": "45 CFR 1324.15(i), (f) (eCFR)",
+     "url": "https://www.ecfr.gov/current/title-45/section-1324.15",
+     "why": "State agency must have mechanisms prohibiting/investigating interference and retaliation and appropriate sanctions.",
+     "official": true,
+     "source_type": "federal regulation",
+     "pinpoint": "1324.15(i)(1)-(2), (f)",
+     "date": "current eCFR through 2026-11-16",
+     "scope": "Opened supporting passage; not a clearance of every subsequent amendment."
+    }
+   ],
+   "status": "no_bill",
+   "bills": [],
+   "last_verified": "2026-12-08",
+   "history": [
+    {
+     "date": "2026-12-08",
+     "change": "Added to the 2027 workspace with crosswalk and source notes. No 2027 bill identified."
+    },
+    {
+     "date": "2026-12-08",
+     "change": "v2: added plain-language summary, open research questions and per-claim verification; applied primary-source checks."
+    },
+    {
+     "date": "2026-12-08",
+     "change": "v4 research pass: official CGA, govinfo CFR and CMS sources; earlier bills labeled enacted or not enacted; hearing testimony and competing views added; 2027 filing check."
+    },
+    {
+     "date": "2026-12-08",
+     "change": "v5 reconciliation with an independent evidence audit: signed-act pinpoints for PA 26-68 §§188, 446, 451 and PA 26-76 §§43-44; CMS guidance read from the official cms.gov package; audit sources imported with their scope; corrections to framing."
+    }
+   ],
+   "open_questions": [
+    {
+     "text": "Who investigates, assesses and collects a §17a-878(b) penalty in practice (DPH citation under §19a-524 or another route)? Not stated in §17a-878(b) or §19a-527.",
+     "kind": "research"
+    },
+    {
+     "text": "Who enforces §17a-878(b) today, and has it been used? (Not found.)",
+     "kind": "research"
+    },
+    {
+     "text": "How does a nonfacility respondent fit the Class B penalty framework?",
+     "kind": "implementation"
+    },
+    {
+     "text": "Read §17a-878 and §19a-527 on cga.ct.gov.",
+     "kind": "verification"
+    }
+   ],
+   "summary": "Connecticut already prohibits willful interference with Ombudsman representatives and retaliation against residents or staff who complain or cooperate (§17a-878(b), formerly §17a-415(b)), with the penalty for a Class B violation, which is up to $10,000. Federal rules require the state to have ways to prohibit and investigate interference. This topic follows who investigates and how the rule is enforced.",
+   "filing_check": {
+    "text": "No 2027 bill verified. On 2026-12-08 the CGA bill status page returned \"Bill not found in Database\" for 2027 bills; the 2027 session convenes January 6, 2027.",
+    "checked": "2026-12-08",
+    "url": "https://www.cga.ct.gov/asp/cgabillstatus/cgabillstatus.asp?selBillType=Bill&which_year=2027&bill_num=HB05001"
+   },
+   "problem": "Federal law requires states to prohibit interference with and retaliation against ombudsmen. Connecticut's statute prohibits willful interference and makes it a class B violation, but who investigates a complaint and how it is handled are not spelled out in the sources found."
+  },
+  {
+   "id": "p27-7-4",
+   "number": "7.4",
+   "area": 7,
+   "settings": [
+    "NH"
+   ],
+   "title": "Resident and family council participation, including during licensure surveys",
+   "question": "Should resident and family councils have a larger, defined role in quality improvement and in state oversight, including meeting with surveyors during licensure surveys?",
+   "affects": "Resident and family council members, nursing homes, DPH surveyors and the Ombudsman program.",
+   "committees_recent": [],
+   "topics": [
+    "quality_oversight",
+    "dignity_autonomy"
+   ],
+   "threads": [
+    "resident-voice"
+   ],
+   "watch": [],
+   "stat_keys": [
+    "ltcop_rights_category"
+   ],
+   "crosswalk": {
+    "level": "related",
+    "note": "The Resident voice storyline (marked settled) records PA 21-194 (council representation on task forces) and PA 23-48 (assisted living family councils). Council participation in surveys is not tracked.",
+    "refs": [
+     {
+      "kind": "thread",
+      "ref": "resident-voice"
+     },
+     {
+      "kind": "act",
+      "ref": "2021-sb973"
+     },
+     {
+      "kind": "act",
+      "ref": "2023-hb5781"
+     }
+    ]
+   },
+   "see_also": [
+    "p27-3-1",
+    "p27-7-1"
+   ],
+   "current_law": [
+    {
+     "citation": "PA 21-194",
+     "plain": "When an agency proposes legislation or regulations on living and care conditions in long-term care facilities it informs the State Ombudsman, who seeks testimony from the resident council coalition and family councils; state task forces on these conditions must include resident and family council representatives.",
+     "url": "https://www.cga.ct.gov/2021/ACT/PA/PDF/2021PA-00194-R00SB-00973-PA.PDF",
+     "basis": "Signed act read 2026-12-08 (§1, pp. 1-2)",
+     "verification": "verified"
+    },
+    {
+     "citation": "Conn. Gen. Stat. §§19a-550, 19a-563f",
+     "plain": "State resident rights and family council provisions.",
+     "url": "https://www.cga.ct.gov/current/pub/chap_368v.htm#sec_19a-563f",
+     "basis": "Official CGA chapter page (statutes revised to Jan. 1, 2025), read 2026-12-08; not listed in the 2026 Supplement; not referenced in PA 26-68, 26-76 or 26-103 except as noted (other 2026 acts not cleared) (§19a-563f full text; §19a-550 opening subsection)",
+     "verification": "verified"
+    }
+   ],
+   "federal": [
+    {
+     "citation": "42 CFR §483.10(f)(5)-(7)",
+     "plain": "Residents may organize and take part in resident groups; the home provides private space and a designated staff contact; staff attend only when invited; the home considers the groups' views and acts promptly on grievances and recommendations; families may meet.",
+     "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title42-vol5/pdf/CFR-2025-title42-vol5-sec483-10.pdf",
+     "basis": "Official annual CFR edition (Oct. 1, 2025) on govinfo.gov, read 2026-12-08; eCFR returned an access-request page",
+     "verification": "verified",
+     "official_url": "https://www.govinfo.gov/content/pkg/CFR-2025-title42-vol5/pdf/CFR-2025-title42-vol5-sec483-10.pdf",
+     "official_basis": "Official annual CFR edition (Oct. 1, 2025) on govinfo.gov, read 2026-12-08; eCFR returned an access-request page"
+    },
+    {
+     "citation": "CMS LTCSP Procedure Guide (effective December 8, 2026)",
+     "plain": "Standard federal surveys include a Resident Council Interview task (guide effective December 8, 2026). Before entering, surveyors contact the ombudsman and ask whether the ombudsman can attend if residents wish (printed p. 6). A text search of the guide found no family council interview step.",
+     "url": "https://www.cms.gov/files/zip/survey-resources.zip",
+     "basis": "CMS Survey Resources ZIP downloaded from cms.gov 2026-12-08 (SHA-256 110ab51d..., last modified Dec. 4, 2026): LTCSP Procedure Guide marked \"Effective December 8, 2026\"",
+     "verification": "verified"
+    },
+    {
+     "citation": "CMS Risk-Based Survey resources (effective December 8, 2026)",
+     "plain": "CMS's revision history lists a December 8, 2026 update to survey resources. The Risk-Based Survey Procedure Guide (effective December 8, 2026) makes Infection Control and Resident Council the only mandatory facility tasks (printed pp. 3 and 13). The task is an interview with active council members, kept to a manageable group, not a full council meeting.",
+     "url": "https://www.cms.gov/files/document/ltc-survey-process-revision-history.pdf",
+     "basis": "CMS revision history PDF and Survey Resources ZIP, both downloaded from cms.gov and read 2026-12-08",
+     "verification": "verified",
+     "official_url": "https://www.cms.gov/files/zip/survey-resources.zip",
+     "official_basis": "Official CMS ZIP (cms.gov), RBS Procedure Guide and RBS Entrance Conference Form"
+    },
+    {
+     "citation": "CMS-20057 Resident Council Interview (02/2026)",
+     "plain": "Surveyors interview active Resident Council members early in the survey, arranged with the council president; keep the group manageable, no more than 12 residents; review three months of minutes with the president's permission.",
+     "url": "https://www.cms.gov/files/zip/survey-resources.zip",
+     "basis": "CMS Survey Resources ZIP downloaded from cms.gov 2026-12-08, form CMS-20057 (02/2026), p. 1",
+     "verification": "verified"
+    }
+   ],
+   "ct_history": [
+    {
+     "ref": "2021-sb973",
+     "text": "PA 21-194 strengthened resident and family council voice.",
+     "verification": "verified",
+     "outcome": "enacted"
+    },
+    {
+     "ref": "2023-hb5781",
+     "text": "PA 23-48 required family councils in assisted living.",
+     "verification": "verified",
+     "outcome": "enacted"
+    }
+   ],
+   "competing_views": [
+    {
+     "text": "State Long-Term Care Ombudsman (2021, SB 973): supported giving councils notice and a role in decisions that affect care.",
+     "source_url": "https://www.cga.ct.gov/aspx/CGADisplayTestimonies/CGADisplayTestimony.aspx?bill=SB-00973&doc_year=2021"
+    },
+    {
+     "text": "DSS (2021, SB 973): supported the intent but not a requirement that agencies and committees seek council input within seven days of any statewide proposal.",
+     "source_url": "https://www.cga.ct.gov/aspx/CGADisplayTestimonies/CGADisplayTestimony.aspx?bill=SB-00973&doc_year=2021"
+    },
+    {
+     "text": "LeadingAge Connecticut (2021, SB 973): called the mandate very broad and suggested narrowing it.",
+     "source_url": "https://www.cga.ct.gov/aspx/CGADisplayTestimonies/CGADisplayTestimony.aspx?bill=SB-00973&doc_year=2021"
+    }
+   ],
+   "reading": [
+    {
+     "title": "CMS LTCSP Procedure Guide",
+     "url": "https://www.cms.gov/files/document/ltcsp-procedure-guide.pdf",
+     "why": "How the federal survey includes a resident council interview.",
+     "official": true
+    },
+    {
+     "title": "LTCOP: resident and family councils",
+     "url": "https://portal.ct.gov/ltcop/councils",
+     "why": "LTCOP's published council resources.",
+     "official": true
+    },
+    {
+     "title": "FED-COUNCIL-RIGHTS",
+     "url": "https://www.ecfr.gov/current/title-42/section-483.10",
+     "why": "Residents may organize groups; private space and invitation-only attendance are protected; facility must respond to grievances.",
+     "official": true,
+     "source_type": "federal regulation",
+     "pinpoint": "483.10(f)(5)(i)-(iv)",
+     "date": "current eCFR through 2026-11-13",
+     "scope": "Opened supporting passage; not a clearance of every subsequent amendment."
+    }
+   ],
+   "status": "no_bill",
+   "bills": [],
+   "last_verified": "2026-12-08",
+   "history": [
+    {
+     "date": "2026-12-08",
+     "change": "Added to the 2027 workspace with crosswalk and source notes. No 2027 bill identified."
+    },
+    {
+     "date": "2026-12-08",
+     "change": "v2: added plain-language summary, open research questions and per-claim verification; applied primary-source checks."
+    },
+    {
+     "date": "2026-12-08",
+     "change": "v4 research pass: official CGA, govinfo CFR and CMS sources; earlier bills labeled enacted or not enacted; hearing testimony and competing views added; 2027 filing check."
+    },
+    {
+     "date": "2026-12-08",
+     "change": "v5 reconciliation with an independent evidence audit: signed-act pinpoints for PA 26-68 §§188, 446, 451 and PA 26-76 §§43-44; CMS guidance read from the official cms.gov package; audit sources imported with their scope; corrections to framing."
+    }
+   ],
+   "open_questions": [
+    {
+     "text": "What does the December 8, 2026 CMS revision say about the council task?",
+     "kind": "verification"
+    },
+    {
+     "text": "Do state licensure inspections, separate from federal surveys, include council contact today?",
+     "kind": "verification"
+    },
+    {
+     "text": "Read §19a-563f (family councils).",
+     "kind": "verification"
+    }
+   ],
+   "summary": "Federal rules protect residents' right to form resident and family councils and require homes to act on their concerns (42 CFR §483.10(f)(5)-(7)). In federal surveys, the resident council interview is a mandatory facility task (CMS procedure guide effective June 23, 2026). This topic follows the councils' role in state licensure inspections and quality improvement.",
+   "filing_check": {
+    "text": "No 2027 bill verified. On 2026-12-08 the CGA bill status page returned \"Bill not found in Database\" for 2027 bills; the 2027 session convenes January 6, 2027.",
+    "checked": "2026-12-08",
+    "url": "https://www.cga.ct.gov/asp/cgabillstatus/cgabillstatus.asp?selBillType=Bill&which_year=2027&bill_num=HB05001"
+   },
+   "problem": "Resident and family councils are how residents speak as a group about life in their home. Federal surveys interview a group of active resident council members (in risk-based surveys too, since December 8, 2026), but family councils have no survey interview step, state-only inspections fall outside the federal guide, and councils are not routinely told what follows."
+  }
+ ],
+ "verification_levels": [
+  {
+   "id": "verified",
+   "label": "Verified",
+   "detail": "Read in an official or primary source on the date shown."
+  },
+  {
+   "id": "verified_unofficial",
+   "label": "Unofficial copy",
+   "detail": "Read in an unofficial copy; confirm on the official site before quoting."
+  },
+  {
+   "id": "needs_verification",
+   "label": "Needs verification",
+   "detail": "Not confirmed from a source in this pass."
+  }
+ ],
+ "session_note": {
+  "text": "The 2027 Regular Session convenes January 6, 2027 and adjourns June 9, 2027 (cga.ct.gov home page). Bill filing and committee deadlines for 2027 have not been verified and are not shown.",
+  "url": "https://cga.ct.gov/",
+  "verification": "verified"
+ }
+}

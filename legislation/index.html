@@ -116,6 +116,8 @@
     .builder-grid fieldset { border:1px solid var(--ltcop-border); border-radius:8px; padding:10px 12px; margin:0; min-width:0; }
     .builder-grid legend { font-weight:800; padding:0 4px; }
     .builder-pick { max-height:260px; overflow:auto; }
+    .builder-details { margin-top:14px; }
+    .builder-note { width:100%; padding:8px 10px; border-radius:8px; border:1px solid var(--ltcop-border); font:inherit; color:var(--ltcop-navy-deep); }
     #builder-output { width:100%; min-height:320px; padding:10px 12px; border-radius:8px; border:1px solid var(--ltcop-border); font:14px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color:var(--ltcop-navy-deep); }
     .visually-hidden { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
     @media (min-width:1000px) {
@@ -222,6 +224,7 @@
           <a href="#past-title">Past sessions</a>
           <a href="#howto-title">Take part</a>
           <a href="/legislation/2027/">2027 bill tracker</a>
+          <a href="/legislation/2027/#proposals-title">2027 proposals workspace</a>
           <a href="/legislation/2026/">2026 bill tracker (final)</a>
           <a href="/legislation/law/">Current law, word for word</a>
         </nav>
@@ -249,7 +252,7 @@
             <div class="eyebrow">Upcoming Session</div>
             <h2 id="tracker-title">Bills and issues to watch</h2>
             <p id="tracker-note" class="subtle"></p>
-            <p class="subtle">The <a href="/legislation/2027/">2027 bill tracker</a> lists every priority bill on the Program's 2027 list once the session starts. <a href="/legislation/2026/">See the completed 2026 tracker</a> for every bill on the 2026 list and where it ended up.</p>
+            <p class="subtle">The <a href="/legislation/2027/">2027 bill tracker</a> provides issue research now and adds verified bills as they are identified. <a href="/legislation/2026/">See the completed 2026 tracker</a> for every bill on the 2026 list and where it ended up.</p>
           </div>
         </div>
         <div class="filter-grid">
@@ -317,7 +320,7 @@
           <div>
             <div class="eyebrow">Testimony Builder</div>
             <h2 id="testimony-title">Draft testimony from this research</h2>
-            <p class="subtle">Pick a topic, storyline or 2027 bill, tick the statistics (up to 5), events and questions, then edit the draft. It runs in your browser; nothing is saved or sent.</p>
+            <p class="subtle">Pick a topic, storyline, 2027 proposal or 2027 bill, tick the statistics (up to 5), events and questions, then edit the draft. It runs in your browser; nothing is saved or sent.</p>
           </div>
         </div>
         <div id="builder">
@@ -326,7 +329,22 @@
             <fieldset><legend>Statistics</legend><div id="builder-stats" class="builder-pick"></div></fieldset>
             <fieldset><legend>Events</legend><div id="builder-events" class="builder-pick"></div></fieldset>
             <fieldset><legend>Questions</legend><div id="builder-questions" class="builder-pick"></div></fieldset>
+            <fieldset><legend>Past testimony (historical references)</legend><div id="builder-history" class="builder-pick"></div></fieldset>
           </div>
+          <div class="builder-grid builder-details">
+            <fieldset><legend>Testimony details</legend>
+              <label for="builder-setting">Affected setting</label><select id="builder-setting"></select>
+              <label for="builder-position" style="margin-top:8px">Your position</label><select id="builder-position"></select>
+              <label for="builder-format" style="margin-top:8px">Output</label><select id="builder-format"><option value="written">Written statement</option><option value="oral">Two-minute oral version</option></select>
+              <label for="builder-name" style="margin-top:8px">Your name, town and role (optional)</label><input id="builder-name" type="text" autocomplete="off">
+            </fieldset>
+            <fieldset><legend>Your own words</legend>
+              <label for="builder-impact">Resident impact statement</label><textarea id="builder-impact" class="builder-note" rows="4" placeholder="Only experiences you have permission to share, without identifying details. Leave blank to keep a placeholder."></textarea>
+              <label for="builder-ask" style="margin-top:8px">Concrete ask</label><textarea id="builder-ask" class="builder-note" rows="3" placeholder="What you want the committee to do."></textarea>
+            </fieldset>
+          </div>
+          <p class="microcopy">A 2027 proposal without a verified bill produces a policy statement with no bill number. Your position here is yours, not a Program position. Nothing you type is saved or sent.</p>
+          <p id="builder-meta" class="microcopy" aria-live="polite"></p>
           <label for="builder-output" style="margin-top:14px">Draft (editable)</label>
           <textarea id="builder-output" spellcheck="true"></textarea>
           <div class="action-row"><button type="button" class="action-button" id="builder-copy">Copy draft</button><button type="button" class="action-button secondary" id="builder-download">Download draft (.txt)</button></div>

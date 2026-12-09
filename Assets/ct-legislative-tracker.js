@@ -93,6 +93,7 @@
 
   let byRef = new Map();
   let threadList = [];
+  let legCtx = null;
   const threadText = (id) => (byRef.get(id) || []).map((th) => `${th.title} ${th.summary}`).join(' ');
   const chips = (id) => (window.CTLegThreads ? window.CTLegThreads.partOfChips(byRef, id) : '');
 
@@ -130,6 +131,7 @@
         (b.related || []).length ? el('div', { className: 'microcopy' }, [document.createTextNode('Related: '),
           ...b.related.flatMap((id, i) => { const r = lookup.get(id); return r ? [i ? ', ' : '', link(r.bill_status_url, `${r.session} ${r.bill}`)] : []; })]) : '',
         chips(b.id),
+        legCtx && window.CTLegThreads && window.CTLegThreads.proposalChipsFor ? window.CTLegThreads.proposalChipsFor(legCtx, b.id) : '',
       ]),
       el('td', {}, [statusChip(data.statuses, b.status), b.last_action ? el('div', { className: 'microcopy', text: `${b.last_action}${b.last_action_date ? ` (${niceDate(b.last_action_date)})` : ''}` }) : '']),
       el('td', {}, [b.bill_status_url ? link(b.bill_status_url, 'Bill status') : el('span', { className: 'microcopy', text: 'No bill yet' })]),
@@ -199,6 +201,7 @@
           background.length ? el('ul', { className: 'fact-list background-list' }, background) : el('p', { className: 'microcopy', text: 'None recorded yet.' })]),
         el('div', { className: 'topic-block' }, [heading('History 2021–2027'), T ? T.historyFor(t.id, ctx) : '']),
         el('div', { className: 'topic-block' }, [heading('Storylines in this topic'), T ? T.threadsForTopic(t.id, ctx) : '']),
+        el('div', { className: 'topic-block' }, [heading('2027 proposals in this topic'), T && T.proposalsForTopic ? T.proposalsForTopic(t.id, ctx) : '']),
         el('div', { className: 'two-col' }, [
           el('div', {}, [heading('Questions testimony can address'), el('ul', {}, t.questions.map((q) => typeof q === 'string' ? el('li', { text: q }) : el('li', {}, [link(q.link, q.text)])))]),
           el('div', {}, [
@@ -305,6 +308,7 @@
       try { ctx.statewide = await T.load('/data/nursing_home_ct_statewide_context.json'); } catch (error) { console.error('Statewide data failed to load', error); }
     }
     if (T) { byRef = T.threadsByRef(ctx.threads); threadList = ctx.threads ? ctx.threads.threads : []; }
+    legCtx = ctx;
     const steps = [
       () => renderSession(data), () => renderCurrent(data), () => renderTopics(data, stats, ctx),
       () => T && T.renderThreads(ctx, copyText), () => T && T.renderActs(ctx), () => T && T.renderBuilder(ctx, stats, copyText),
