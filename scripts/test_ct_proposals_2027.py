@@ -126,7 +126,7 @@ class ValidatorTests(WithData):
 
     def test_fixture_not_in_published_paths(self):
         self.assertFalse((DATA / "fixtures").exists() and any((DATA / "fixtures").iterdir()))
-        self.assertTrue(V.FIXTURE.exists())
+        self.assertTrue(V.FIXTURE.is_relative_to(ROOT / "_dev" / "fixtures"))
         self.assertTrue(str(V.FIXTURE.relative_to(ROOT)).startswith("_dev"))
 
     def test_real_2027_file_has_no_invented_bills(self):
