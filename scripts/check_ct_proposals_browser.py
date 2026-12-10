@@ -122,6 +122,8 @@ def run(channel: str | None, shots: Path | None, links_report: Path | None = Non
                 # 1b. Every one of the 16 sections opens from its permanent link with all five parts.
                 props_by = {p["id"]: p for p in json.loads((ROOT / "data" / "ct_ltcop_proposals_2027.json").read_text(encoding="utf-8"))["proposals"]}
                 tmy_by = json.loads((ROOT / "data" / "testimony_by_proposal.json").read_text(encoding="utf-8"))["by_proposal"]
+                fa_by = json.loads((ROOT / "data" / "fiscal_legislative_analysis_by_proposal.json").read_text(encoding="utf-8"))["by_proposal"]
+                re_by = json.loads((ROOT / "data" / "research_evidence_by_proposal.json").read_text(encoding="utf-8"))["by_proposal"]
                 ids = list(props_by)
                 assert len(ids) == 16, ids
                 for pid in ids:
@@ -140,6 +142,21 @@ def run(channel: str | None, shots: Path | None, links_report: Path | None = Non
                         assert all(h.startswith("https://www.cga.ct.gov/") for h in past_blk.locator("a").evaluate_all("els => els.map(e => e.href)"))
                     else:
                         expect(past_blk).to_contain_text("No verified testimony link yet")
+                    fa = sum(1 for e in fa_by.get(pid, []) if e["verification"] == "verified")
+                    fa_blk = sec.locator('[data-part="fiscal-analysis"]')
+                    if fa:
+                        expect(fa_blk.locator("ul.analysis-list > li")).to_have_count(fa)
+                        assert all(h.startswith("https://www.cga.ct.gov/") for h in fa_blk.locator("a").evaluate_all("els => els.map(e => e.href)"))
+                    else:
+                        expect(fa_blk).to_contain_text("No verified fiscal or legislative analysis yet.")
+                    rn = sum(1 for e in re_by.get(pid, []) if e["verification"] == "verified")
+                    re_blk = sec.locator('[data-part="research-evidence"]')
+                    if rn:
+                        expect(re_blk.locator("ul.research-list > li")).to_have_count(rn)
+                        expect(re_blk.locator("ul.research-caveats")).to_have_count(rn)
+                        assert all(h.startswith("https://") for h in re_blk.locator("a").evaluate_all("els => els.map(e => e.href)"))
+                    else:
+                        expect(re_blk).to_contain_text("No verified data or research yet.")
                     pdata = props_by[pid]
                     if pdata.get("problem"):
                         expect(sec.locator(".issue-problem")).to_contain_text("The problem:")

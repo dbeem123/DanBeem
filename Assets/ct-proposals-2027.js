@@ -13,6 +13,8 @@
     stats: '/data/ct_legislative_research_stats.json',
     authorities: '/data/ct_ltc_authorities.json',
     testimony: '/data/testimony_by_proposal.json',
+    analysis: '/data/fiscal_legislative_analysis_by_proposal.json',
+    research: '/data/research_evidence_by_proposal.json',
   };
   const LOCAL_EXTENSION = '/_local-review/review.js';
   const FIXTURE_TESTIMONY = '/_dev/fixtures/testimony_by_proposal.test_fixture.json';
@@ -209,6 +211,37 @@
         t.note ? el('div', { className: 'microcopy testimony-note', text: `What the testimony says (summary): ${t.note}` }) : ''])));
     }
 
+    /* Historical evidence: OFA fiscal notes and OLR analyses. Only verified entries with a direct cga.ct.gov PDF link are shown. */
+    const verifiedAnalysis = (id) => ((ctx.analysis && ctx.analysis.by_proposal && ctx.analysis.by_proposal[id]) || [])
+      .filter((a) => a.verification === 'verified' && /^https:\/\/(www\.)?cga\.ct\.gov\/.+\.pdf$/i.test(a.url || ''));
+    function fiscalAnalysis(p) {
+      const list = verifiedAnalysis(p.id);
+      if (!list.length) return el('p', { className: 'microcopy', text: 'No verified fiscal or legislative analysis yet.' });
+      return el('ul', { className: 'fact-list analysis-list' }, list.map((a) => el('li', {}, [
+        el('span', { className: 'tag doc-type', text: a.doc_type }), txt(' '),
+        el('strong', { text: `${a.year}${a.bill ? ` ${a.bill}` : ''}, ${a.bill_version}` }), txt(`. ${a.doc_date ? niceDate(a.doc_date) : 'Undated'}. `),
+        el('div', { className: 'analysis-findings', text: a.findings }),
+        (a.figures || []).length ? el('ul', { className: 'analysis-figures' }, a.figures.map((f) => el('li', { text: `${f.fiscal_year}: ${f.amount} (${f.level}${f.detail ? `; ${f.detail}` : ''})` }))) : '',
+        el('div', { className: 'microcopy' }, [link(a.url, `${a.doc_type} on cga.ct.gov`), txt(` · ${a.pinpoint} · verified ${niceDate(a.verified_on)}`)])])));
+    }
+
+    /* Data and research: agency data and reports, federal datasets, studies and advocacy analyses. Only verified
+       entries with caveats (and a denominator whenever a value is shown) are displayed. */
+    const verifiedResearch = (id) => ((ctx.research && ctx.research.by_proposal && ctx.research.by_proposal[id]) || [])
+      .filter((r) => r.verification === 'verified' && /^https:\/\//.test(r.url || '') && (r.caveats || []).length && (!r.value || r.denominator));
+    function researchEvidence(p) {
+      const list = verifiedResearch(p.id);
+      if (!list.length) return el('p', { className: 'microcopy', text: 'No verified data or research yet.' });
+      return el('ul', { className: 'fact-list research-list' }, list.map((r) => el('li', {}, [
+        el('span', { className: 'tag source-type', text: r.source_type }), txt(' '),
+        el('strong', { text: r.title }), txt(`. ${r.publisher}. ${r.period}.`),
+        el('div', { className: 'research-finding', text: r.finding }),
+        r.value ? el('div', { className: 'microcopy research-value', text: `Figure: ${r.value}. Denominator: ${r.denominator}.` }) : '',
+        el('ul', { className: 'research-caveats' }, r.caveats.map((c) => el('li', { text: c }))),
+        r.method ? el('div', { className: 'microcopy', text: r.method }) : '',
+        el('div', { className: 'microcopy' }, [link(r.url, `Source: ${r.publisher}`), txt(` · ${r.pinpoint} · verified ${niceDate(r.verified_on)}`)])])));
+    }
+
     function brief(p) {
       const links = linksBy.get(p.id) || [];
       const st = effectiveStatus(p, links);
@@ -247,6 +280,8 @@
             (r.source_type || r.pinpoint) ? el('div', { className: 'microcopy reading-meta', text: [r.source_type && `Type: ${r.source_type}`, r.pinpoint && `Pinpoint: ${r.pinpoint}`, r.date && `Date: ${r.date}`, r.scope && `Scope: ${r.scope}`].filter(Boolean).join(' · ') }) : ''])))),
           section('Open research questions', 'open-questions', el('ul', { className: 'fact-list' }, (p.open_questions || []).map((q) => el('li', {}, [el('span', { className: `tag oq-${q.kind}`, text: { research: 'Research', implementation: 'Implementation', verification: 'Needs verification' }[q.kind] || q.kind }), txt(` ${q.text}`)])))),
           section('Past testimony (public record)', 'past-testimony', pastTestimony(p)),
+          section('Historical evidence: Fiscal and Legislative Analysis', 'fiscal-analysis', el('div', {}, [el('p', { className: 'microcopy', text: 'Office of Fiscal Analysis notes and Office of Legislative Research analyses on earlier bills. Each entry names the bill version it covers; findings are summarized for this site.' }), fiscalAnalysis(p)])),
+          section('Data and research', 'research-evidence', el('div', {}, [el('p', { className: 'microcopy', text: 'Public data, agency reports and published research on this topic. Each figure shows its period and denominator, and caveats say what it does not show. Analyses by advocacy organizations are labeled. Research context only, not a legal finding about any home.' }), researchEvidence(p)])),
           ext && ext.render ? ext.render(p) : '',
           el('details', { className: 'microcopy' }, [el('summary', { text: 'Change log' }), el('ol', {}, (p.history || []).map((h) => el('li', { text: `${h.date}: ${h.change}` })))]),
           el('div', { className: 'action-row' }, [el('button', { type: 'button', className: 'action-button secondary copy-btn', 'data-copy-proposal': p.id, text: 'Copy citation' }),

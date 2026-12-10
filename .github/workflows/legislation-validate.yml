@@ -15,6 +15,8 @@ on:
       - 'data/ct_ltc_authorities.json'
       - 'data/ct_ltcop_*.json'
       - 'data/testimony_by_proposal.json'
+      - 'data/fiscal_legislative_analysis_by_proposal.json'
+      - 'data/research_evidence_by_proposal.json'
       - '_dev/fixtures/**'
       - 'data/ct_legislative_research_stats.json'
       - 'legislation/**'
@@ -35,6 +37,8 @@ on:
       - 'data/ct_ltc_authorities.json'
       - 'data/ct_ltcop_*.json'
       - 'data/testimony_by_proposal.json'
+      - 'data/fiscal_legislative_analysis_by_proposal.json'
+      - 'data/research_evidence_by_proposal.json'
       - '_dev/fixtures/**'
       - 'data/ct_legislative_research_stats.json'
       - 'legislation/**'
@@ -73,6 +77,8 @@ jobs:
           python scripts/validate_ct_policy.py
           python scripts/validate_ct_proposals_2027.py
           python scripts/validate_ct_testimony_by_proposal.py
+          python scripts/validate_ct_fiscal_analysis.py
+          python scripts/validate_ct_research_evidence.py
       - name: Tests
         run: |
           python scripts/test_ct_legislative_tracker.py

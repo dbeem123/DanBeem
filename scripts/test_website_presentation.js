@@ -542,7 +542,7 @@ async function main() {
     await visit('/legislation/2027/');
     await page.locator('#bill-lists .empty').waitFor();
     assert.equal(await page.locator('#bill-lists tbody tr').count(), 0);
-    assert.match(await page.locator('#bill-lists').innerText(), /January 6, 2027/);
+    assert.match(await page.locator('#bill-lists').innerText(), /No 2027 bills have been verified for this tracker yet/);
     assert.match(await page.locator('#summary-note').innerText(), /Pre-session/);
     assert.doesNotMatch(await page.locator('#summary-note').innerText(), /ended without becoming law/);
     assert.match(await page.locator('#report-pill').innerText(), /2027 Session/);

@@ -292,5 +292,193 @@ class ResearchPassTests(unittest.TestCase):
             self.assertNotIn(phrase, blob)
 
 
+class FiscalAnalysisTests(unittest.TestCase):
+    """Historical evidence: OFA/OLR analysis file, validator and importer."""
+
+    @classmethod
+    def setUpClass(cls):
+        import validate_ct_fiscal_analysis as FA
+        cls.FA = FA
+        cls.doc = load(FA.PUBLIC)
+
+    def good(self):
+        return {"id": "t-1", "doc_type": "OFA fiscal note", "year": 2026, "bill": "HB 5300", "bill_version": "File No. 43",
+                "doc_date": "2026-03-16", "title": "T", "url": "https://www.cga.ct.gov/2026/FN/PDF/2026HB-05300-R000043-FN.PDF",
+                "findings": "Cost.", "figures": [{"amount": "$1", "fiscal_year": "FY 27", "level": "state"}],
+                "pinpoint": "p. 1", "verification": "verified", "verified_on": "2026-12-09"}
+
+    def test_repo_file_passes_and_covers_16(self):
+        self.assertEqual(self.FA.problems(copy.deepcopy(self.doc)), [])
+        self.assertEqual(len(self.doc["by_proposal"]), 16)
+
+    def test_hb5300_pilot_present(self):
+        urls = [e["url"] for e in self.doc["by_proposal"]["p27-6-3"]]
+        self.assertIn("https://www.cga.ct.gov/2026/FN/PDF/2026HB-05300-R000043-FN.PDF", urls)
+
+    def test_unverified_entry_rejected_in_public_file(self):
+        e = self.good(); e["verification"] = "needs_verification"
+        self.assertTrue(any("only verified" in x for x in self.FA.entry_problems(e, "x", True)))
+
+    def test_schema_errors_fail(self):
+        for key, bad in (("doc_type", "Blog post"), ("url", "https://example.com/x.pdf"), ("doc_date", "March 2026"), ("bill_version", "")):
+            e = self.good(); e[key] = bad
+            self.assertTrue(self.FA.entry_problems(e, "x", True), key)
+        e = self.good(); e["figures"] = [{"amount": "$1", "fiscal_year": "FY 27", "level": "county"}]
+        self.assertTrue(self.FA.entry_problems(e, "x", True))
+        e = self.good(); e["findings"] = '"' + " ".join(["word"] * 16) + '"'
+        self.assertTrue(any("quote" in x for x in self.FA.entry_problems(e, "x", True)))
+
+    def test_importer_never_overwrites_and_dedupes(self):
+        import tempfile, importlib
+        import import_fiscal_analysis as I
+        with tempfile.TemporaryDirectory() as td:
+            pub, leads = Path(td) / "pub.json", Path(td) / "leads.json"
+            doc = {"schema_version": "x", "by_proposal": {"p27-6-3": [self.good()]}}
+            pub.write_text(json.dumps(doc))
+            before = pub.read_text()
+            ledger = Path(td) / "l.json"
+            ledger.write_text(json.dumps({"6.3": {"sources": [
+                {"official_url": "https://prdext3.cga.ct.gov/2026/FN/PDF/2026HB-05300-R000043-FN.PDF", "claim_supported": "lead"},
+                {"official_url": "https://www.cga.ct.gov/2025/FN/PDF/2025HB-06775-R000025-FN.PDF", "claim_supported": "lead"},
+                {"official_url": "https://www.cga.ct.gov/2025/FN/PDF/2025HB-06775-R000025-FN.PDF", "claim_supported": "dup"},
+                {"official_url": "https://www.cga.ct.gov/2025/ACT/PA/PDF/2025PA-00016-R00HB-06771-PA.PDF", "claim_supported": "not fiscal"}]}}))
+            with mock.patch.object(I.V, "PUBLIC", pub), mock.patch.object(I.V, "LEADS", leads), mock.patch.object(I.V, "ROOT", Path(td)):
+                I.cmd_import([str(ledger)])
+            self.assertEqual(pub.read_text(), before)
+            got = json.loads(leads.read_text())["by_proposal"]["p27-6-3"]
+            self.assertEqual(len(got), 1)
+            self.assertEqual(got[0]["verification"], "needs_verification")
+            self.assertIn("HB 6775", got[0]["bill"])
+
+    def test_every_entry_names_a_confirmed_version(self):
+        for pid, entries in self.doc["by_proposal"].items():
+            for e in entries:
+                self.assertNotRegex(e["bill_version"].lower(), r"to confirm|unknown|\?", f"{pid} {e['id']}")
+                if e["doc_type"] == "OLR report":
+                    self.assertRegex(e["bill_version"], r"\d{4}-R-\d{4}", e["id"])
+
+    def test_no_workgroup_outcome_or_unofficial_regulation_in_analysis(self):
+        blob = json.dumps(self.doc).lower()
+        for bad in ("workgroup recommend", "working group recommend", "group's recommendations", "the working group found",
+                    "cornell", "eregulations", "law.cornell", "portal.ct.gov/-/media/dss"):
+            self.assertNotIn(bad, blob)
+
+    def test_management_certificate_penalties_read_in_signed_acts(self):
+        p = {x["id"]: x for x in load(DATA / "ct_ltcop_proposals_2027.json")["proposals"]}["p27-2-2"]
+        hit = [c for c in p["current_law"] if "PA 26-76" in c["citation"] and "PA 26-68" in c["citation"]]
+        self.assertEqual(len(hit), 1)
+        self.assertEqual(hit[0]["verification"], "verified")
+        self.assertIn("2026PA-00076", hit[0]["url"])
+        self.assertNotIn("not fully read", json.dumps(p["current_law"]))
+
+    def test_leads_file_is_local_only(self):
+        self.assertTrue(str(self.FA.LEADS.relative_to(ROOT)).startswith("_local-review"))
+        import subprocess
+        tracked = subprocess.run(["git", "ls-files", "_local-review"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+        self.assertEqual(tracked, "")
+
+
+class ResearchEvidenceTests(unittest.TestCase):
+    """Data and research: research_evidence_by_proposal.json, its validator and the content rules for public figures."""
+
+    @classmethod
+    def setUpClass(cls):
+        import validate_ct_research_evidence as RE
+        cls.RE = RE
+        cls.doc = load(RE.PUBLIC)
+        cls.entries = [e for v in cls.doc["by_proposal"].values() for e in v]
+
+    def good(self):
+        return {"id": "t-1", "source_type": "federal dataset", "publisher": "CMS", "title": "T", "period": "2026",
+                "value": "5 citations", "denominator": "190 homes", "finding": "Five.", "caveats": ["Counts citations."],
+                "url": "https://data.cms.gov/x", "pinpoint": "col", "method": None, "verification": "verified",
+                "verified_on": "2026-12-10"}
+
+    def test_repo_file_passes_and_covers_16(self):
+        self.assertEqual(self.RE.problems(copy.deepcopy(self.doc)), [])
+        self.assertEqual(list(self.doc["by_proposal"]), [p["id"] for p in load(DATA / "ct_ltcop_proposals_2027.json")["proposals"]])
+
+    def test_good_entry_passes(self):
+        self.assertEqual(self.RE.entry_problems(self.good(), "x"), [])
+
+    def test_missing_caveats_or_denominator_fail(self):
+        for key, bad in (("caveats", []), ("caveats", [""]), ("denominator", None), ("source_type", "blog"),
+                         ("url", "http://x"), ("verification", "needs_verification"), ("period", "")):
+            e = self.good(); e[key] = bad
+            self.assertTrue(self.RE.entry_problems(e, "x"), key)
+        e = self.good(); e["value"] = None; e["denominator"] = None; e["finding"] = "About 4.5% were cited."
+        self.assertTrue(any("denominator" in x for x in self.RE.entry_problems(e, "x")))
+
+    def test_advocacy_analysis_must_be_labeled(self):
+        e = self.good(); e["source_type"] = "advocacy analysis"; e["publisher"] = "LTCCC"
+        self.assertTrue(any("advocacy" in x for x in self.RE.entry_problems(e, "x")))
+        for x in self.entries:
+            if "nursinghome411" in x["url"]:
+                self.assertEqual(x["source_type"], "advocacy analysis", x["id"])
+                self.assertIn("advocacy organization", x["publisher"])
+
+    def test_staffing_comparison_is_not_a_legal_finding(self):
+        e = {x["id"]: x for x in self.entries}["re-4-1-ltccc-expected-staffing"]
+        self.assertTrue(any("not a legal finding" in c for c in e["caveats"]))
+        self.assertIn("192", e["denominator"])
+
+    def test_paid_hours_caution_and_penalties_not_collected(self):
+        ids = {x["id"]: x for x in self.entries}
+        self.assertTrue(any("payroll-based journal" in c for c in ids["re-4-1-dss-paid-hours"]["caveats"]))
+        pen = ids["re-7-1-cms-penalties"]
+        self.assertTrue(any("not amounts collected" in c for c in pen["caveats"]))
+        self.assertTrue(any("not Connecticut state licensure" in c for c in pen["caveats"]))
+
+    def test_immediate_jeopardy_never_added_to_g_plus(self):
+        blob = json.dumps(self.doc)
+        self.assertNotIn("351", blob)  # 273 G+ already includes the 78 IJ citations
+        s = {x["id"]: x for x in self.entries}["re-7-1-ltccc-citation-summary"]
+        self.assertIn("including 78", s["value"])
+
+    def test_private_examples_stay_out_and_coreq_is_abstract_only(self):
+        e = self.good(); e["finding"] = "Aaron Manor reported $299,284."
+        self.assertTrue(any("private" in x for x in self.RE.entry_problems(e, "x")))
+        public = "".join((ROOT / g).read_text(encoding="utf-8") for g in
+                         ("data/research_evidence_by_proposal.json", "data/ct_ltcop_proposals_2027.json"))
+        for bad in ("Aaron Manor", "April Time", "299,284", "256,907", "42,377"):
+            self.assertNotIn(bad, public)
+
+        rows = load(DATA / "research_evidence_by_proposal.json")["by_proposal"]["p27-3-1"]
+        article, = [row for row in rows if "43066991" in row["url"]]
+        self.assertIn("per the published abstract", article["finding"].lower())
+        self.assertIn("associations, not causes", " ".join(article["caveats"]))
+        for term in ("for-profit", "staffing", "star rating", "race", "regression"):
+            self.assertNotIn(term, article["finding"].lower())
+
+    def test_ownership_disclosure_correction(self):
+        p = {x["id"]: x for x in load(DATA / "ct_ltcop_proposals_2027.json")["proposals"]}["p27-2-1"]
+        self.assertIn("already collects", p["problem"])
+        hit = [c for c in p["current_law"] if "related-party profit and loss" in c["citation"]]
+        self.assertEqual(len(hit), 1)
+        self.assertEqual(hit[0]["verification"], "verified")
+        self.assertIn("2023PA-00048", hit[0]["url"])
+        self.assertNotIn("No Connecticut data located on nursing home property transactions.", json.dumps(p, ensure_ascii=False))
+
+    def test_leads_file_is_local_only(self):
+        self.assertTrue(str(self.RE.LEADS.relative_to(ROOT)).startswith("_local-review"))
+
+
+class PreservationTests(unittest.TestCase):
+    """Existing deep links and verified testimony must be unchanged by the history work."""
+
+    def test_testimony_and_anchors_unchanged_from_baseline(self):
+        import subprocess
+        base = subprocess.run(["git", "show", "919a1ece:data/testimony_by_proposal.json"], cwd=ROOT, capture_output=True, text=True)
+        if base.returncode != 0:
+            self.skipTest("baseline commit not available")
+        old, new = json.loads(base.stdout), load(DATA / "testimony_by_proposal.json")
+        self.assertEqual(sum(len(v) for v in new["by_proposal"].values()), 50)
+        self.assertEqual(old["by_proposal"], new["by_proposal"])
+        raw = subprocess.run(["git", "show", "919a1ece:data/testimony_by_proposal.json"], cwd=ROOT, capture_output=True).stdout
+        self.assertEqual(raw, (DATA / "testimony_by_proposal.json").read_bytes(), "testimony file must stay byte-identical")
+        oldp = json.loads(subprocess.run(["git", "show", "919a1ece:data/ct_ltcop_proposals_2027.json"], cwd=ROOT, capture_output=True, text=True).stdout)
+        self.assertEqual([p["id"] for p in oldp["proposals"]], [p["id"] for p in load(DATA / "ct_ltcop_proposals_2027.json")["proposals"]])
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=1)

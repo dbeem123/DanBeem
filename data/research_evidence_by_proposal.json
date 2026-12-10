@@ -1,0 +1,556 @@
+{
+  "schema_version": "ct-research-evidence-2027-1.0",
+  "last_updated": "2026-12-10",
+  "note": "Data and research on each 2027 research topic: agency data and reports, federal datasets, peer-reviewed studies and advocacy-organization analyses. Separate from current law, bill history, testimony and OFA/OLR analysis. Every entry was opened at its source; counts marked as computed by this site were tallied from the named CMS file. Findings are summarized for this site; caveats say what the numbers do not show. Independent research by CT Long-Term Care Advocacy; not a position of any agency or program.",
+  "fields": {
+    "source_type": "agency data, agency report, federal dataset, peer-reviewed study or advocacy analysis",
+    "publisher": "who published the source (advocacy organizations are labeled)",
+    "period": "data period or edition, with release dates",
+    "value": "headline figure, or null when the entry describes structure rather than a number",
+    "denominator": "required whenever a value is shown",
+    "finding": "plain-language summary written for this site",
+    "caveats": "required; what the source does not show",
+    "pinpoint": "page, sheet, column or tag",
+    "method": "how this site computed a count, when it did"
+  },
+  "by_proposal": {
+    "p27-1-1": [
+      {
+        "id": "re-1-1-cms-discharge-citations",
+        "source_type": "federal dataset",
+        "publisher": "Centers for Medicare & Medicaid Services (CMS)",
+        "title": "Health Deficiencies (Care Compare), Connecticut rows: transfer and discharge requirements",
+        "period": "CMS release modified Nov. 1, 2026 and published Dec. 2, 2026; survey dates for these citations Dec. 24, 2019 to Apr. 4, 2025",
+        "value": "74 citations at 57 homes",
+        "denominator": "190 Connecticut nursing homes and 7,207 health citations in the same file",
+        "finding": "Connecticut nursing homes were cited 74 times under the federal transfer and discharge requirements (F622 reasons and documentation, F623 notice, F624 preparation, F660 discharge planning, F661 information sent at discharge), at 57 of 190 homes. 20 came from complaint inspections; none was graded actual harm or immediate jeopardy.",
+        "caveats": [
+          "Counts citations, not residents, incidents or discharges; one inspection can produce several citations.",
+          "Each home's last three inspection cycles, so the time window differs by home; this is not a calendar-year rate.",
+          "Federal health inspection citations for certified nursing homes only; state licensure citations, life safety code findings and residential care homes are not included.",
+          "A home with no citation on a requirement has not been shown to comply with it."
+        ],
+        "url": "https://data.cms.gov/provider-data/dataset/r5ix-sfxw",
+        "pinpoint": "Deficiency Tag Number 0622, 0623, 0624, 0660, 0661",
+        "method": "Counted by this site from CMS's NH_HealthCitations_Nov2026.csv (State = CT).",
+        "verification": "verified",
+        "verified_on": "2026-12-10"
+      }
+    ],
+    "p27-1-2": [
+      {
+        "id": "re-1-2-cms-return-citations",
+        "source_type": "federal dataset",
+        "publisher": "Centers for Medicare & Medicaid Services (CMS)",
+        "title": "Health Deficiencies (Care Compare), Connecticut rows: bed-hold notice and return",
+        "period": "CMS release modified Nov. 1, 2026 and published Dec. 2, 2026; survey dates for these citations Apr. 14, 2022 to Mar. 5, 2025",
+        "value": "20 citations at 19 homes (14 F625, 6 F626)",
+        "denominator": "190 Connecticut nursing homes and 7,207 health citations in the same file",
+        "finding": "Connecticut nursing homes were cited 14 times for the written bed-hold notice (F625) and 6 times for not permitting a resident to return after a hospital stay or leave (F626), at 19 of 190 homes. 7 came from complaint inspections; none was graded actual harm or immediate jeopardy.",
+        "caveats": [
+          "An F626 citation is not a count of residents refused readmission, and homes without one have not been shown to readmit everyone.",
+          "Hospital readmission quality measures describe a different event and are not used here.",
+          "Each home's last three inspection cycles, so the time window differs by home; this is not a calendar-year rate.",
+          "Federal health inspection citations for certified nursing homes only; state licensure citations, life safety code findings and residential care homes are not included."
+        ],
+        "url": "https://data.cms.gov/provider-data/dataset/r5ix-sfxw",
+        "pinpoint": "Deficiency Tag Number 0625, 0626",
+        "method": "Counted by this site from CMS's NH_HealthCitations_Nov2026.csv (State = CT).",
+        "verification": "verified",
+        "verified_on": "2026-12-10"
+      }
+    ],
+    "p27-2-1": [
+      {
+        "id": "re-2-1-dss-cost-report-schedules",
+        "source_type": "agency report",
+        "publisher": "Connecticut Department of Social Services (DSS)",
+        "title": "2024 Connecticut Medicaid Nursing Home Cost Report Guidebook",
+        "period": "2024 edition",
+        "value": null,
+        "denominator": null,
+        "finding": "Connecticut's annual Medicaid cost report already asks for ownership and related-party information: ownership type and any change of ownership (page 2), partners, corporate owners or proprietors (pages 3 to 3b), every related party whose costs are in the report, including rent paid to a related party (page 4), owners and related parties who worked at the home (page 11), fee-for-service vendors and whether they are related (page 14), and management services (page 17). DSS posts the cost reports of all homes that accept Connecticut Medicaid.",
+        "caveats": [
+          "Describes what the report asks for, not whether each filing is complete, accurate or reconciled across pages.",
+          "Reported costs differ from costs DSS allows in the Medicaid rate; related-party costs are limited to the related party's actual cost, checked through audit.",
+          "Guidance in the 2024 guidebook; later form or rule changes were not checked."
+        ],
+        "url": "https://portal.ct.gov/dss/-/media/departments-and-agencies/dss/medicaid-nursing-home-reimbursement/2024-nursing-home-rate-setting-guide-book.pdf",
+        "pinpoint": "Guidebook pp. 13-15 and 18-19 (schedules); p. 13 (related-party costs and audit); pp. 24-25 (management services, page 17)",
+        "method": null,
+        "verification": "verified",
+        "verified_on": "2026-12-10"
+      },
+      {
+        "id": "re-2-1-cms-ownership-type",
+        "source_type": "federal dataset",
+        "publisher": "Centers for Medicare & Medicaid Services (CMS)",
+        "title": "Provider Information (Care Compare), Connecticut rows: ownership type",
+        "period": "CMS release modified Nov. 1, 2026 and published Dec. 2, 2026",
+        "value": "153 of 190 for-profit; 36 nonprofit; 1 state government",
+        "denominator": "190 Connecticut nursing homes in the CMS Provider Information file",
+        "finding": "Of 190 Connecticut nursing homes in CMS's file, 153 are listed as for-profit (78 limited liability companies, 66 corporations, 8 individuals, 1 partnership), 36 as nonprofit and 1 as state government.",
+        "caveats": [
+          "CMS ownership type is the provider's legal form; it does not show related companies, property owners, management companies or investors.",
+          "Active certified homes in the November 2026 file; the state's licensed count differs (192 licensed homes on Oct. 1, 2025, in the Nursing Home Financial Advisory Committee report).",
+          "This file is not evidence about quality by ownership type."
+        ],
+        "url": "https://data.cms.gov/provider-data/dataset/4pq5-n9py",
+        "pinpoint": "Column Ownership Type",
+        "method": "Counted by this site from CMS's NH_ProviderInfo_Nov2026.csv (State = CT).",
+        "verification": "verified",
+        "verified_on": "2026-12-10"
+      },
+      {
+        "id": "re-2-1-dss-index",
+        "source_type": "agency data",
+        "publisher": "Connecticut Department of Social Services",
+        "title": "Connecticut nursing facility cost report filing index",
+        "period": "Posted annual filings include 2015 through 2025",
+        "value": null,
+        "denominator": "DSS nursing facility index; reporting years vary by facility",
+        "finding": "DSS links to annual facility filings and lists separate summaries for some years. The filing and its summary are different views of the same reporting period.",
+        "caveats": [
+          "Availability varies by year. The index does not establish which figures have been audited or adjusted."
+        ],
+        "url": "https://portal.ct.gov/dss/health-and-home-care/medicaid-nursing-home-reimbursement/nursing-facility-cost-reports/cost-report",
+        "pinpoint": "Documents, annual cost report and summary links",
+        "method": "Inspected the state filing index. No facility amounts aggregated.",
+        "verification": "verified",
+        "verified_on": "2026-12-10"
+      }
+    ],
+    "p27-2-2": [
+      {
+        "id": "re-2-2-dss-management-schedule",
+        "source_type": "agency report",
+        "publisher": "Connecticut Department of Social Services (DSS)",
+        "title": "2024 Connecticut Medicaid Nursing Home Cost Report Guidebook",
+        "period": "2024 edition",
+        "value": null,
+        "denominator": null,
+        "finding": "Management company charges and home-office allocations go on a separate management services schedule (cost report page 17) with the company's name and address, cost and description of services; a management company that is a related party must also appear on page 4. Management fees above the amount DSS allows per resident day are reported but disallowed from the Medicaid rate.",
+        "caveats": [
+          "Disclosure on a cost report does not decide legal control or civil liability for care.",
+          "Reported management fees are not the amount Medicaid reimburses.",
+          "Management costs can appear on several lines (administrative, direct and indirect management services), so one line is not a complete total without reconciliation."
+        ],
+        "url": "https://portal.ct.gov/dss/-/media/departments-and-agencies/dss/medicaid-nursing-home-reimbursement/2024-nursing-home-rate-setting-guide-book.pdf",
+        "pinpoint": "Guidebook p. 12 (management fees), p. 13 (related parties), pp. 22-25 (page 16 line m.12; page 17 management services)",
+        "method": null,
+        "verification": "verified",
+        "verified_on": "2026-12-10"
+      },
+      {
+        "id": "re-2-2-hcris-index",
+        "source_type": "federal dataset",
+        "publisher": "Centers for Medicare & Medicaid Services (CMS)",
+        "title": "Medicare skilled nursing facility cost report tables",
+        "period": "CMS index reviewed December 2026",
+        "value": null,
+        "denominator": "SNF fiscal-year files for forms 2540-96, 2540-10 and 2540-24",
+        "finding": "CMS organizes SNF filings by fiscal year and form generation. Each archive has report, numeric and alphanumeric tables. The 1996 series also includes a rollup file.",
+        "caveats": [
+          "Fiscal years overlap across form generations. A Connecticut Medicaid filing and a Medicare SNF filing can have different scopes and reporting periods."
+        ],
+        "url": "https://www.cms.gov/data-research/statistics-trends-and-reports/cost-reports",
+        "pinpoint": "HCRIS form/year table and Organization of data files",
+        "method": "Reviewed the CMS form index and table descriptions.",
+        "verification": "verified",
+        "verified_on": "2026-12-10"
+      }
+    ],
+    "p27-3-1": [
+      {
+        "id": "re-3-1-dss-coreq-2025",
+        "source_type": "agency data",
+        "publisher": "Connecticut Department of Social Services (DSS)",
+        "title": "2025 CoreQ final results (2024 vs. 2025)",
+        "period": "2025 survey year",
+        "value": "178 facilities; 3,544 resident and 3,634 family surveys; not reportable: 11 resident, 5 family",
+        "denominator": "178 facilities surveyed in 2025",
+        "finding": "In 2025, 178 facilities were surveyed, with 3,544 resident and 3,634 family surveys completed. Results are not reportable with fewer than 15 completed surveys, or with 15 to 19 and a low response rate. Resident results were not reportable for 11 facilities and family results for 5.",
+        "caveats": [
+          "Not reportable is not a low score.",
+          "The published satisfaction share counts respondents scoring 3 or higher on a 1 to 5 scale; the facility average score is a different measure.",
+          "CoreQ results are resident and family survey results, not CMS star ratings or inspection findings."
+        ],
+        "url": "https://portal.ct.gov/dss/-/media/departments-and-agencies/dss/medicaid-nursing-home-reimbursement/2025-coreq-final-results_full-2024-vs-2025_pdf.pdf?rev=8c54bdb7d530480d9219f73578687842&hash=0932211AD65059A6355BE5CE891EC0BE",
+        "pinpoint": "p. 1 (2025 CoreQ Summary)",
+        "method": null,
+        "verification": "verified",
+        "verified_on": "2026-12-10"
+      },
+      {
+        "id": "re-3-1-coreq-2024",
+        "source_type": "peer-reviewed study",
+        "publisher": "Dillon et al., Journal of the American Medical Directors Association",
+        "title": "Connecticut resident and family satisfaction in the 2024 CoreQ survey",
+        "period": "2024 survey; published online November 2026",
+        "value": "68.6% resident satisfaction; 68.7% family satisfaction",
+        "denominator": "3,507 long-term residents and 3,651 family respondents across 170 nursing facilities",
+        "finding": "Per the published abstract, this statewide cross-sectional observational study found that 68.6% of resident respondents and 68.7% of family respondents were satisfied.",
+        "caveats": [
+          "Cross-sectional results describe associations, not causes.",
+          "The two percentages describe separate respondent groups. They are not facility scores or payment thresholds."
+        ],
+        "url": "https://pubmed.ncbi.nlm.nih.gov/43066991/",
+        "pinpoint": "Abstract, Design, Setting and Participants, and Results; DOI 10.1016/j.jamda.2026.106552",
+        "method": "Abstract only.",
+        "verification": "verified",
+        "verified_on": "2026-12-10"
+      }
+    ],
+    "p27-4-1": [
+      {
+        "id": "re-4-1-ltccc-expected-staffing",
+        "source_type": "advocacy analysis",
+        "publisher": "Long Term Care Community Coalition (LTCCC), an advocacy organization, on NursingHome411",
+        "title": "State Nursing Home Expected Staffing and Oversight, 2024 (workbook)",
+        "period": "CMS payroll-based journal staffing, Q4 2024",
+        "value": "178 of 192 below expected (92.7%); 143 of 192 at least 20% below (74.5%)",
+        "denominator": "192 Connecticut nursing homes with a valid actual-to-expected staffing comparison",
+        "finding": "LTCCC compared each home's Q4 2024 total nurse staffing hours per resident day, from CMS payroll data, with the staffing expected for its residents' needs under the CASE case-mix method. By that comparison, 178 of 192 Connecticut homes were below expected staffing and 143 were at least 20% below.",
+        "caveats": [
+          "LTCCC is an advocacy organization; below expected staffing is its research comparison, not a legal finding of noncompliance with any state or federal staffing rule.",
+          "CASE expected staffing is a published research benchmark (Harrington et al., 2025), not Connecticut's 3.0-hour minimum or any adopted standard.",
+          "Quarterly averages; they do not show staffing on a given day or shift.",
+          "Total nurse staffing includes director of nursing and administrative nurse hours."
+        ],
+        "url": "https://nursinghome411.org/wp-content/uploads/2026/09/State-Nursing-Home-Expected-Staffing-and-Oversight-2024.xlsx",
+        "pinpoint": "Sheet State Data, row Connecticut; sheet Notes (definitions)",
+        "method": null,
+        "verification": "verified",
+        "verified_on": "2026-12-10"
+      },
+      {
+        "id": "re-4-1-ltccc-f725-rate",
+        "source_type": "advocacy analysis",
+        "publisher": "Long Term Care Community Coalition (LTCCC), an advocacy organization, on NursingHome411",
+        "title": "State Nursing Home Expected Staffing and Oversight, 2024 (workbook): F725 citation rate",
+        "period": "Calendar year 2024",
+        "value": "4.5%",
+        "denominator": "198 Connecticut providers in the F725 citation report LTCCC used (CMS QCOR)",
+        "finding": "LTCCC reports that 4.5% of 198 Connecticut providers were cited in 2024 for F725, the federal requirement for sufficient nursing staff.",
+        "caveats": [
+          "LTCCC is an advocacy organization; the figure is taken from CMS's QCOR reports as LTCCC presents it.",
+          "Different period and denominator from the Q4 2024 staffing comparison (192 homes); the two cannot be combined.",
+          "Rounded rate; the number of homes is not reconstructed here.",
+          "Few citations do not show that staffing was sufficient."
+        ],
+        "url": "https://nursinghome411.org/wp-content/uploads/2026/09/State-Nursing-Home-Expected-Staffing-and-Oversight-2024.xlsx",
+        "pinpoint": "Sheet State Data, row Connecticut, F725 Nursing Home Citation Rate; sheet Notes",
+        "method": null,
+        "verification": "verified",
+        "verified_on": "2026-12-10"
+      },
+      {
+        "id": "re-4-1-cms-staffing-citations",
+        "source_type": "federal dataset",
+        "publisher": "Centers for Medicare & Medicaid Services (CMS)",
+        "title": "Health Deficiencies (Care Compare), Connecticut rows: staffing requirements",
+        "period": "CMS release modified Nov. 1, 2026 and published Dec. 2, 2026; survey dates for F725 citations Feb. 21, 2020 to Feb. 20, 2026",
+        "value": "32 F725 citations at 27 homes; 23 F851 citations at 23 homes",
+        "denominator": "190 Connecticut nursing homes and 7,207 health citations in the same file",
+        "finding": "Connecticut homes were cited 32 times at 27 of 190 homes for F725 (sufficient nursing staff), one of them at immediate jeopardy, and 23 times at 23 homes for F851 (submitting complete and accurate payroll-based staffing data to CMS).",
+        "caveats": [
+          "Counts citations, not residents, incidents or discharges; one inspection can produce several citations.",
+          "Each home's last three inspection cycles, so the time window differs by home; this is not a calendar-year rate.",
+          "Citations do not measure staffing levels; a home without an F725 citation has not been shown to be adequately staffed.",
+          "State licensure citations under Connecticut's 3.0-hour minimum are not in this federal file."
+        ],
+        "url": "https://data.cms.gov/provider-data/dataset/r5ix-sfxw",
+        "pinpoint": "Deficiency Tag Number 0725, 0851",
+        "method": "Counted by this site from CMS's NH_HealthCitations_Nov2026.csv (State = CT).",
+        "verification": "verified",
+        "verified_on": "2026-12-10"
+      },
+      {
+        "id": "re-4-1-dss-paid-hours",
+        "source_type": "agency report",
+        "publisher": "Connecticut Department of Social Services (DSS)",
+        "title": "2024 Connecticut Medicaid Nursing Home Cost Report Guidebook: salaries and wages page",
+        "period": "2024 edition",
+        "value": null,
+        "denominator": null,
+        "finding": "Hours on the cost report's salaries and wages page are hours paid, not hours worked: vacation, holidays and illness are included. Agency and fee-for-service staff are reported on other pages.",
+        "caveats": [
+          "Annual paid hours divided by resident days are not CMS payroll-based journal hours per resident day and do not show compliance with a staffing minimum on any day or shift.",
+          "Wages, agency invoices, benefits and contract management are separate cost categories."
+        ],
+        "url": "https://portal.ct.gov/dss/-/media/departments-and-agencies/dss/medicaid-nursing-home-reimbursement/2024-nursing-home-rate-setting-guide-book.pdf",
+        "pinpoint": "Guidebook p. 15 (cost report page 10); p. 19 (pages 13-14, professional and fee-for-service)",
+        "method": null,
+        "verification": "verified",
+        "verified_on": "2026-12-10"
+      },
+      {
+        "id": "re-4-1-pbj-quarter",
+        "source_type": "federal dataset",
+        "publisher": "Centers for Medicare & Medicaid Services (CMS)",
+        "title": "Daily nurse staffing, Connecticut facility-quarter distribution",
+        "period": "April 1 to June 30, 2026",
+        "value": "Median total 3.816 and RN 0.605 hours per resident day",
+        "denominator": "171 reporting homes; 15,561 eligible facility-days and 1,632,270 resident-days",
+        "finding": "The middle half of homes reported 3.504 to 4.129 total nursing hours per resident day and 0.491 to 0.854 RN hours. Of 171 homes, 113 averaged below 4.00 total hours and 114 below 0.75 RN hours.",
+        "caveats": [
+          "Reference points are descriptive. Falling below a research benchmark does not establish legal noncompliance.",
+          "DSS paid hours and CMS PBJ staffing hours measure different things. Quarter averages can conceal variation across days and shifts.",
+          "Includes only reporting homes in this CMS release. Each home contributes equally to the distribution."
+        ],
+        "url": "https://data.cms.gov/summary-statistics-on-use-and-payments/long-term-care-facilities/payroll-based-journal-daily-nurse-staffing",
+        "pinpoint": "CY_Qtr 2026Q2, STATE CT; MDScensus and eight nursing hour categories",
+        "method": "Sum reported hours over positive-census days within each home, divide by summed daily resident census, then take inclusive quartiles across homes. RN includes director and administrative RN hours. Total adds administrative and other LPN, CNA, trainee and medication aide hours. Reproduction: tools/ct_statewide_research_2026.py.",
+        "verification": "verified",
+        "verified_on": "2026-12-10"
+      }
+    ],
+    "p27-4-2": [],
+    "p27-5-1": [
+      {
+        "id": "re-5-1-rch-license-count",
+        "source_type": "agency data",
+        "publisher": "Connecticut eLicense, Connecticut Open Data",
+        "title": "Active residential care facility licenses",
+        "period": "December 8, 2026 snapshot",
+        "value": "96 active credentials",
+        "denominator": "All active credentials under the statewide Residential Care Facility category in the weekly count",
+        "finding": "The statewide eLicense summary counted 96 active residential care facility credentials on December 8.",
+        "caveats": [
+          "Credentials measure the scale of the licensed sector. They do not measure evacuation readiness, drills, occupancy or compliance."
+        ],
+        "url": "https://data.ct.gov/Business/Weekly-Count-of-Active-State-Licenses-and-Credenti/i74x-g8x3",
+        "pinpoint": "credential = Residential Care Facility; recordrefreshedon = 2026-12-08",
+        "method": "Read the published statewide count for this credential type and date.",
+        "verification": "verified",
+        "verified_on": "2026-12-10"
+      }
+    ],
+    "p27-5-2": [],
+    "p27-6-1": [
+      {
+        "id": "re-6-1-nhfac-beds",
+        "source_type": "agency report",
+        "publisher": "Connecticut DPH and DSS, Nursing Home Financial Advisory Committee",
+        "title": "Nursing Home Financial Advisory Committee annual report to the Public Health Committee, January 1, 2026",
+        "period": "As of October 1, 2025",
+        "value": "22,168 beds; 19,142 of 21,543 Medicaid-certified beds occupied (88.9%)",
+        "denominator": "192 licensed nursing homes (182 in Medicaid)",
+        "finding": "As of October 1, 2025, Connecticut had 192 licensed nursing homes (182 in Medicaid) with 22,168 beds; 19,142 of 21,543 Medicaid-certified beds were occupied (88.9%). The report says 15 homes have closed and over 3,000 beds were delicensed since 2021.",
+        "caveats": [
+          "Bed totals do not show how many rooms have three or four beds or how many residents live in them.",
+          "Occupancy is for Medicaid-certified beds as reported to DSS; about 10 homes that do not accept Medicaid are outside the committee's work."
+        ],
+        "url": "https://portal.ct.gov/dph/-/media/dph/dph-2025/commissioners-office/working-groups/nursing-home-financial-advisory-committee/reports/nhfac-2026-annual-report.pdf?rev=00b73cd437b747a9b5396255124b482b",
+        "pinpoint": "Report pp. 3-4 (Nursing Home Overview)",
+        "method": null,
+        "verification": "verified",
+        "verified_on": "2026-12-10"
+      }
+    ],
+    "p27-6-2": [],
+    "p27-6-3": [],
+    "p27-7-1": [
+      {
+        "id": "re-7-1-cms-citations-severity",
+        "source_type": "federal dataset",
+        "publisher": "Centers for Medicare & Medicaid Services (CMS)",
+        "title": "Health Deficiencies (Care Compare), Connecticut rows: severity",
+        "period": "CMS release modified Nov. 1, 2026 and published Dec. 2, 2026; survey dates Jan. 14, 2019 to Oct. 1, 2026",
+        "value": "7,207 citations; 197 actual harm (G-I) at 112 homes; 77 immediate jeopardy (J-L) at 54 homes",
+        "denominator": "7,207 health citations at all 190 Connecticut nursing homes in the file",
+        "finding": "CMS's November 2026 file lists 7,207 health citations at all 190 Connecticut nursing homes. 197 were graded actual harm below immediate jeopardy (G to I) at 112 homes, and 77 immediate jeopardy (J to L) at 54 homes.",
+        "caveats": [
+          "Counts citations, not residents, incidents or discharges; one inspection can produce several citations.",
+          "Actual harm (G-I) and immediate jeopardy (J-L) are shown separately; together they make up the citations at G or above, so J-L should never be added to a G-or-above total. Immediate jeopardy can be cited for serious risk without documented injury.",
+          "Each home's last three inspection cycles, so the time window differs by home; this is not a calendar-year rate.",
+          "Federal health inspection citations for certified nursing homes only; state licensure citations, life safety code findings and residential care homes are not included."
+        ],
+        "url": "https://data.cms.gov/provider-data/dataset/r5ix-sfxw",
+        "pinpoint": "Column Scope Severity Code",
+        "method": "Counted by this site from CMS's NH_HealthCitations_Nov2026.csv (State = CT).",
+        "verification": "verified",
+        "verified_on": "2026-12-10"
+      },
+      {
+        "id": "re-7-1-cy2025",
+        "source_type": "federal dataset",
+        "publisher": "Centers for Medicare & Medicaid Services (CMS)",
+        "title": "Health citations with a Connecticut survey date in 2025",
+        "period": "Survey dates January–December 2025 in the November 2026 CMS file",
+        "value": "59 actual-harm citations (G–I); 18 immediate-jeopardy citations (J–L)",
+        "denominator": "1,640 citations at 169 distinct cited homes",
+        "finding": "Of the citations with a 2025 survey date, 58 were G and one H. In the immediate-jeopardy grades, 15 were J and three K.",
+        "caveats": [
+          "Each row is a citation, not an incident or resident. A home can receive multiple citations.",
+          "The federal file covers about three survey cycles per home. This is a calendar-year slice of a rolling snapshot, not an all-time archive of 2025 surveys.",
+          "Excludes Connecticut state licensure actions."
+        ],
+        "url": "https://data.cms.gov/provider-data/dataset/r5ix-sfxw",
+        "pinpoint": "NH_HealthCitations_Nov2026.csv; State, Survey Date, Scope Severity Code and CCN",
+        "method": "Filtered on survey date, not processing date. Counted each citation row once. Reproduction: tools/ct_statewide_research_2026.py.",
+        "verification": "verified",
+        "verified_on": "2026-12-10"
+      },
+      {
+        "id": "re-7-1-ltccc-citation-summary",
+        "source_type": "advocacy analysis",
+        "publisher": "Long Term Care Community Coalition (LTCCC), an advocacy organization, on NursingHome411",
+        "title": "Nursing home citations summary, October 2026 (workbook)",
+        "period": "CMS data updated Oct. 1, 2026, released Oct. 28, 2026; downloaded by LTCCC Nov. 9, 2026",
+        "value": "7,210 citations; 273 at G or above (3.8%), including 78 immediate jeopardy (1.1%)",
+        "denominator": "7,210 Connecticut citations in LTCCC's October 2026 summary",
+        "finding": "LTCCC's summary of CMS's October 2026 citation data lists 7,210 Connecticut citations; 273 (3.8%) were at G or above, and 78 of those (1.1% of all citations) were immediate jeopardy.",
+        "caveats": [
+          "LTCCC is an advocacy organization; the underlying records are CMS's, and the summary and state rankings are LTCCC's.",
+          "An earlier CMS release than the November 2026 file above; the two snapshots should not be mixed or subtracted.",
+          "The 78 immediate jeopardy citations are part of the 273, not in addition. Percentages are shares of citations, not of residents or homes."
+        ],
+        "url": "https://nursinghome411.org/wp-content/uploads/2026/11/Summary-Citations-102026.xlsx",
+        "pinpoint": "Sheet Summary Data, row CT; sheet Info",
+        "method": null,
+        "verification": "verified",
+        "verified_on": "2026-12-10"
+      },
+      {
+        "id": "re-7-1-cms-penalties",
+        "source_type": "federal dataset",
+        "publisher": "Centers for Medicare & Medicaid Services (CMS)",
+        "title": "Penalties (Care Compare), Connecticut rows",
+        "period": "CMS release modified Nov. 1, 2026 and published Dec. 2, 2026; penalty dates Nov. 20, 2023 to July 16, 2026",
+        "value": "179 penalties at 110 homes: 168 fines listed at $3,848,158; 11 payment denials totaling 318 days",
+        "denominator": "190 Connecticut nursing homes in the same release",
+        "finding": "CMS's file lists 179 federal penalties against 110 of 190 Connecticut nursing homes: 168 civil money penalties with listed amounts totaling $3,848,158 (median $13,757, largest $195,360) and 11 denials of payment totaling 318 days. The Provider Information file for the same release shows the same fine count and total.",
+        "caveats": [
+          "These are federal CMS remedies, not Connecticut state licensure penalties.",
+          "Listed fine amounts are not amounts collected; the file has no collection field.",
+          "A snapshot of penalties in the last three years as CMS lists them; amounts can change after appeal or settlement.",
+          "Each fine has its own CMS Fine ID; rows with the same date and amount are not duplicates."
+        ],
+        "url": "https://data.cms.gov/provider-data/dataset/g6vv-u9sr",
+        "pinpoint": "Columns Penalty Type, Fine ID, Fine Amount, Payment Denial Length in Days; cross-checked with Provider Information columns Number of Fines and Total Amount of Fines in Dollars",
+        "method": "Counted by this site from CMS's NH_Penalties_Nov2026.csv and NH_ProviderInfo_Nov2026.csv (State = CT).",
+        "verification": "verified",
+        "verified_on": "2026-12-10"
+      },
+      {
+        "id": "re-7-1-dph-cmp-reinvestment",
+        "source_type": "agency report",
+        "publisher": "Connecticut Department of Public Health (DPH)",
+        "title": "Civil Money Penalty Reinvestment Fund grant background",
+        "period": "Page as reviewed Dec. 10, 2026",
+        "value": null,
+        "denominator": null,
+        "finding": "CMS imposes civil money penalties when it finds a nursing home out of compliance with federal requirements; Connecticut receives a portion of the collected funds and, with CMS approval, grants them to projects that benefit nursing home residents.",
+        "caveats": [
+          "A program description; it does not show what was collected from any home.",
+          "Federal penalty reinvestment is separate from state licensure fines and collections."
+        ],
+        "url": "https://portal.ct.gov/dph/facility-licensing--investigations/facility-licensing--investigations-section-flis/cmp-application-page",
+        "pinpoint": "Section \"Civil Money Penalty Reinvestment Fund Grant Background\"",
+        "method": null,
+        "verification": "verified",
+        "verified_on": "2026-12-10"
+      },
+      {
+        "id": "re-7-1-nhfac-role",
+        "source_type": "agency report",
+        "publisher": "Connecticut DPH and DSS, Nursing Home Financial Advisory Committee",
+        "title": "Nursing Home Financial Advisory Committee annual report to the Public Health Committee, January 1, 2026",
+        "period": "Report dated January 1, 2026",
+        "value": null,
+        "denominator": null,
+        "finding": "Under §17b-339, a committee co-chaired by DSS and DPH, with OPM, the Connecticut Health and Educational Facilities Authority, the State Long-Term Care Ombudsman and both nursing home associations, meets quarterly to examine nursing homes' financial solvency and quality of care and reports each year to the Public Health Committee. The report also notes that DPH is the federal survey agency and inspects for state licensure.",
+        "caveats": [
+          "Describes the committee's role as stated in its public report; it is not an evaluation of how high-risk homes are identified.",
+          "The report's own conclusions are not summarized here."
+        ],
+        "url": "https://portal.ct.gov/dph/-/media/dph/dph-2025/commissioners-office/working-groups/nursing-home-financial-advisory-committee/reports/nhfac-2026-annual-report.pdf?rev=00b73cd437b747a9b5396255124b482b",
+        "pinpoint": "Report pp. 2-3 (Committee Membership, Background, Nursing Home Overview)",
+        "method": null,
+        "verification": "verified",
+        "verified_on": "2026-12-10"
+      },
+      {
+        "id": "re-7-1-dph-records",
+        "source_type": "agency data",
+        "publisher": "Connecticut Department of Public Health",
+        "title": "State nursing home inspection and citation records",
+        "period": "DPH public records index reviewed December 2026",
+        "value": null,
+        "denominator": "Connecticut nursing home records in the DPH reporting system",
+        "finding": "DPH distinguishes public-health-code findings from civil penalty citations in its nursing home inspection records.",
+        "caveats": [
+          "A citation or order by itself does not document a cash receipt. Statewide state amounts imposed and collected have not been verified.",
+          "Federal CMS penalties are a separate series."
+        ],
+        "url": "https://portal.ct.gov/dph/facility-licensing--investigations/nursing-home-site/nursing-home-page-template",
+        "pinpoint": "Record categories VIOLATIONS and CITATIONS",
+        "method": "Reviewed DPH's record descriptions; no dollar amounts inferred.",
+        "verification": "verified",
+        "verified_on": "2026-12-10"
+      }
+    ],
+    "p27-7-2": [],
+    "p27-7-3": [],
+    "p27-7-4": [
+      {
+        "id": "re-7-4-cms-council-field",
+        "source_type": "federal dataset",
+        "publisher": "Centers for Medicare & Medicaid Services (CMS)",
+        "title": "Provider Information (Care Compare), Connecticut rows: resident and family council",
+        "period": "CMS release modified Nov. 1, 2026 and published Dec. 2, 2026",
+        "value": "136 resident council only; 51 resident and family councils; 3 none",
+        "denominator": "190 Connecticut nursing homes in the CMS Provider Information file",
+        "finding": "CMS lists 136 of 190 Connecticut nursing homes with a resident council only, 51 with both a resident and a family council, and 3 with neither.",
+        "caveats": [
+          "A presence field; it does not show how often councils meet, whether they meet privately or independently, attendance, or what the survey council interview found."
+        ],
+        "url": "https://data.cms.gov/provider-data/dataset/4pq5-n9py",
+        "pinpoint": "Column With a Resident and Family Council",
+        "method": "Counted by this site from CMS's NH_ProviderInfo_Nov2026.csv (State = CT).",
+        "verification": "verified",
+        "verified_on": "2026-12-10"
+      },
+      {
+        "id": "re-7-4-cms-f565-citations",
+        "source_type": "federal dataset",
+        "publisher": "Centers for Medicare & Medicaid Services (CMS)",
+        "title": "Health Deficiencies (Care Compare), Connecticut rows: resident and family groups",
+        "period": "CMS release modified Nov. 1, 2026 and published Dec. 2, 2026; survey dates for these citations May 27, 2021 to Aug. 31, 2026",
+        "value": "38 citations at 35 homes",
+        "denominator": "190 Connecticut nursing homes and 7,207 health citations in the same file",
+        "finding": "Connecticut homes were cited 38 times at 35 of 190 homes under F565, the right to organize and take part in resident and family groups. 3 came from complaint inspections; none was graded actual harm or immediate jeopardy.",
+        "caveats": [
+          "Counts citations, not residents, incidents or discharges; one inspection can produce several citations.",
+          "Each home's last three inspection cycles, so the time window differs by home; this is not a calendar-year rate.",
+          "A home with no citation on a requirement has not been shown to comply with it."
+        ],
+        "url": "https://data.cms.gov/provider-data/dataset/r5ix-sfxw",
+        "pinpoint": "Deficiency Tag Number 0565",
+        "method": "Counted by this site from CMS's NH_HealthCitations_Nov2026.csv (State = CT).",
+        "verification": "verified",
+        "verified_on": "2026-12-10"
+      },
+      {
+        "id": "re-7-4-dph-cmp-councils",
+        "source_type": "agency report",
+        "publisher": "Connecticut Department of Public Health (DPH)",
+        "title": "Civil Money Penalty Reinvestment Fund grant background",
+        "period": "Page as reviewed Dec. 10, 2026",
+        "value": null,
+        "denominator": null,
+        "finding": "Civil money penalty reinvestment funds may pay for projects by nonprofit resident advocacy organizations that support resident or family councils, up to $6,000 per nursing home, and for council training. Projects need DPH and CMS approval.",
+        "caveats": [
+          "Describes what the funds may be used for; it does not show how much was granted to councils.",
+          "Reinvestment funds come from federal penalties and are separate from state licensure fines."
+        ],
+        "url": "https://portal.ct.gov/dph/facility-licensing--investigations/facility-licensing--investigations-section-flis/cmp-application-page",
+        "pinpoint": "Section \"What CMP Funds Can Be Used For\"",
+        "method": null,
+        "verification": "verified",
+        "verified_on": "2026-12-10"
+      }
+    ]
+  }
+}

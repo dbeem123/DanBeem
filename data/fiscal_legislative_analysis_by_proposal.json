@@ -1,0 +1,908 @@
+{
+ "schema_version": "ct-ltc-fiscal-legislative-analysis-1.0",
+ "last_updated": "2026-12-09",
+ "note": "Office of Fiscal Analysis (OFA) fiscal notes and Office of Legislative Research (OLR) bill analyses, public act summaries and reports on earlier Connecticut bills, grouped by 2027 research topic. Each entry names the bill version the document covers. Findings are a plain-language summary written for this site, not the documents' own text, and quotes are kept short. Only entries checked against the document on cga.ct.gov are included. Listing a document is not an endorsement or a position of the Long Term Care Ombudsman Program.",
+ "fields": {
+  "doc_type": "OFA fiscal note | OFA bill analysis | OLR bill analysis | OLR public act summary | OLR report",
+  "year": "Session year",
+  "bill": "Bill number, e.g. 'HB 5300', or null for an OLR report",
+  "bill_version": "Version the document covers, as the document or its CGA link states it (File No., LCO amendment, as amended, public act)",
+  "doc_date": "Date on the document, YYYY-MM-DD",
+  "title": "Document or bill title",
+  "url": "Direct link to the PDF on cga.ct.gov",
+  "findings": "Plain-language findings written for this site; quotes 15 words or fewer",
+  "figures": "List of {amount, fiscal_year, level (state | municipal | facility | none), detail}",
+  "pinpoint": "Page or section",
+  "verification": "verified (public file holds only verified entries)",
+  "verified_on": "Date the document was opened and checked"
+ },
+ "by_proposal": {
+  "p27-1-1": [
+   {
+    "id": "p27-1-1-2025-hb6972-fis-fileno115",
+    "doc_type": "OFA fiscal note",
+    "year": 2025,
+    "bill": "HB 6972",
+    "bill_version": "File No. 115",
+    "doc_date": "2025-03-13",
+    "title": "An Act Concerning Transfers and Discharges in Residential Care Homes",
+    "url": "https://www.cga.ct.gov/2025/FN/PDF/2025HB-06972-R000115-FN.PDF",
+    "findings": "OFA found no state or municipal fiscal impact: the bill made procedural and technical changes to how residential care homes document involuntary transfers and discharges.",
+    "figures": [
+     {
+      "amount": "None",
+      "fiscal_year": "FY 26-27",
+      "level": "state",
+      "detail": ""
+     },
+     {
+      "amount": "None",
+      "fiscal_year": "FY 26-27",
+      "level": "municipal",
+      "detail": ""
+     }
+    ],
+    "pinpoint": "p. 1",
+    "verification": "verified",
+    "verified_on": "2026-12-09"
+   },
+   {
+    "id": "p27-1-1-2023-hb5781-sum-publicact2348",
+    "doc_type": "OLR public act summary",
+    "year": 2023,
+    "bill": "HB 5781",
+    "bill_version": "Public Act 23-48",
+    "doc_date": null,
+    "title": "PA 23-48 (nursing facility discharge notices and other provisions)",
+    "url": "https://www.cga.ct.gov/2023/SUM/PDF/2023SUM00048-R02HB-05781-SUM.PDF",
+    "findings": "OLR: nursing homes must notify the long-term care ombudsman of a proposed involuntary transfer or discharge on the same day they notify the resident, and failure to do so invalidates the notice.",
+    "figures": [],
+    "pinpoint": "§§ 1-3, pp. 2-3",
+    "verification": "verified",
+    "verified_on": "2026-12-09"
+   },
+   {
+    "id": "p27-1-1-2025-hb6771-sum-publicact2516s",
+    "doc_type": "OLR public act summary",
+    "year": 2025,
+    "bill": "HB 6771",
+    "bill_version": "Public Act 25-16 (substitute bill as amended by House \"A\")",
+    "doc_date": null,
+    "title": "PA 25-16 (long-term care facility provisions)",
+    "url": "https://www.cga.ct.gov/2025/SUM/PDF/2025SUM00016-R02HB-06771-SUM.PDF",
+    "findings": "OLR: §3 adds to what residential care homes must include in an involuntary transfer or discharge notice and requires them to consider closeness to family and support networks; §7 requires certain long-term care facilities to consider closeness to support networks when a resident is transferred.",
+    "figures": [],
+    "pinpoint": "§§ 3 and 7, pp. 1-2",
+    "verification": "verified",
+    "verified_on": "2026-12-09"
+   },
+   {
+    "id": "p27-1-1-2025-hb6972-bil-fileno115",
+    "doc_type": "OLR bill analysis",
+    "year": 2025,
+    "bill": "HB 6972",
+    "bill_version": "File No. 115 (Aging Committee joint favorable)",
+    "doc_date": "2025-03-18",
+    "title": "An Act Concerning Transfers and Discharges in Residential Care Homes",
+    "url": "https://www.cga.ct.gov/2025/BA/PDF/2025HB-06972-R000115-BA.PDF",
+    "findings": "OLR describes the bill as adding two items to a residential care home's written involuntary transfer or discharge notice: where the resident is going, and the home's attestation that the notice went to the Long-Term Care Ombudsman's website portal the same day the resident got it. A notice whose information changes before the move must be updated as soon as practicable. The analysis does not describe any consequence for a home that fails to send the notice to the Ombudsman.",
+    "figures": [],
+    "pinpoint": "p. 1",
+    "verification": "verified",
+    "verified_on": "2026-12-09"
+   },
+   {
+    "id": "p27-1-1-2025-hb6771-fis-housea-lco7979",
+    "doc_type": "OFA fiscal note",
+    "year": 2025,
+    "bill": "HB 6771",
+    "bill_version": "Substitute bill as amended by House \"A\" (LCO 7979), House Calendar No. 92",
+    "doc_date": "2025-05-08",
+    "title": "An Act Requiring Health Insurance Coverage for Biomarker Testing (enacted as PA 25-16)",
+    "url": "https://www.cga.ct.gov/2025/FN/PDF/2025HB-06771-R01-FN.PDF",
+    "findings": "For the version that became PA 25-16, OFA found no fiscal impact from section 3 (procedural changes to how residential care home involuntary transfers and discharges are documented) or section 7 (nursing homes and residential care homes must consider closeness to family and support networks when helping with a transfer or discharge).",
+    "figures": [
+     {
+      "amount": "None",
+      "fiscal_year": "FY 26-27",
+      "level": "state",
+      "detail": "§§ 3 and 7"
+     }
+    ],
+    "pinpoint": "pp. 2-3, 5 (§§ 3, 7)",
+    "verification": "verified",
+    "verified_on": "2026-12-09"
+   }
+  ],
+  "p27-1-2": [
+   {
+    "id": "p27-1-2-2011-hb6552-sum-publicact11236",
+    "doc_type": "OLR public act summary",
+    "year": 2011,
+    "bill": "HB 6552",
+    "bill_version": "Public Act 11-236 (substitute bill)",
+    "doc_date": null,
+    "title": "An Act Concerning the Transfer and Discharge of Nursing Facility Residents and Audits of Certain Long-Term Care Facilities",
+    "url": "https://www.cga.ct.gov/2011/SUM/PDF/2011SUM00236-R02HB-06552-SUM.PDF",
+    "findings": "OLR's summary of the 2011 bed-hold changes: a home may refuse readmission only if it cannot meet the resident's needs, the resident no longer needs its services, or readmission would endanger others. A home with concerns must ask within 24 hours for a consultation with the hospital and resident, finished within three business days, and must give written refusal notice within 24 hours that includes appeal rights and Ombudsman contact details. DSS must convene a hearing within 15 days and decide within 30 days of closing the record. Each day of unlawful refusal is a separate violation, but no penalty accrues during a hearing or investigation if DSS finds the home acted in good faith. The summary gives the maximum penalty then in effect as $8,500 per violation.",
+    "figures": [],
+    "pinpoint": "pp. 4-6 (§ 2)",
+    "verification": "verified",
+    "verified_on": "2026-12-09"
+   }
+  ],
+  "p27-2-1": [
+   {
+    "id": "p27-2-1-2026-sb125-fis-asamendedbysen",
+    "doc_type": "OFA fiscal note",
+    "year": 2026,
+    "bill": "SB 125",
+    "bill_version": "As amended by Senate \"A\" (LCO 5011) and \"B\" (LCO 5843)",
+    "doc_date": "2026-05-05",
+    "title": "An Act Restricting Private Equity Ownership of Nursing Homes",
+    "url": "https://www.cga.ct.gov/2026/FN/PDF/2026SB-00125-R01-FN.PDF",
+    "findings": "OFA estimated DSS staffing costs of about $100,000 a year (one analyst, plus $42,000 fringe) to oversee investment-entity ownership of nursing homes, a possible revenue gain from new civil penalties ($1,000 a day for missing information; up to $2,000 per violation for a missing attestation), and future Medicaid costs if security bond costs are built into rates.",
+    "figures": [
+     {
+      "amount": "$100,000",
+      "fiscal_year": "FY 27",
+      "level": "state",
+      "detail": "General Fund, DSS"
+     },
+     {
+      "amount": "$100,000",
+      "fiscal_year": "FY 28",
+      "level": "state",
+      "detail": "General Fund, DSS"
+     },
+     {
+      "amount": "$42,000 each year",
+      "fiscal_year": "FY 27-28",
+      "level": "state",
+      "detail": "Comptroller fringe benefits"
+     },
+     {
+      "amount": "None",
+      "fiscal_year": "FY 27-28",
+      "level": "municipal",
+      "detail": ""
+     }
+    ],
+    "pinpoint": "pp. 1-2",
+    "verification": "verified",
+    "verified_on": "2026-12-09"
+   },
+   {
+    "id": "p27-2-1-2026-sb328-fis-fileno461",
+    "doc_type": "OFA fiscal note",
+    "year": 2026,
+    "bill": "SB 328",
+    "bill_version": "File No. 461",
+    "doc_date": "2026-03-31",
+    "title": "An Act Requiring Nursing Homes to Spend Eighty Per Cent of Revenue on Direct Patient Care",
+    "url": "https://www.cga.ct.gov/2026/FN/PDF/2026SB-00328-R000461-FN.PDF",
+    "findings": "OFA estimated a DSS cost of at least $90,300 a year (one accounts examiner, plus about $37,700 fringe) to enforce the 80% direct-care spending rule, possible system costs, and possible savings from FY 29 from lower Medicaid rates for homes that do not comply. OFA noted the state share of Medicaid payments to nursing homes is about $700 million a year.",
+    "figures": [
+     {
+      "amount": "at least $90,300 a year",
+      "fiscal_year": "FY 27-29",
+      "level": "state",
+      "detail": "General Fund, DSS"
+     },
+     {
+      "amount": "at least $37,700 a year",
+      "fiscal_year": "FY 27-29",
+      "level": "state",
+      "detail": "Comptroller fringe benefits"
+     },
+     {
+      "amount": "None",
+      "fiscal_year": "FY 27-29",
+      "level": "municipal",
+      "detail": ""
+     }
+    ],
+    "pinpoint": "pp. 1-2",
+    "verification": "verified",
+    "verified_on": "2026-12-09"
+   },
+   {
+    "id": "p27-2-1-2026-sb125-sum-publicact26103",
+    "doc_type": "OLR public act summary",
+    "year": 2026,
+    "bill": "SB 125",
+    "bill_version": "Public Act 26-103 (substitute bill as enacted)",
+    "doc_date": null,
+    "title": "An Act Requiring Nursing Homes to Annually Report Certain Ownership Information Regarding Investment Entities (PA 26-103)",
+    "url": "https://www.cga.ct.gov/2026/SUM/PDF/2026SUM00103-R02SB-00125-SUM.PDF",
+    "findings": "OLR: the act requires state-contracted nursing homes to report investment-entity ownership annually, to obtain a surety bond or similar security equal to 90 days of operating costs if feasible, to keep full governance control, and to attest yearly that no investment entity controls resident health, safety or care, with duties phased in from 2027 to 2028. Effective October 1, 2026, with the DSS reporting requirement effective on passage.",
+    "figures": [],
+    "pinpoint": "pp. 1-3",
+    "verification": "verified",
+    "verified_on": "2026-12-09"
+   },
+   {
+    "id": "p27-2-1-2023-hb5781-sum-publicact2348",
+    "doc_type": "OLR public act summary",
+    "year": 2023,
+    "bill": "HB 5781",
+    "bill_version": "Public Act 23-48",
+    "doc_date": null,
+    "title": "An Act Concerning Notice of a Proposed Involuntary Transfer or Discharge of a Nursing Facility Resident, Family Councils in Managed Residential Communities, ... Nursing Home Transparency (PA 23-48)",
+    "url": "https://www.cga.ct.gov/2023/SUM/PDF/2023SUM00048-R02HB-05781-SUM.PDF",
+    "findings": "OLR: §7 requires nursing homes to file annual narrative summaries of cost expenditures with DSS, with fines up to $10,000; §8 requires licensure applicants to disclose private equity or REIT owners and give DPH audited financial statements; §9 extends related-party income reporting to nonprofit homes and lowers the threshold from $50,000 to $30,000.",
+    "figures": [],
+    "pinpoint": "§§ 7-9, p. 1 and p. 4",
+    "verification": "verified",
+    "verified_on": "2026-12-09"
+   },
+   {
+    "id": "p27-2-1-2026-sb125-bil-fileno69",
+    "doc_type": "OLR bill analysis",
+    "year": 2026,
+    "bill": "SB 125",
+    "bill_version": "File No. 69 (Aging Committee joint favorable)",
+    "doc_date": "2026-03-19",
+    "title": "An Act Restricting Private Equity Ownership of Nursing Homes",
+    "url": "https://www.cga.ct.gov/2026/BA/PDF/2026SB-00125-R000069-BA.PDF",
+    "findings": "As reported by the Aging Committee, the bill barred anyone acquiring nursing home real property after Oct. 1, 2026 from selling or transferring it within five years without written DPH approval, required a performance bond equal to 90 days of operating costs whenever an \"ownership entity\" held a beneficial interest, and required annual ownership reports to DSS with a $1,000-per-day fine. \"Ownership entity\" was defined broadly and included real estate investment trusts; no minimum ownership share applied.",
+    "figures": [],
+    "pinpoint": "pp. 1-3",
+    "verification": "verified",
+    "verified_on": "2026-12-09"
+   },
+   {
+    "id": "p27-2-1-2026-sb125-bil-asamendedsenab",
+    "doc_type": "OLR bill analysis",
+    "year": 2026,
+    "bill": "SB 125",
+    "bill_version": "Substitute bill as amended by Senate \"A\" and \"B\" (the version enacted as PA 26-103)",
+    "doc_date": "2026-05-05",
+    "title": "An Act Restricting Private Equity Ownership of Nursing Homes",
+    "url": "https://www.cga.ct.gov/2026/BA/PDF/2026SB-00125-R01-BA.PDF",
+    "findings": "Senate \"B\" changed the File 69 bill in ways that matter for drafting: the five-year sale restriction became only a DSS study (report due Feb. 15, 2028); \"ownership entity\" became \"investment entity\"; reporting and the 90-day surety bond apply only at a beneficial interest of at least 5%; the bond starts July 1, 2028 and does not apply if DSS finds no financially feasible security instrument; and licensees must have full control of governance by Feb. 1, 2028, with a one-year DSS waiver and annual attestation to DPH (civil penalty up to $2,000 per violation).",
+    "figures": [],
+    "pinpoint": "pp. 1-5",
+    "verification": "verified",
+    "verified_on": "2026-12-09"
+   },
+   {
+    "id": "p27-2-1-2026-sb328-bil-fileno461",
+    "doc_type": "OLR bill analysis",
+    "year": 2026,
+    "bill": "SB 328",
+    "bill_version": "File No. 461 (Human Services Committee joint favorable)",
+    "doc_date": "2026-04-07",
+    "title": "An Act Requiring Nursing Homes to Spend Eighty Per Cent of Revenue on Direct Patient Care",
+    "url": "https://www.cga.ct.gov/2026/BA/PDF/2026SB-00328-R000461-BA.PDF",
+    "findings": "OLR describes an 80% spending floor on direct care, measured against all payment sources, starting in FY 27, with Medicaid rate reductions allowed from FY 29 for homes that do not comply. \"Direct care\" is limited to hands-on care by nursing personnel (APRNs, RNs, LPNs and nurse's aides), their pay and benefits, and supplies for that care. The commissioner may adjust the percentage for homes with approved capital projects or fair rent increases.",
+    "figures": [],
+    "pinpoint": "p. 1",
+    "verification": "verified",
+    "verified_on": "2026-12-09"
+   },
+   {
+    "id": "p27-2-1-2026-olr-r0085-investmententities",
+    "doc_type": "OLR report",
+    "year": 2026,
+    "bill": null,
+    "bill_version": "OLR Report 2026-R-0085, entry on PA 26-103 (nursing home ownership and investment entities)",
+    "doc_date": "2026-06-17",
+    "title": "2026 Acts Affecting Seniors (OLR Report 2026-R-0085)",
+    "url": "https://www.cga.ct.gov/2026/rpt/pdf/2026-R-0085.pdf",
+    "findings": "OLR's year-end summary of PA 26-103 confirms the enacted structure: annual DSS reporting on investment entities from Feb. 15, 2027; licensee control and annual DPH attestation from Feb. 1, 2028 unless waived; fines of $1,000 per day (DSS) and up to $2,000 per violation (DPH); and a 90-day surety bond from July 1, 2028 only if DSS identifies a financially feasible instrument by Jan. 1, 2028. A separate entry notes the DSS study of a five-year sale-approval requirement.",
+    "figures": [],
+    "pinpoint": "pp. 10-11, 16",
+    "verification": "verified",
+    "verified_on": "2026-12-09"
+   }
+  ],
+  "p27-2-2": [
+   {
+    "id": "p27-2-2-2024-hb5046-sum-publicact24141",
+    "doc_type": "OLR public act summary",
+    "year": 2024,
+    "bill": "HB 5046",
+    "bill_version": "Public Act 24-141 (substitute bill as amended)",
+    "doc_date": null,
+    "title": "An Act Promoting Nursing Home Resident Quality of Life (PA 24-141)",
+    "url": "https://www.cga.ct.gov/2024/SUM/PDF/2024SUM00141-R03HB-05046-SUM.PDF",
+    "findings": "OLR: §12 requires nursing facility management certificate applicants to disclose everyone with a 5% or greater ownership interest (previously 10%), revises the criteria for issuing certificates, and expands the penalties and grounds for DPH discipline of certificate holders.",
+    "figures": [],
+    "pinpoint": "§ 12, p. 7",
+    "verification": "verified",
+    "verified_on": "2026-12-09"
+   },
+   {
+    "id": "p27-2-2-2026-olr-r0085-unlicensedoperation",
+    "doc_type": "OLR report",
+    "year": 2026,
+    "bill": null,
+    "bill_version": "OLR Report 2026-R-0085, entry on PA 26-68 §§ 183-185 as amended by PA 26-76 §§ 77-78",
+    "doc_date": "2026-06-17",
+    "title": "2026 Acts Affecting Seniors (OLR Report 2026-R-0085)",
+    "url": "https://www.cga.ct.gov/2026/rpt/pdf/2026-R-0085.pdf",
+    "findings": "OLR summarizes the 2026 penalties, effective Oct. 1, 2026, for opening, managing or operating a health care facility without a required DPH license or without the certificate required for nursing facility management services: a civil penalty after a hearing of up to $5,000 per day, and a criminal penalty (generally a class C misdemeanor, fine up to $2,000 per day). The criminal penalty does not apply to a licensee that fails to apply for renewal or to a lender that takes a facility by foreclosure while the operator stays. A separate civil penalty of up to $25,000 per day applies to individuals practicing without a required license.",
+    "figures": [],
+    "pinpoint": "p. 12",
+    "verification": "verified",
+    "verified_on": "2026-12-09"
+   }
+  ],
+  "p27-3-1": [
+   {
+    "id": "p27-3-1-2026-sb289-fis-fileno79",
+    "doc_type": "OFA fiscal note",
+    "year": 2026,
+    "bill": "SB 289",
+    "bill_version": "File No. 79",
+    "doc_date": "2026-03-18",
+    "title": "An Act Concerning Funding of the Quality Metrics Program for Nursing Homes",
+    "url": "https://www.cga.ct.gov/2026/FN/PDF/2026SB-00289-R000079-FN.PDF",
+    "findings": "OFA estimated a DSS General Fund cost of at least $1.25 million in FY 27 and at least $2.5 million in FY 28 (state share of a $2.5 million and $5 million Medicaid utilization pool), plus an unspecified cost to phase in rate changes tied to the federal patient driven payment model. From FY 29 the bill required enhanced quality performance payments from a $10 million annual pool ($5 million state share).",
+    "figures": [
+     {
+      "amount": "at least $1.25 million",
+      "fiscal_year": "FY 27",
+      "level": "state",
+      "detail": "General Fund, DSS"
+     },
+     {
+      "amount": "at least $2.5 million",
+      "fiscal_year": "FY 28",
+      "level": "state",
+      "detail": "General Fund, DSS"
+     },
+     {
+      "amount": "$5 million state share",
+      "fiscal_year": "FY 29 and later",
+      "level": "state",
+      "detail": "quality performance pool of $10 million"
+     },
+     {
+      "amount": "None",
+      "fiscal_year": "FY 27-28",
+      "level": "municipal",
+      "detail": ""
+     }
+    ],
+    "pinpoint": "pp. 1-2",
+    "verification": "verified",
+    "verified_on": "2026-12-09"
+   },
+   {
+    "id": "p27-3-1-2026-sb289-bil-fileno79",
+    "doc_type": "OLR bill analysis",
+    "year": 2026,
+    "bill": "SB 289",
+    "bill_version": "File No. 79 (Aging Committee joint favorable substitute)",
+    "doc_date": "2026-03-19",
+    "title": "An Act Concerning Funding of the Quality Metrics Program for Nursing Homes",
+    "url": "https://www.cga.ct.gov/2026/BA/PDF/2026SB-00289-R000079-BA.PDF",
+    "findings": "OLR describes an enhanced Medicaid quality payment from a $10 million annual pool starting in FY 29, based on a home's improvement in quality metrics. DSS may use CMS long-stay measures, a consumer satisfaction survey or DPH data. Homes that CMS lists as special focus facilities or candidates, or that carry the abuse icon, are excluded from both the payment and the quality metrics program. The bill as described ties money to improvement but sets no corrective-action duty for low scores.",
+    "figures": [
+     {
+      "amount": "$10 million pool",
+      "fiscal_year": "FY 29 and after",
+      "level": "state",
+      "detail": "Enhanced quality payments; may be prorated"
+     },
+     {
+      "amount": "$2.5 million pool",
+      "fiscal_year": "FY 27",
+      "level": "state",
+      "detail": "Homes over 75% Medicaid; $5 million in later years"
+     }
+    ],
+    "pinpoint": "pp. 1-3",
+    "verification": "verified",
+    "verified_on": "2026-12-09"
+   },
+   {
+    "id": "p27-3-1-2026-olr-r0085-medicaidreimbursement",
+    "doc_type": "OLR report",
+    "year": 2026,
+    "bill": null,
+    "bill_version": "OLR Report 2026-R-0085, entry on PA 26-68 §§ 446-447 (nursing home Medicaid reimbursement)",
+    "doc_date": "2026-06-17",
+    "title": "2026 Acts Affecting Seniors (OLR Report 2026-R-0085)",
+    "url": "https://www.cga.ct.gov/2026/rpt/pdf/2026-R-0085.pdf",
+    "findings": "OLR's year-end summary confirms that the quality payment ($10 million annual pool from FY 29), the high-Medicaid payment pool and the PDPM phase-in were enacted in PA 26-68 §§ 446-447, and adds that the commissioner may recalculate a home's acuity-based rate to relieve the minimum occupancy assumption in some cases.",
+    "figures": [],
+    "pinpoint": "p. 10",
+    "verification": "verified",
+    "verified_on": "2026-12-09"
+   }
+  ],
+  "p27-4-1": [
+   {
+    "id": "p27-4-1-2025-sb1279-fis-fileno101",
+    "doc_type": "OFA fiscal note",
+    "year": 2025,
+    "bill": "SB 1279",
+    "bill_version": "File No. 101",
+    "doc_date": "2025-03-17",
+    "title": "An Act Concerning Nursing Home Staffing Ratios",
+    "url": "https://www.cga.ct.gov/2025/FN/PDF/2025SB-01279-R000101-FN.PDF",
+    "findings": "For this version (direct care rising from 3.0 to 3.6 hours per resident day), OFA estimated a cost to nursing homes of about $24.2 million, based on 2023 cost reports, and a DSS General Fund cost of $12.1 million in FY 27 (Medicaid state share about 50%). It noted possible added cost if homes hire recreational staff and a possible revenue gain from class B penalties. This estimate does not apply to other versions of the bill.",
+    "figures": [
+     {
+      "amount": "None",
+      "fiscal_year": "FY 26",
+      "level": "state",
+      "detail": "DSS"
+     },
+     {
+      "amount": "$12.1 million",
+      "fiscal_year": "FY 27",
+      "level": "state",
+      "detail": "General Fund, DSS"
+     },
+     {
+      "amount": "$24.2 million",
+      "fiscal_year": "FY 27",
+      "level": "facility",
+      "detail": "estimated cost to nursing homes"
+     },
+     {
+      "amount": "None",
+      "fiscal_year": "FY 26-27",
+      "level": "municipal",
+      "detail": ""
+     }
+    ],
+    "pinpoint": "pp. 1-2",
+    "verification": "verified",
+    "verified_on": "2026-12-09"
+   },
+   {
+    "id": "p27-4-1-2025-sb1279-bil-fileno101",
+    "doc_type": "OLR bill analysis",
+    "year": 2025,
+    "bill": "SB 1279",
+    "bill_version": "File No. 101 (Aging Committee joint favorable substitute)",
+    "doc_date": "2025-03-18",
+    "title": "An Act Concerning Nursing Home Staffing Ratios",
+    "url": "https://www.cga.ct.gov/2025/BA/PDF/2025SB-01279-R000101-BA.PDF",
+    "findings": "The committee substitute raised the minimum from 3.0 to 3.6 hours of direct care per resident per day as a single total. The raised bill (LCO 4150), heard Feb. 20, 2025, had also set separate RN, LPN and aide minimums and a 4.1-hour step by Jan. 1, 2028; the analysis of File 101 describes neither. The substitute made substantial noncompliance a class B violation (civil penalty up to $10,000), subject to DPH discipline and citation, and required DPH enforcement regulations. Effective July 1, 2026.",
+    "figures": [],
+    "pinpoint": "pp. 1-2",
+    "verification": "verified",
+    "verified_on": "2026-12-09"
+   },
+   {
+    "id": "p27-4-1-2023-sb1026-fis-fileno81",
+    "doc_type": "OFA fiscal note",
+    "year": 2023,
+    "bill": "SB 1026",
+    "bill_version": "File No. 81 (Aging Committee joint favorable substitute)",
+    "doc_date": "2023-03-14",
+    "title": "An Act Concerning Nursing Home Staffing Ratios",
+    "url": "https://www.cga.ct.gov/2023/FN/PDF/2023SB-01026-R000081-FN.PDF",
+    "findings": "OFA estimated Medicaid costs of up to $26.8 million in FY 25 for a 3.6-hour minimum with role-specific hours, rising to $42.3 million in FY 26 and $57.7 million in FY 27 at 4.1 hours. The FY 25 gross cost was about $53.7 million, driven mainly by aide hours, and assumes homes already meet DPH's 2.16 aide hours. Actual cost depends on how staffing costs enter Medicaid rates. Class B penalties could bring in some General Fund revenue.",
+    "figures": [
+     {
+      "amount": "Up to $26.8 million",
+      "fiscal_year": "FY 25",
+      "level": "state",
+      "detail": "DSS Medicaid; gross about $53.7 million"
+     },
+     {
+      "amount": "Up to $42.3 million",
+      "fiscal_year": "FY 26",
+      "level": "state",
+      "detail": "DSS Medicaid"
+     },
+     {
+      "amount": "Up to $57.7 million",
+      "fiscal_year": "FY 27",
+      "level": "state",
+      "detail": "DSS Medicaid, fully annualized"
+     },
+     {
+      "amount": "None",
+      "fiscal_year": "FY 24-25",
+      "level": "municipal",
+      "detail": ""
+     }
+    ],
+    "pinpoint": "pp. 1-2",
+    "verification": "verified",
+    "verified_on": "2026-12-09"
+   },
+   {
+    "id": "p27-4-1-2023-sb1026-bil-fileno81",
+    "doc_type": "OLR bill analysis",
+    "year": 2023,
+    "bill": "SB 1026",
+    "bill_version": "File No. 81 (Aging Committee joint favorable substitute)",
+    "doc_date": "2023-03-15",
+    "title": "An Act Concerning Nursing Home Staffing Ratios",
+    "url": "https://www.cga.ct.gov/2023/BA/PDF/2023SB-01026-R000081-BA.PDF",
+    "findings": "OLR sets out the 2023 phased design: 3.6 hours per resident per day by July 1, 2024 (RN 0.66, LPN 0.49, aide 2.45) and 4.1 hours by Jan. 1, 2026 (RN 0.75, LPN 0.54, aide 2.81), immediate citations for violations as class B (up to $10,000), and removal of the authority to run staffing policies before regulations are adopted.",
+    "figures": [],
+    "pinpoint": "pp. 1-3",
+    "verification": "verified",
+    "verified_on": "2026-12-09"
+   }
+  ],
+  "p27-4-2": [
+   {
+    "id": "p27-4-2-2025-hb6771-sum-publicact2516s",
+    "doc_type": "OLR public act summary",
+    "year": 2025,
+    "bill": "HB 6771",
+    "bill_version": "Public Act 25-16 (substitute bill as amended by House \"A\")",
+    "doc_date": null,
+    "title": "PA 25-16 (long-term care facility provisions)",
+    "url": "https://www.cga.ct.gov/2025/SUM/PDF/2025SUM00016-R02HB-06771-SUM.PDF",
+    "findings": "OLR: §1 generally requires all prospective employees of long-term care facilities to undergo criminal history and patient abuse background checks unless they had one within three years. It is a pre-employment check, not ongoing arrest reporting. Effective October 1, 2025.",
+    "figures": [],
+    "pinpoint": "§ 1, p. 1",
+    "verification": "verified",
+    "verified_on": "2026-12-09"
+   },
+   {
+    "id": "p27-4-2-2025-hb6771-fis-housea-lco7979",
+    "doc_type": "OFA fiscal note",
+    "year": 2025,
+    "bill": "HB 6771",
+    "bill_version": "Substitute bill as amended by House \"A\" (LCO 7979), House Calendar No. 92",
+    "doc_date": "2025-05-08",
+    "title": "An Act Requiring Health Insurance Coverage for Biomarker Testing (enacted as PA 25-16)",
+    "url": "https://www.cga.ct.gov/2025/FN/PDF/2025HB-06771-R01-FN.PDF",
+    "findings": "For section 1 (fingerprint-based state criminal history checks for all prospective long-term care employees and contractors), OFA expected minimal DESPP costs and minimal fee revenue ($75 state check, $15 DESPP fingerprinting), and no DPH cost because the existing background search program can absorb the volume. The note covers checks at hiring only.",
+    "figures": [
+     {
+      "amount": "Minimal",
+      "fiscal_year": "FY 26-27",
+      "level": "state",
+      "detail": "DESPP cost and General Fund revenue"
+     }
+    ],
+    "pinpoint": "p. 2 (§ 1)",
+    "verification": "verified",
+    "verified_on": "2026-12-09"
+   }
+  ],
+  "p27-5-1": [
+   {
+    "id": "p27-5-1-2025-hb6987-fis-fileno237",
+    "doc_type": "OFA fiscal note",
+    "year": 2025,
+    "bill": "HB 6987",
+    "bill_version": "File No. 237",
+    "doc_date": "2025-03-24",
+    "title": "An Act Concerning Closures and Evacuations of Residential Care Homes and Nursing Homes",
+    "url": "https://www.cga.ct.gov/2025/FN/PDF/2025HB-06987-R000237-FN.PDF",
+    "findings": "For this version, OFA estimated DPH costs of $171,900 in FY 26 and $105,800 in FY 27 and later, mostly to build and staff a real-time bed availability database ($86,400 one-time IT consultant in FY 26 plus two half-time positions), plus Comptroller fringe costs. It found no state cost for the personal-property insurance requirement on facilities. This version was not enacted.",
+    "figures": [
+     {
+      "amount": "$171,900",
+      "fiscal_year": "FY 26",
+      "level": "state",
+      "detail": "General Fund, DPH"
+     },
+     {
+      "amount": "$105,800",
+      "fiscal_year": "FY 27 and later",
+      "level": "state",
+      "detail": "General Fund, DPH"
+     },
+     {
+      "amount": "$34,800 / $43,100",
+      "fiscal_year": "FY 26 / FY 27",
+      "level": "state",
+      "detail": "Comptroller fringe benefits"
+     },
+     {
+      "amount": "None",
+      "fiscal_year": "FY 26-27",
+      "level": "municipal",
+      "detail": ""
+     }
+    ],
+    "pinpoint": "pp. 1-2",
+    "verification": "verified",
+    "verified_on": "2026-12-09"
+   },
+   {
+    "id": "p27-5-1-2025-hb6987-bil-fileno237",
+    "doc_type": "OLR bill analysis",
+    "year": 2025,
+    "bill": "HB 6987",
+    "bill_version": "File No. 237 (Aging Committee joint favorable substitute)",
+    "doc_date": "2025-03-25",
+    "title": "An Act Concerning Closures and Evacuations of Residential Care Homes and Nursing Homes",
+    "url": "https://www.cga.ct.gov/2025/BA/PDF/2025HB-06987-R000237-BA.PDF",
+    "findings": "As reported by the Aging Committee, the bill required nursing homes and residential care homes to carry insurance for residents' property lost or damaged in an evacuation or closure (no amount set, but enough to replace it), required DPH to build a bed-availability database by Jan. 1, 2026, and created a working group (DSS, DPH and the State Ombudsman, with at least two residential care home members) on residential care home evacuation procedures and whether homes should join a mutual aid digital platform. The closeness-to-family, working group and waiting-list pieces were later carried into PA 25-16 (§§ 7-9 of the House \"A\" version of HB 6771); the insurance and database requirements were not.",
+    "figures": [],
+    "pinpoint": "pp. 1-3",
+    "verification": "verified",
+    "verified_on": "2026-12-09"
+   },
+   {
+    "id": "p27-5-1-2025-hb6771-fis-housea-lco7979",
+    "doc_type": "OFA fiscal note",
+    "year": 2025,
+    "bill": "HB 6771",
+    "bill_version": "Substitute bill as amended by House \"A\" (LCO 7979), House Calendar No. 92",
+    "doc_date": "2025-05-08",
+    "title": "An Act Requiring Health Insurance Coverage for Biomarker Testing (enacted as PA 25-16)",
+    "url": "https://www.cga.ct.gov/2025/FN/PDF/2025HB-06771-R01-FN.PDF",
+    "findings": "OFA found no state fiscal impact from section 8 (the working group on residential care home evacuation procedures and a mutual aid digital platform), saying agencies could absorb the work within current staff. The note does not address any cost of joining a platform.",
+    "figures": [
+     {
+      "amount": "None",
+      "fiscal_year": "FY 26-27",
+      "level": "state",
+      "detail": "§ 8 working group"
+     }
+    ],
+    "pinpoint": "p. 5 (§ 8)",
+    "verification": "verified",
+    "verified_on": "2026-12-09"
+   }
+  ],
+  "p27-5-2": [
+   {
+    "id": "p27-5-2-2026-hb5142-sum-publicact2628",
+    "doc_type": "OLR public act summary",
+    "year": 2026,
+    "bill": "HB 5142",
+    "bill_version": "Public Act 26-28",
+    "doc_date": null,
+    "title": "An Act Concerning the Use of Technology for Virtual Monitoring in Residential Care Homes",
+    "url": "https://www.cga.ct.gov/2026/SUM/PDF/2026SUM00028-R02HB-05142-SUM.PDF",
+    "findings": "From Oct. 1, 2026, residential care home residents may use their own virtual monitoring devices, at their own expense, after seven days' written notice to the home and written roommate consent for shared space. Homes may adopt policies on device placement, recording outside the room, life safety, interference with care or privacy, and enforcement with an appeal process, and must post a door notice. The Ombudsman may publish standard forms. Homes get limited immunity. The act concerns resident-owned devices; it does not address facility-installed alarms, secured units or restraints. DPH may adopt regulations.",
+    "figures": [],
+    "pinpoint": "pp. 1-4",
+    "verification": "verified",
+    "verified_on": "2026-12-09"
+   }
+  ],
+  "p27-6-1": [
+   {
+    "id": "p27-6-1-2024-hb5046-sum-publicact24141",
+    "doc_type": "OLR public act summary",
+    "year": 2024,
+    "bill": "HB 5046",
+    "bill_version": "Public Act 24-141 (substitute bill as amended)",
+    "doc_date": null,
+    "title": "An Act Promoting Nursing Home Resident Quality of Life (PA 24-141)",
+    "url": "https://www.cga.ct.gov/2024/SUM/PDF/2024SUM00141-R03HB-05046-SUM.PDF",
+    "findings": "OLR: from July 1, 2026, nursing homes may not place newly admitted residents in a room with more than two beds; a violation is class B (up to $10,000), limited to one violation per newly admitted resident per year; DSS may recalculate Medicaid rates for related bed reductions.",
+    "figures": [],
+    "pinpoint": "§ 1, p. 2",
+    "verification": "verified",
+    "verified_on": "2026-12-09"
+   },
+   {
+    "id": "p27-6-1-2026-olr-r0085-twobedlimit",
+    "doc_type": "OLR report",
+    "year": 2026,
+    "bill": null,
+    "bill_version": "OLR Report 2026-R-0085, entry on the two-bed limit (PA 26-68 § 451; PA 26-76 §§ 43-44)",
+    "doc_date": "2026-06-17",
+    "title": "2026 Acts Affecting Seniors (OLR Report 2026-R-0085)",
+    "url": "https://www.cga.ct.gov/2026/rpt/pdf/2026-R-0085.pdf",
+    "findings": "OLR confirms three 2026 changes to the July 1, 2026 two-bed limit for new admissions: a DPH waiver for homes developing a new small-house facility (one per small house, not past July 1, 2027); a waiver for DOC, DMHAS and DSS homes serving people leaving prison or receiving DMHAS services; and lower-occupancy bed-need calculations in certificate of need reviews for projects relocating beds to meet the limit.",
+    "figures": [],
+    "pinpoint": "pp. 11-12",
+    "verification": "verified",
+    "verified_on": "2026-12-09"
+   }
+  ],
+  "p27-6-2": [],
+  "p27-6-3": [
+   {
+    "id": "p27-6-3-2026-hb5300-fn-file43",
+    "doc_type": "OFA fiscal note",
+    "year": 2026,
+    "bill": "HB 5300",
+    "bill_version": "File No. 43 (Aging Committee joint favorable)",
+    "doc_date": "2026-03-16",
+    "title": "An Act Concerning Cost of Living Adjustments to Long-Term Care Facility Residents' Personal Needs Allowance",
+    "url": "https://www.cga.ct.gov/2026/FN/PDF/2026HB-05300-R000043-FN.PDF",
+    "findings": "OFA estimated a General Fund cost to the Department of Social Services of about $600,000 in FY 27 and $1.2 million in FY 28 for annual increases to the personal needs allowance equal to 25% of the SSI cost-of-living adjustment. OFA assumed the allowance would rise by about $7 a month in FY 27, with a similar increase in FY 28, and said the ongoing cost would continue subject to SSI adjustments. No municipal impact.",
+    "figures": [
+     {
+      "amount": "$600,000",
+      "fiscal_year": "FY 27",
+      "level": "state",
+      "detail": "General Fund cost, Department of Social Services"
+     },
+     {
+      "amount": "$1,200,000",
+      "fiscal_year": "FY 28",
+      "level": "state",
+      "detail": "General Fund cost, Department of Social Services"
+     },
+     {
+      "amount": "None",
+      "fiscal_year": "FY 27-28",
+      "level": "municipal",
+      "detail": "No municipal impact"
+     }
+    ],
+    "pinpoint": "p. 1",
+    "verification": "verified",
+    "verified_on": "2026-12-09"
+   },
+   {
+    "id": "p27-6-3-2025-hb6775-fis-fileno25",
+    "doc_type": "OFA fiscal note",
+    "year": 2025,
+    "bill": "HB 6775",
+    "bill_version": "File No. 25",
+    "doc_date": "2025-02-26",
+    "title": "An Act Concerning Cost-of-Living Adjustments to Long-Term Care Facility Residents' Personal Needs Allowance",
+    "url": "https://www.cga.ct.gov/2025/FN/PDF/2025HB-06775-R000025-FN.PDF",
+    "findings": "OFA estimated a General Fund cost to DSS of $500,000 to $800,000 in FY 26 and $1 million to $1.6 million in FY 27 for annual increases to the personal needs allowance, assuming increases of about $6 to $9 a year based on past SSI cost-of-living adjustments. No municipal impact.",
+    "figures": [
+     {
+      "amount": "$500,000-$800,000",
+      "fiscal_year": "FY 26",
+      "level": "state",
+      "detail": "General Fund, DSS"
+     },
+     {
+      "amount": "$1,000,000-$1,600,000",
+      "fiscal_year": "FY 27",
+      "level": "state",
+      "detail": "General Fund, DSS"
+     },
+     {
+      "amount": "None",
+      "fiscal_year": "FY 26-27",
+      "level": "municipal",
+      "detail": ""
+     }
+    ],
+    "pinpoint": "p. 1",
+    "verification": "verified",
+    "verified_on": "2026-12-09"
+   },
+   {
+    "id": "p27-6-3-2026-hb5300-bil-fileno43agingc",
+    "doc_type": "OLR bill analysis",
+    "year": 2026,
+    "bill": "HB 5300",
+    "bill_version": "File No. 43 (Aging Committee joint favorable)",
+    "doc_date": "2026-03-17",
+    "title": "An Act Concerning Cost of Living Adjustments to Long-Term Care Facility Residents' Personal Needs Allowance",
+    "url": "https://www.cga.ct.gov/2026/BA/PDF/2026HB-05300-R000043-BA.PDF",
+    "findings": "OLR: the bill would require DSS, starting July 1, 2026, to raise the $75 allowance each year by 25% of any SSI cost-of-living adjustment, for Medicaid residents of nursing homes, chronic disease hospitals, ICF/IIDs and state humane institutions. The allowance pays for incidental items such as haircuts and telephone costs. Aging Committee joint favorable, 14-0, March 5, 2026.",
+    "figures": [],
+    "pinpoint": "p. 1",
+    "verification": "verified",
+    "verified_on": "2026-12-09"
+   },
+   {
+    "id": "p27-6-3-2025-hb6775-bil-fileno25",
+    "doc_type": "OLR bill analysis",
+    "year": 2025,
+    "bill": "HB 6775",
+    "bill_version": "File No. 25 (Aging Committee joint favorable)",
+    "doc_date": "2025-02-27",
+    "title": "An Act Concerning Cost-of-Living Adjustments to Long-Term Care Facility Residents' Personal Needs Allowance",
+    "url": "https://www.cga.ct.gov/2025/BA/PDF/2025HB-06775-R000025-BA.PDF",
+    "findings": "OLR describes the indexing mechanism: starting July 1, 2025, DSS would raise the $75 allowance each year by 25% of any federal SSI cost-of-living adjustment. Covered settings are nursing homes, chronic disease hospitals, ICF/IIDs and state humane institutions; residential care homes are not listed.",
+    "figures": [],
+    "pinpoint": "p. 1",
+    "verification": "verified",
+    "verified_on": "2026-12-09"
+   }
+  ],
+  "p27-7-1": [
+   {
+    "id": "p27-7-1-2024-hb5046-sum-publicact24141",
+    "doc_type": "OLR public act summary",
+    "year": 2024,
+    "bill": "HB 5046",
+    "bill_version": "Public Act 24-141 (substitute bill as amended)",
+    "doc_date": null,
+    "title": "An Act Promoting Nursing Home Resident Quality of Life (PA 24-141)",
+    "url": "https://www.cga.ct.gov/2024/SUM/PDF/2024SUM00141-R03HB-05046-SUM.PDF",
+    "findings": "OLR: §5 applies existing federal-law enforcement procedures to nursing home violations of state law; §6 lets DPH discipline institutions that fail to follow an accepted plan of correction; §§10-11 require courts to grant receivership applications when a facility sustains any serious financial loss or failure, and update who may serve as receiver.",
+    "figures": [],
+    "pinpoint": "§§ 5-6, p. 4; §§ 10-11, p. 6",
+    "verification": "verified",
+    "verified_on": "2026-12-09"
+   },
+   {
+    "id": "p27-7-1-2025-hb6978-sum-publicact2596s",
+    "doc_type": "OLR public act summary",
+    "year": 2025,
+    "bill": "HB 6978",
+    "bill_version": "Public Act 25-96 (substitute bill as amended)",
+    "doc_date": null,
+    "title": "An Act Concerning the Department of Public Health's Recommendations Regarding Various Revisions to the Public Health Statutes (PA 25-96)",
+    "url": "https://www.cga.ct.gov/2025/SUM/PDF/2025SUM00096-R02HB-06978-SUM.PDF",
+    "findings": "OLR: §8 expands the grounds on which DPH may discipline health care institutions to include substantial failure to comply with requirements relating to institutions licensed under the public health statutes.",
+    "figures": [],
+    "pinpoint": "§ 8, p. 4",
+    "verification": "verified",
+    "verified_on": "2026-12-09"
+   }
+  ],
+  "p27-7-2": [
+   {
+    "id": "p27-7-2-2023-hb5781-bil-fileno845housea",
+    "doc_type": "OLR bill analysis",
+    "year": 2023,
+    "bill": "HB 5781",
+    "bill_version": "File No. 845, as amended by House \"A\" (the version enacted as PA 23-48)",
+    "doc_date": "2023-06-01",
+    "title": "An Act Concerning a Study of the Needs of Senior Citizens",
+    "url": "https://www.cga.ct.gov/2023/BA/PDF/2023HB-05781-R010845-BA.PDF",
+    "findings": "OLR's analysis of §§ 1-3 states that the Ombudsman's existing access to a resident's medical and social records includes discharge plans. The same sections require same-day notice to the Ombudsman of a nursing home's involuntary transfer or discharge and void the move if notice is not given. The analysis does not mention incident reports or internal investigations.",
+    "figures": [],
+    "pinpoint": "p. 3 (§§ 1-3)",
+    "verification": "verified",
+    "verified_on": "2026-12-09"
+   }
+  ],
+  "p27-7-3": [],
+  "p27-7-4": [
+   {
+    "id": "p27-7-4-2021-sb973-sum-publicact21194",
+    "doc_type": "OLR public act summary",
+    "year": 2021,
+    "bill": "SB 973",
+    "bill_version": "Public Act 21-194",
+    "doc_date": null,
+    "title": "An Act Strengthening the Voice of Residents and Family Councils (PA 21-194)",
+    "url": "https://www.cga.ct.gov/2021/SUM/PDF/2021SUM00194-R02SB-00973-SUM.PDF",
+    "findings": "OLR: state agencies must inform the State Ombudsman and the Commission on Women, Children, Seniors, Equity and Opportunity of legislative proposals or regulations on long-term care living and care conditions within three days of submitting or noticing them. Effective upon passage.",
+    "figures": [],
+    "pinpoint": "p. 1",
+    "verification": "verified",
+    "verified_on": "2026-12-09"
+   },
+   {
+    "id": "p27-7-4-2021-sb973-fis-fileno192",
+    "doc_type": "OFA fiscal note",
+    "year": 2021,
+    "bill": "SB 973",
+    "bill_version": "File No. 192 (Aging Committee joint favorable substitute)",
+    "doc_date": "2021-03-28",
+    "title": "An Act Strengthening the Voice of Residents and Family Councils",
+    "url": "https://www.cga.ct.gov/2021/FN/PDF/2021SB-00973-R000192-FN.PDF",
+    "findings": "OFA found no state or municipal fiscal impact from requiring agencies and committees to notify the Ombudsman and the Commission on Women, Children, Seniors, Equity and Opportunity of long-term care policies and proposals.",
+    "figures": [
+     {
+      "amount": "None",
+      "fiscal_year": "FY 22-23",
+      "level": "state",
+      "detail": ""
+     },
+     {
+      "amount": "None",
+      "fiscal_year": "FY 22-23",
+      "level": "municipal",
+      "detail": ""
+     }
+    ],
+    "pinpoint": "p. 1",
+    "verification": "verified",
+    "verified_on": "2026-12-09"
+   },
+   {
+    "id": "p27-7-4-2021-sb973-bil-fileno192",
+    "doc_type": "OLR bill analysis",
+    "year": 2021,
+    "bill": "SB 973",
+    "bill_version": "File No. 192 (Aging Committee joint favorable substitute)",
+    "doc_date": "2021-03-29",
+    "title": "An Act Strengthening the Voice of Residents and Family Councils",
+    "url": "https://www.cga.ct.gov/2021/BA/PDF/2021SB-00973-R000192-BA.PDF",
+    "findings": "As reported by committee, the bill required agencies and committees of cognizance to notify the Ombudsman and the Commission within seven days of a long-term care policy, proposal or regulation; required them to seek testimony from family councils and the Statewide Coalition of Presidents of Resident Councils, accepted in formats such as remote video; and required council representatives on state long-term care task forces. Councils were defined for nursing homes and assisted living. The analysis describes no role for councils in licensure surveys.",
+    "figures": [],
+    "pinpoint": "pp. 1-2",
+    "verification": "verified",
+    "verified_on": "2026-12-09"
+   }
+  ]
+ }
+}
