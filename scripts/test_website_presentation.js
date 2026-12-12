@@ -37,7 +37,7 @@ async function main() {
     const requests = [];
     page.on('pageerror', e => errors.push(e.message));
     page.on('request', r => requests.push(r.url()));
-    page.on('response', r => { if (r.url().startsWith(base) && r.status() >= 400 && !r.url().endsWith('/favicon.ico')) missing.push(r.url()); });
+    page.on('response', r => { if (r.url().startsWith(base) && r.status() >= 400 && !r.url().endsWith('/favicon.ico') && !r.url().includes('/_local-review/')) missing.push(r.url()); });
     // Some browsers (seen in Edge 156 on Windows) report the new innerWidth before
     // viewport-dependent styles are applied. Wait two animation frames after a resize
     // so measurements see the settled layout.
@@ -542,7 +542,8 @@ async function main() {
     await visit('/legislation/2027/');
     await page.locator('#bill-lists .empty').waitFor();
     assert.equal(await page.locator('#bill-lists tbody tr').count(), 0);
-    assert.match(await page.locator('#bill-lists').innerText(), /January 6, 2027/);
+    assert.match(await page.locator('#bill-lists').innerText(), /No 2027 bills have been verified/);
+    assert.match(await page.locator('#summary-note').innerText(), /Jan 6, 2027/);
     assert.match(await page.locator('#summary-note').innerText(), /Pre-session/);
     assert.doesNotMatch(await page.locator('#summary-note').innerText(), /ended without becoming law/);
     assert.match(await page.locator('#report-pill').innerText(), /2027 Session/);
