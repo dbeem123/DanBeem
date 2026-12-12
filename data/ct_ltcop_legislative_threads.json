@@ -1,6 +1,6 @@
 {
   "schema_version": "ct-ltcop-threads-1.0",
-  "last_updated": "2026-11-03",
+  "last_updated": "2026-12-12",
   "disclaimer": "Storylines connect related bills, acts and policy actions so they can be followed over several sessions. Listing is not a position of the Long Term Care Ombudsman Program.",
   "kinds": [
     "bill",
@@ -1116,8 +1116,16 @@
         "home_community_care"
       ],
       "status": "watching",
-      "summary": "PACE gives people 55 and older who need a nursing home level of care all their services through one organization. 2023 laws let DSS add PACE to Medicaid; a 2025 study found interest and high start-up costs. A 2026 federally funded pilot plans one center in the Northwest Hills region.",
+      "summary": "PACE gives people 55 and older who need a nursing home level of care all their services through one organization. State law has provided for PACE since 1998; since 2023, DSS may add it by Medicaid state plan amendment. A 2025 study found interest and high start-up costs. A 2026 federally funded pilot plans one center in the Northwest Hills.",
       "events": [
+        {
+          "date": "1998-06-08",
+          "kind": "act",
+          "ref": null,
+          "label": "PA 98-198 creates state PACE authority (CGS 17b-428)",
+          "what": "Set up a PACE pilot, made DSS the state administering agency and provided for a federal waiver application for Medicaid coverage.",
+          "source_url": "https://www.cga.ct.gov/current/pub/chap_319bb.htm#sec_17b-428"
+        },
         {
           "date": "2022-04-06",
           "kind": "bill",
@@ -1130,17 +1138,33 @@
           "date": "2023-07-01",
           "kind": "act",
           "ref": "2023-hb6677",
-          "label": "PA 23-30 and PA 23-204 authorize PACE under Medicaid",
+          "label": "PA 23-30 and PA 23-204 switch PACE to a state plan amendment",
           "what": "DSS may submit a Medicaid state plan amendment to cover PACE services, within available appropriations.",
           "source_url": "https://www.cga.ct.gov/2023/rpt/pdf/2023-R-0149.pdf"
+        },
+        {
+          "date": "2024-01-31",
+          "kind": "report",
+          "ref": null,
+          "label": "DSS interim PACE feasibility report",
+          "what": "The interim report by Myers and Stauffer estimated that 9,255 residents statewide may be eligible for PACE.",
+          "source_url": "https://portal.ct.gov/-/media/departments-and-agencies/dss/health-and-home-care/mfp/pace-interim-report.pdf"
         },
         {
           "date": "2025-10-16",
           "kind": "report",
           "ref": null,
           "label": "DSS PACE feasibility study presented",
-          "what": "The June 2025 study found about 9,000 potential participants in five areas, high start-up costs, mixed stakeholder views and strong provider interest.",
+          "what": "The June 2025 study found about 9,000 potential participants in five areas (about 15,500 statewide), high start-up costs, mixed stakeholder views and strong provider interest.",
           "source_url": "https://www.cga.ct.gov/ph/med/related/20190104_Complex%20Care%20Committee/20251016/PACE%20Final%20Report.pdf"
+        },
+        {
+          "date": "2026-08-18",
+          "kind": "report",
+          "ref": null,
+          "label": "DSS PACE FAQ sizes the Northwest Hills pilot",
+          "what": "CMS-approved FAQ: about 2,500 eligible residents in the tentative service area; DSS expects 250 to 500 enrollees once fully running. Funded by the federal Rural Health Transformation Program.",
+          "source_url": "https://portal.ct.gov/dss/-/media/departments-and-agencies/dss/health-and-home-care/rural-health-transformation-program/connecticut-pace-frequently-asked-questions-faq-august-2026--cms-approved.pdf"
         },
         {
           "date": "2026-09-08",
@@ -1149,12 +1173,21 @@
           "label": "DSS plans a PACE pilot in the Northwest Hills",
           "what": "Funded by the federal Rural Health Transformation Program; tentative steps: an RFP pending CMS approval (late 2026 to early 2027), selection in 2027, enrollment later.",
           "source_url": "https://portal.ct.gov/opm/-/media/opm/hhs/ltc_planning_committee/september_8_2026/pace-slides_ltc-committee-9-8-26.pdf"
+        },
+        {
+          "date": "2026-11-17",
+          "kind": "policy",
+          "ref": null,
+          "label": "DSS sets target PACE pilot timeline",
+          "what": "Sponsor selection opens early 2027, award targeted for June 2027, first CMS application in September 2027, first openings about October 1, 2028.",
+          "source_url": "https://portal.ct.gov/dss/-/media/departments-and-agencies/dss/health-and-home-care/rural-health-transformation-program/ct_rhtp_provider_information_session_11172026_slides.pdf"
         }
       ],
       "data_series": null,
       "open_questions": [
         "Will DSS submit a PACE state plan amendment, and will the budget fund it?",
-        "Which regions would be served first, and by which organizations?"
+        "What Medicaid rate will DSS set, and what start-up support will a sponsor get?",
+        "Which towns will the Northwest Hills pilot serve, and which organization will run it?"
       ],
       "watch": [
         "2027-watch-pace"
