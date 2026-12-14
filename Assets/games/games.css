@@ -134,3 +134,10 @@ main { flex: 1; }
 @media (max-width: 390px) {
   .play { width: 100%; }
 }
+
+@media (min-width: 900px) {
+  .library { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  .game-main { grid-template-columns: 1fr; gap: 16px; }
+  .game-info h2 { font-size: clamp(2rem, 3.3vw, 2.8rem); }
+  .game-info p:not(.game-meta) { min-height: 4.8em; }
+}
