@@ -1,0 +1,305 @@
+[
+ {
+  "id": "src-leginfo-sb53",
+  "name": "California Legislative Information: SB 53 (2025-2026)",
+  "url": "https://leginfo.legislature.ca.gov/faces/billHistoryClient.xhtml?bill_id=202520260SB53",
+  "publisher": "California Legislature",
+  "kind": "primary",
+  "update_method": "manual",
+  "covers": "Official bill history, every amended version of the text, votes and committee analyses for SB 53.",
+  "cannot_establish": "Who asked for a particular amendment, unless an analysis says so. Committee analyses summarize; the bill text controls.",
+  "checked_date": "2026-12-14",
+  "check_result": "checked",
+  "source_date": "2025-09-29",
+  "check": {
+   "method": "page_fingerprint",
+   "basis": "A single public bill-history page, fetched once per run; no bulk download."
+  },
+  "terms_note": "No public API found; pages read one at a time."
+ },
+ {
+  "id": "src-sjud-sb53",
+  "name": "Senate Judiciary Committee analysis of SB 53 (April 2025)",
+  "url": "https://sjud.senate.ca.gov/system/files/2025-04/sb-53-wiener-sjud-analysis.pdf",
+  "publisher": "California Senate Judiciary Committee",
+  "kind": "primary",
+  "update_method": "manual",
+  "covers": "Committee staff analysis for the April 8, 2025 hearing, including sponsors and registered support and opposition.",
+  "cannot_establish": "Who drafted any definition; positions registered later in the session.",
+  "checked_date": "2026-12-14",
+  "check_result": "could_not_check",
+  "source_date": "2025-04-04",
+  "check": {
+   "method": "manual",
+   "instructions": "This PDF could not be opened directly from the research session. The same analysis is posted on leginfo (analysis tab) and was read there."
+  }
+ },
+ {
+  "id": "src-digital-democracy-sb53",
+  "name": "CalMatters Digital Democracy: SB 53",
+  "url": "https://calmatters.digitaldemocracy.org/bills/b-32758",
+  "publisher": "CalMatters",
+  "kind": "index",
+  "update_method": "manual",
+  "covers": "Bill page that collects hearing video, votes and related contributions. Used for leads only.",
+  "cannot_establish": "Anything not traced back to an official record.",
+  "checked_date": "2026-12-14",
+  "check_result": "could_not_check",
+  "source_date": null,
+  "check": {
+   "method": "manual",
+   "instructions": "Blocked by a bot check; check by hand and follow links to official records."
+  }
+ },
+ {
+  "id": "src-cal-access",
+  "name": "California Secretary of State: Cal-Access lobbying and campaign finance",
+  "url": "https://www.sos.ca.gov/campaign-lobbying",
+  "publisher": "California Secretary of State",
+  "kind": "primary",
+  "update_method": "manual",
+  "covers": "State lobbying registrations and quarterly reports (including bills lobbied) and campaign finance filings.",
+  "cannot_establish": "How lobbying spending was split among bills; reports list bills but totals cover the whole period.",
+  "checked_date": "2026-12-14",
+  "check_result": "not_yet_checked",
+  "source_date": null,
+  "check": {
+   "method": "manual",
+   "instructions": "Search lobbying reports for SB 53 (2025) by hand and record each filer, period and the bill listing."
+  }
+ },
+ {
+  "id": "src-lda",
+  "name": "Lobbying Disclosure Act filings (LDA.gov)",
+  "url": "https://lda.gov/system/public/",
+  "publisher": "U.S. Senate Office of Public Records",
+  "kind": "primary",
+  "update_method": "api",
+  "covers": "Federal lobbying registrations (LD-1), quarterly activity reports (LD-2) and contribution reports (LD-203).",
+  "cannot_establish": "State lobbying; how a quarterly total was split among issues or bills; whether lobbying changed any outcome.",
+  "checked_date": "2026-12-14",
+  "check_result": "checked",
+  "source_date": null,
+  "check": {
+   "method": "lda_api",
+   "basis": "Official public REST API offered for research downloads; anonymous use is limited to 15 requests a minute and the checker stays under that."
+  },
+  "terms_note": "Terms ask users to cite the retrieval date, to note that the Senate Office of Public Records cannot vouch for data after retrieval, and not to exceed rate limits.",
+  "feed_url": "https://lda.gov/api/v1/"
+ },
+ {
+  "id": "src-fli-grants",
+  "name": "Future of Life Institute grant pages",
+  "url": "https://futureoflife.org/grant/encode/",
+  "publisher": "Future of Life Institute",
+  "kind": "self_disclosure",
+  "update_method": "manual",
+  "covers": "FLI's own pages listing grants, each with an amount recommended, a summary and a publication date.",
+  "cannot_establish": "Whether or when money was paid, or what the recipient used it for.",
+  "checked_date": "2026-12-14",
+  "check_result": "checked",
+  "source_date": "2025-02-01",
+  "check": {
+   "method": "page_fingerprint",
+   "basis": "A single public grant page per record; no bulk crawling."
+  }
+ },
+ {
+  "id": "src-averi-about",
+  "name": "AVERI: About",
+  "url": "https://www.averi.org/about",
+  "publisher": "AVERI",
+  "kind": "self_disclosure",
+  "update_method": "manual",
+  "covers": "AVERI's own list of funders, its policy on money from AI companies, donated API credits and its conflict-of-interest policy.",
+  "cannot_establish": "Amounts, payment dates, or whether any funder influenced an audit.",
+  "checked_date": "2026-12-14",
+  "check_result": "checked",
+  "source_date": null,
+  "check": {
+   "method": "page_fingerprint",
+   "basis": "A single public page."
+  }
+ },
+ {
+  "id": "src-metr-about",
+  "name": "METR: About (Funding section)",
+  "url": "https://metr.org/about",
+  "publisher": "METR",
+  "kind": "self_disclosure",
+  "update_method": "manual",
+  "covers": "METR's own description of who funds it, its policy on AI-company money and the free model tokens it uses.",
+  "cannot_establish": "Amounts per funder, or whether any relationship affected an evaluation.",
+  "checked_date": "2026-12-14",
+  "check_result": "checked",
+  "source_date": null,
+  "check": {
+   "method": "page_fingerprint",
+   "basis": "A single public page."
+  }
+ },
+ {
+  "id": "src-metr-funding-2026",
+  "name": "METR funding update (August 14, 2026)",
+  "url": "https://metr.org/blog/2026-08-14-funding-update/",
+  "publisher": "METR",
+  "kind": "self_disclosure",
+  "update_method": "manual",
+  "covers": "Announcement of about $71 million in commitments over six months, naming some funders.",
+  "cannot_establish": "How much any named funder gave.",
+  "checked_date": "2026-12-14",
+  "check_result": "checked",
+  "source_date": "2026-08-14",
+  "check": {
+   "method": "manual"
+  }
+ },
+ {
+  "id": "src-aisafety-fund",
+  "name": "AISafety.fund grants and transparency pages",
+  "url": "https://aisafety.fund/grants",
+  "publisher": "AISafety.fund",
+  "kind": "index",
+  "update_method": "manual",
+  "covers": "Not yet opened for this release; listed from the watchlist so it can be reviewed.",
+  "cannot_establish": "Facts not traced to the original funder records.",
+  "checked_date": "2026-12-14",
+  "check_result": "could_not_check",
+  "source_date": null,
+  "check": {
+   "method": "manual",
+   "instructions": "Open /grants and /transparency by hand; record methodology and follow each grant to the funder’s own page."
+  }
+ },
+ {
+  "id": "src-coefficient-ntai",
+  "name": "Coefficient Giving: Navigating Transformative AI fund and grantmaking process",
+  "url": "https://coefficientgiving.org/funds/navigating-transformative-ai/",
+  "publisher": "Coefficient Giving",
+  "kind": "self_disclosure",
+  "update_method": "manual",
+  "covers": "Funder pages describing its AI fund and how it makes grants. Its grants database is the place to verify individual grants.",
+  "cannot_establish": "Any specific grant not confirmed on its own grant record.",
+  "checked_date": "2026-12-14",
+  "check_result": "could_not_check",
+  "source_date": null,
+  "check": {
+   "method": "manual",
+   "instructions": "Open the fund page and /our-approach/grantmaking-process/ by hand; check the grants database for grants to organizations in this dataset."
+  }
+ },
+ {
+  "id": "src-evaluator-observatory",
+  "name": "Evaluator Observatory (evilrobots.lol)",
+  "url": "https://evilrobots.lol/tech/evaluator-observatory/",
+  "publisher": "evilrobots.lol",
+  "kind": "index",
+  "update_method": "manual",
+  "covers": "Not yet opened for this release; listed from the watchlist so it can be reviewed.",
+  "cannot_establish": "Facts not traced to evaluators’ own disclosures.",
+  "checked_date": "2026-12-14",
+  "check_result": "could_not_check",
+  "source_date": null,
+  "check": {
+   "method": "manual",
+   "instructions": "Open by hand; use as a lead list and cite each evaluator’s own disclosure."
+  }
+ },
+ {
+  "id": "src-worldofai-lobbying",
+  "name": "The World of AI: lobbying on AI tracker",
+  "url": "https://theworldofai.org/ai-ecosystem/enterprise-applications-governance-and-tools/lobbying-on-ai/",
+  "publisher": "The World of AI",
+  "kind": "index",
+  "update_method": "manual",
+  "covers": "Not yet opened for this release; listed from the watchlist so it can be reviewed.",
+  "cannot_establish": "Facts not traced to LDA or state filings.",
+  "checked_date": "2026-12-14",
+  "check_result": "not_yet_checked",
+  "source_date": null,
+  "check": {
+   "method": "manual"
+  }
+ },
+ {
+  "id": "src-irs-teos",
+  "name": "IRS Tax Exempt Organization Search",
+  "url": "https://www.irs.gov/charities-non-profits/search-for-tax-exempt-organizations",
+  "publisher": "Internal Revenue Service",
+  "kind": "primary",
+  "update_method": "manual",
+  "covers": "Official record of tax-exempt status and filed Form 990 returns for U.S. nonprofits.",
+  "cannot_establish": "Recent-year income (990s lag one to two years); donor names, which are generally not public.",
+  "checked_date": "2026-12-14",
+  "check_result": "not_yet_checked",
+  "source_date": null,
+  "check": {
+   "method": "manual"
+  }
+ },
+ {
+  "id": "src-aiid",
+  "name": "AI Incident Database",
+  "url": "https://incidentdatabase.ai/",
+  "publisher": "Responsible AI Collaborative",
+  "kind": "index",
+  "update_method": "manual",
+  "covers": "Not yet opened for this release; listed from the watchlist so it can be reviewed.",
+  "cannot_establish": "Incidents are reports collected from media and submissions, not findings, and do not measure how often harms occur.",
+  "checked_date": "2026-12-14",
+  "check_result": "not_yet_checked",
+  "source_date": null,
+  "check": {
+   "method": "manual",
+   "instructions": "Check its published snapshot or API terms before any automated use."
+  }
+ },
+ {
+  "id": "src-ai-index-2026",
+  "name": "Stanford HAI AI Index 2026: Responsible AI chapter",
+  "url": "https://hai.stanford.edu/ai-index/2026-ai-index-report/responsible-ai",
+  "publisher": "Stanford HAI",
+  "kind": "analysis",
+  "update_method": "manual",
+  "covers": "Not yet opened for this release; listed from the watchlist so it can be reviewed.",
+  "cannot_establish": "Facts not traced to the underlying data sources the chapter cites.",
+  "checked_date": "2026-12-14",
+  "check_result": "not_yet_checked",
+  "source_date": null,
+  "check": {
+   "method": "manual"
+  }
+ },
+ {
+  "id": "src-ca-gov-signing",
+  "name": "Governor of California: SB 53 signing release and message",
+  "url": "https://www.gov.ca.gov/2025/09/29/governor-newsom-signs-sb-53-advancing-californias-world-leading-artificial-intelligence-industry/",
+  "publisher": "Office of the Governor",
+  "kind": "primary",
+  "update_method": "manual",
+  "covers": "Press release and signing message for SB 53.",
+  "cannot_establish": "Who requested specific amendments.",
+  "checked_date": "2026-12-14",
+  "check_result": "checked",
+  "source_date": "2025-09-29",
+  "check": {
+   "method": "manual"
+  }
+ },
+ {
+  "id": "src-working-group-report",
+  "name": "Joint California Policy Working Group on AI Frontier Models: final report",
+  "url": "https://arxiv.org/html/2506.17303v1",
+  "publisher": "Joint California Policy Working Group",
+  "kind": "analysis",
+  "update_method": "manual",
+  "covers": "Expert report on frontier AI policy that SB 53 drew on, including how to scope who is covered.",
+  "cannot_establish": "Support for any bill; it endorses none. This copy is the arXiv version, not the state-hosted PDF.",
+  "checked_date": "2026-12-14",
+  "check_result": "checked",
+  "source_date": "2025-06-17",
+  "check": {
+   "method": "manual"
+  }
+ }
+]

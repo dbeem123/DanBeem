@@ -1,0 +1,2137 @@
+{
+ "meta": {
+  "version": "0.1.0",
+  "last_verified": "2026-12-14",
+  "description": "An independent public research tool for tracing money and influence around AI rules. It tracks who funds AI research and advocacy, who lobbies on specific bills, who evaluates the companies being regulated and who supports those evaluators, and which documented harms a law addresses. Every record links to the original document, says what it does and does not establish, and shows evidence, counterevidence and gaps alike. It starts from no conclusion that any company, funder or regulator was captured.",
+  "reading_rules": [
+   "A funding or lobbying record shows a relationship. It does not show that the money changed anyone's position or any bill text.",
+   "Money is kept by type (grant, investment, lobbying spending, political contribution, contract, in-kind support) and never added across types.",
+   "Each money record says whether it was recommended, awarded, paid, estimated or undisclosed. A recommendation or award is not proof of payment.",
+   "An unknown amount is shown as unknown, never as zero. Pass-through money is recorded once, with the intermediary named.",
+   "A lobbying report's spending covers everything lobbied that period. It is never divided among bills unless a record does so.",
+   "Where a change to a bill is documented but who caused it is not, the record says 'attribution not established'.",
+   "Incident databases collect reports. A report is not a finding and does not measure how often a harm happens.",
+   "Indexes and trackers are used to find leads. Facts are cited to the original record.",
+   "The document's own date and the date we last checked it are kept separate."
+  ],
+  "licence_note": "This compilation is published for research and public-interest use. Facts and links point to their original publishers, whose terms govern their documents. This dataset does not mirror any third party's dataset. Please cite the original records, not this page, for any factual claim."
+ },
+ "vocab": {
+  "verification": {
+   "verified": "Verified against the original record",
+   "partial": "Partly verified",
+   "unverified": "Not yet verified",
+   "report": "Report, not a finding"
+  },
+  "entity_type": {
+   "company": "Company",
+   "funder": "Funder or foundation",
+   "nonprofit": "Nonprofit or advocacy group",
+   "evaluator": "Evaluator or testing organization",
+   "government": "Government body",
+   "legislator": "Legislator",
+   "trade_group": "Trade or industry group",
+   "lobbying_firm": "Lobbying firm",
+   "academic": "Academic or research center",
+   "coalition": "Coalition",
+   "media": "Media or tracker"
+  },
+  "source_kind": {
+   "primary": "Primary record",
+   "index": "Index or aggregator",
+   "self_disclosure": "Organization's own disclosure",
+   "analysis": "Analysis or report"
+  },
+  "update_method": {
+   "api": "Official API",
+   "feed": "Official feed",
+   "export": "Official or licensed export",
+   "manual": "Manual check"
+  },
+  "check_method": {
+   "manual": "Checked by hand",
+   "link": "Link check only (is the page still there)",
+   "page_fingerprint": "Single public page fingerprint (detects a change; does not copy content)",
+   "lda_api": "Senate LDA official API"
+  },
+  "check_result": {
+   "checked": "Checked",
+   "no_change": "Checked, no change found",
+   "changed": "Checked, change found (pending review)",
+   "could_not_check": "Could not check",
+   "not_yet_checked": "Not yet checked"
+  },
+  "flow_type": {
+   "grant": "Grant",
+   "investment": "Investment",
+   "lobbying": "Lobbying spending",
+   "contribution": "Political contribution",
+   "contract": "Contract",
+   "in_kind": "In-kind support (compute, API credits, access)"
+  },
+  "money_status": {
+   "recommended": "Recommended (not confirmed paid)",
+   "awarded": "Awarded (not confirmed paid)",
+   "paid": "Paid",
+   "estimated": "Estimated",
+   "undisclosed": "Undisclosed"
+  },
+  "lobbying_type": {
+   "state_disclosure": "State lobbying disclosure",
+   "federal_lda": "Federal LDA filing",
+   "public_letter": "Public letter",
+   "testimony": "Testimony"
+  },
+  "position": {
+   "support": "Support",
+   "oppose": "Oppose",
+   "support_if_amended": "Support if amended",
+   "oppose_unless_amended": "Oppose unless amended",
+   "neutral": "Neutral",
+   "sponsor": "Sponsor",
+   "changed": "Changed position"
+  },
+  "harm_type": {
+   "safety": "Safety or catastrophic-risk concern",
+   "incident": "Reported incident",
+   "transparency": "Transparency gap",
+   "whistleblower": "Whistleblower protection",
+   "security": "Security",
+   "other": "Other"
+  },
+  "event_type": {
+   "introduced": "Introduced",
+   "amendment": "Amendment",
+   "analysis": "Committee analysis",
+   "letter": "Public letter",
+   "testimony": "Testimony",
+   "vote": "Vote",
+   "signing": "Signing",
+   "veto": "Veto",
+   "report": "Report",
+   "lobbying_disclosure": "Lobbying disclosure",
+   "statement": "Public statement",
+   "effective": "Takes effect"
+  },
+  "attribution": {
+   "established": "Attribution established by a record",
+   "not_established": "Attribution not established",
+   "disputed": "Attribution disputed",
+   "na": "Not an attribution question"
+  },
+  "change_type": {
+   "added": "Added",
+   "corrected": "Corrected",
+   "superseded": "Superseded",
+   "removed": "Removed",
+   "check": "Source check"
+  },
+  "record_kind": {
+   "report": "Report, not a finding",
+   "finding": "Official finding",
+   "policy_text": "Risk defined in law, not an incident"
+  }
+ },
+ "methodology": [
+  {
+   "heading": "What this tool is",
+   "paragraphs": [
+    "AI Money & Influence is independent research by Dan Beem, published on danbeem.xyz. It is separate from the Connecticut long-term care work on the same site and is not affiliated with any company, funder, evaluator, campaign or government body.",
+    "It collects public records that help answer four questions: who funds AI research and advocacy, who tries to shape particular rules, who evaluates the companies being regulated and who funds or supplies those evaluators, and which documented harms a policy addresses. It is meant to be equally useful for finding evidence of influence, evidence against it, and gaps."
+   ]
+  },
+  {
+   "heading": "What counts as a record",
+   "paragraphs": [
+    "A record is published only when it is tied to a document anyone can open: an official bill version or analysis, a government lobbying or tax filing, or an organization's own published disclosure. Each record names the page or section, the document's own date and the date it was checked.",
+    "Trackers, aggregators and news reports are used to find leads. When a fact is published, the citation points to the original record where one exists. Leads, tips, unsupported allegations and private material are kept out of this repository and out of the public build."
+   ]
+  },
+  {
+   "heading": "How money is recorded",
+   "paragraphs": [
+    "Each money record keeps the payer, any organization that recommended the money, any intermediary it passed through, the recipient, the stated purpose, the amount and currency, and whether it was recommended, awarded, paid, estimated or undisclosed.",
+    "Grants, investments, lobbying spending, political contributions, contracts and in-kind support are different things and are never added together. Amended filings replace the earlier record instead of being counted twice. Quarterly lobbying totals are not divided among bills. Unknown amounts are left unknown."
+   ]
+  },
+  {
+   "heading": "Attribution",
+   "paragraphs": [
+    "A bill can change for many reasons: committee staff analysis, negotiations with the author, outside letters, other legislation, or new reports. When a change is documented but no record shows who requested it, this tool says 'attribution not established' and lists the competing explanations that public records support."
+   ]
+  },
+  {
+   "heading": "How sources are checked",
+   "paragraphs": [
+    "Each watched source has a check method: by hand, a link check, a fingerprint of one public page (to notice a change without copying the page), or an official API. Automated checks run only where official access is offered or the page is a single public document. A source that blocks automated access, or offers no permitted feed, is checked by hand.",
+    "The checker never publishes. It writes a proposed change list for a person to review. It records the real date of each check and tells 'no change found' apart from 'could not check'."
+   ]
+  },
+  {
+   "heading": "Corrections",
+   "paragraphs": [
+    "Corrections and superseded records stay visible under What Changed with the date and reason. To report an error, open an issue on the site's public repository with a link to the record and the source that shows the correction."
+   ]
+  }
+ ],
+ "entities": [
+  {
+   "id": "ent-wiener",
+   "name": "Sen. Scott Wiener",
+   "type": "legislator",
+   "note": "Author of California SB 53 (2025)."
+  },
+  {
+   "id": "ent-bauer-kahan",
+   "name": "Asm. Rebecca Bauer-Kahan",
+   "type": "legislator",
+   "note": "Chair, Assembly Privacy and Consumer Protection Committee during SB 53 hearings."
+  },
+  {
+   "id": "ent-ca-governor",
+   "name": "Governor of California (Gavin Newsom) and Administration",
+   "type": "government"
+  },
+  {
+   "id": "ent-ca-working-group",
+   "name": "Joint California Policy Working Group on AI Frontier Models",
+   "type": "government",
+   "note": "Expert group convened by the Governor; final report June 17, 2025."
+  },
+  {
+   "id": "ent-ca-sen-jud",
+   "name": "California Senate Judiciary Committee",
+   "type": "government"
+  },
+  {
+   "id": "ent-ca-asm-pcp",
+   "name": "California Assembly Privacy and Consumer Protection Committee",
+   "type": "government"
+  },
+  {
+   "id": "ent-ca-asm-appr",
+   "name": "California Assembly Appropriations Committee",
+   "type": "government"
+  },
+  {
+   "id": "ent-encode",
+   "name": "Encode",
+   "type": "nonprofit",
+   "aliases": [
+    "Encode AI",
+    "Encode Justice"
+   ]
+  },
+  {
+   "id": "ent-secure-ai-project",
+   "name": "Secure AI Project",
+   "type": "nonprofit"
+  },
+  {
+   "id": "ent-esca",
+   "name": "Economic Security California Action",
+   "type": "nonprofit"
+  },
+  {
+   "id": "ent-fli",
+   "name": "Future of Life Institute",
+   "type": "funder",
+   "website": "https://futureoflife.org"
+  },
+  {
+   "id": "ent-anthropic",
+   "name": "Anthropic",
+   "type": "company",
+   "website": "https://www.anthropic.com"
+  },
+  {
+   "id": "ent-openai",
+   "name": "OpenAI",
+   "type": "company",
+   "website": "https://openai.com"
+  },
+  {
+   "id": "ent-meta",
+   "name": "Meta",
+   "type": "company"
+  },
+  {
+   "id": "ent-google-deepmind",
+   "name": "Google DeepMind",
+   "type": "company"
+  },
+  {
+   "id": "ent-microsoft",
+   "name": "Microsoft",
+   "type": "company"
+  },
+  {
+   "id": "ent-amazon",
+   "name": "Amazon",
+   "type": "company"
+  },
+  {
+   "id": "ent-thinking-machines",
+   "name": "Thinking Machines Lab",
+   "type": "company"
+  },
+  {
+   "id": "ent-coefficient-giving",
+   "name": "Coefficient Giving",
+   "type": "funder",
+   "aliases": [
+    "Open Philanthropy"
+   ],
+   "website": "https://coefficientgiving.org",
+   "note": "Formerly Open Philanthropy."
+  },
+  {
+   "id": "ent-averi",
+   "name": "AI Verification and Evaluation Research Institute (AVERI)",
+   "type": "evaluator",
+   "website": "https://www.averi.org"
+  },
+  {
+   "id": "ent-metr",
+   "name": "METR (Model Evaluation and Threat Research)",
+   "type": "evaluator",
+   "website": "https://metr.org"
+  },
+  {
+   "id": "ent-chamber-of-progress",
+   "name": "Chamber of Progress",
+   "type": "trade_group"
+  },
+  {
+   "id": "ent-svlg",
+   "name": "Silicon Valley Leadership Group",
+   "type": "trade_group"
+  },
+  {
+   "id": "ent-calchamber",
+   "name": "California Chamber of Commerce",
+   "type": "trade_group"
+  },
+  {
+   "id": "ent-ccia",
+   "name": "Computer & Communications Industry Association",
+   "type": "trade_group"
+  },
+  {
+   "id": "ent-technet",
+   "name": "TechNet",
+   "type": "trade_group"
+  },
+  {
+   "id": "ent-bsa",
+   "name": "BSA | The Software Alliance",
+   "type": "trade_group"
+  },
+  {
+   "id": "ent-cta",
+   "name": "Consumer Technology Association",
+   "type": "trade_group"
+  },
+  {
+   "id": "ent-ai-underwriting-company",
+   "name": "AI Underwriting Company",
+   "type": "company"
+  },
+  {
+   "id": "ent-audacious-project",
+   "name": "The Audacious Project",
+   "type": "funder"
+  },
+  {
+   "id": "ent-ai-security-institute",
+   "name": "AI Security Institute (UK)",
+   "type": "government"
+  }
+ ],
+ "sources": [
+  {
+   "id": "src-leginfo-sb53",
+   "name": "California Legislative Information: SB 53 (2025-2026)",
+   "url": "https://leginfo.legislature.ca.gov/faces/billHistoryClient.xhtml?bill_id=202520260SB53",
+   "publisher": "California Legislature",
+   "kind": "primary",
+   "update_method": "manual",
+   "covers": "Official bill history, every amended version of the text, votes and committee analyses for SB 53.",
+   "cannot_establish": "Who asked for a particular amendment, unless an analysis says so. Committee analyses summarize; the bill text controls.",
+   "checked_date": "2026-12-14",
+   "check_result": "checked",
+   "source_date": "2025-09-29",
+   "check": {
+    "method": "page_fingerprint",
+    "basis": "A single public bill-history page, fetched once per run; no bulk download."
+   },
+   "terms_note": "No public API found; pages read one at a time."
+  },
+  {
+   "id": "src-sjud-sb53",
+   "name": "Senate Judiciary Committee analysis of SB 53 (April 2025)",
+   "url": "https://sjud.senate.ca.gov/system/files/2025-04/sb-53-wiener-sjud-analysis.pdf",
+   "publisher": "California Senate Judiciary Committee",
+   "kind": "primary",
+   "update_method": "manual",
+   "covers": "Committee staff analysis for the April 8, 2025 hearing, including sponsors and registered support and opposition.",
+   "cannot_establish": "Who drafted any definition; positions registered later in the session.",
+   "checked_date": "2026-12-14",
+   "check_result": "could_not_check",
+   "source_date": "2025-04-04",
+   "check": {
+    "method": "manual",
+    "instructions": "This PDF could not be opened directly from the research session. The same analysis is posted on leginfo (analysis tab) and was read there."
+   }
+  },
+  {
+   "id": "src-digital-democracy-sb53",
+   "name": "CalMatters Digital Democracy: SB 53",
+   "url": "https://calmatters.digitaldemocracy.org/bills/b-32758",
+   "publisher": "CalMatters",
+   "kind": "index",
+   "update_method": "manual",
+   "covers": "Bill page that collects hearing video, votes and related contributions. Used for leads only.",
+   "cannot_establish": "Anything not traced back to an official record.",
+   "checked_date": "2026-12-14",
+   "check_result": "could_not_check",
+   "source_date": null,
+   "check": {
+    "method": "manual",
+    "instructions": "Blocked by a bot check; check by hand and follow links to official records."
+   }
+  },
+  {
+   "id": "src-cal-access",
+   "name": "California Secretary of State: Cal-Access lobbying and campaign finance",
+   "url": "https://www.sos.ca.gov/campaign-lobbying",
+   "publisher": "California Secretary of State",
+   "kind": "primary",
+   "update_method": "manual",
+   "covers": "State lobbying registrations and quarterly reports (including bills lobbied) and campaign finance filings.",
+   "cannot_establish": "How lobbying spending was split among bills; reports list bills but totals cover the whole period.",
+   "checked_date": "2026-12-14",
+   "check_result": "not_yet_checked",
+   "source_date": null,
+   "check": {
+    "method": "manual",
+    "instructions": "Search lobbying reports for SB 53 (2025) by hand and record each filer, period and the bill listing."
+   }
+  },
+  {
+   "id": "src-lda",
+   "name": "Lobbying Disclosure Act filings (LDA.gov)",
+   "url": "https://lda.gov/system/public/",
+   "publisher": "U.S. Senate Office of Public Records",
+   "kind": "primary",
+   "update_method": "api",
+   "covers": "Federal lobbying registrations (LD-1), quarterly activity reports (LD-2) and contribution reports (LD-203).",
+   "cannot_establish": "State lobbying; how a quarterly total was split among issues or bills; whether lobbying changed any outcome.",
+   "checked_date": "2026-12-14",
+   "check_result": "checked",
+   "source_date": null,
+   "check": {
+    "method": "lda_api",
+    "basis": "Official public REST API offered for research downloads; anonymous use is limited to 15 requests a minute and the checker stays under that."
+   },
+   "terms_note": "Terms ask users to cite the retrieval date, to note that the Senate Office of Public Records cannot vouch for data after retrieval, and not to exceed rate limits.",
+   "feed_url": "https://lda.gov/api/v1/"
+  },
+  {
+   "id": "src-fli-grants",
+   "name": "Future of Life Institute grant pages",
+   "url": "https://futureoflife.org/grant/encode/",
+   "publisher": "Future of Life Institute",
+   "kind": "self_disclosure",
+   "update_method": "manual",
+   "covers": "FLI's own pages listing grants, each with an amount recommended, a summary and a publication date.",
+   "cannot_establish": "Whether or when money was paid, or what the recipient used it for.",
+   "checked_date": "2026-12-14",
+   "check_result": "checked",
+   "source_date": "2025-02-01",
+   "check": {
+    "method": "page_fingerprint",
+    "basis": "A single public grant page per record; no bulk crawling."
+   }
+  },
+  {
+   "id": "src-averi-about",
+   "name": "AVERI: About",
+   "url": "https://www.averi.org/about",
+   "publisher": "AVERI",
+   "kind": "self_disclosure",
+   "update_method": "manual",
+   "covers": "AVERI's own list of funders, its policy on money from AI companies, donated API credits and its conflict-of-interest policy.",
+   "cannot_establish": "Amounts, payment dates, or whether any funder influenced an audit.",
+   "checked_date": "2026-12-14",
+   "check_result": "checked",
+   "source_date": null,
+   "check": {
+    "method": "page_fingerprint",
+    "basis": "A single public page."
+   }
+  },
+  {
+   "id": "src-metr-about",
+   "name": "METR: About (Funding section)",
+   "url": "https://metr.org/about",
+   "publisher": "METR",
+   "kind": "self_disclosure",
+   "update_method": "manual",
+   "covers": "METR's own description of who funds it, its policy on AI-company money and the free model tokens it uses.",
+   "cannot_establish": "Amounts per funder, or whether any relationship affected an evaluation.",
+   "checked_date": "2026-12-14",
+   "check_result": "checked",
+   "source_date": null,
+   "check": {
+    "method": "page_fingerprint",
+    "basis": "A single public page."
+   }
+  },
+  {
+   "id": "src-metr-funding-2026",
+   "name": "METR funding update (August 14, 2026)",
+   "url": "https://metr.org/blog/2026-08-14-funding-update/",
+   "publisher": "METR",
+   "kind": "self_disclosure",
+   "update_method": "manual",
+   "covers": "Announcement of about $71 million in commitments over six months, naming some funders.",
+   "cannot_establish": "How much any named funder gave.",
+   "checked_date": "2026-12-14",
+   "check_result": "checked",
+   "source_date": "2026-08-14",
+   "check": {
+    "method": "manual"
+   }
+  },
+  {
+   "id": "src-aisafety-fund",
+   "name": "AISafety.fund grants and transparency pages",
+   "url": "https://aisafety.fund/grants",
+   "publisher": "AISafety.fund",
+   "kind": "index",
+   "update_method": "manual",
+   "covers": "Not yet opened for this release; listed from the watchlist so it can be reviewed.",
+   "cannot_establish": "Facts not traced to the original funder records.",
+   "checked_date": "2026-12-14",
+   "check_result": "could_not_check",
+   "source_date": null,
+   "check": {
+    "method": "manual",
+    "instructions": "Open /grants and /transparency by hand; record methodology and follow each grant to the funder’s own page."
+   }
+  },
+  {
+   "id": "src-coefficient-ntai",
+   "name": "Coefficient Giving: Navigating Transformative AI fund and grantmaking process",
+   "url": "https://coefficientgiving.org/funds/navigating-transformative-ai/",
+   "publisher": "Coefficient Giving",
+   "kind": "self_disclosure",
+   "update_method": "manual",
+   "covers": "Funder pages describing its AI fund and how it makes grants. Its grants database is the place to verify individual grants.",
+   "cannot_establish": "Any specific grant not confirmed on its own grant record.",
+   "checked_date": "2026-12-14",
+   "check_result": "could_not_check",
+   "source_date": null,
+   "check": {
+    "method": "manual",
+    "instructions": "Open the fund page and /our-approach/grantmaking-process/ by hand; check the grants database for grants to organizations in this dataset."
+   }
+  },
+  {
+   "id": "src-evaluator-observatory",
+   "name": "Evaluator Observatory (evilrobots.lol)",
+   "url": "https://evilrobots.lol/tech/evaluator-observatory/",
+   "publisher": "evilrobots.lol",
+   "kind": "index",
+   "update_method": "manual",
+   "covers": "Not yet opened for this release; listed from the watchlist so it can be reviewed.",
+   "cannot_establish": "Facts not traced to evaluators’ own disclosures.",
+   "checked_date": "2026-12-14",
+   "check_result": "could_not_check",
+   "source_date": null,
+   "check": {
+    "method": "manual",
+    "instructions": "Open by hand; use as a lead list and cite each evaluator’s own disclosure."
+   }
+  },
+  {
+   "id": "src-worldofai-lobbying",
+   "name": "The World of AI: lobbying on AI tracker",
+   "url": "https://theworldofai.org/ai-ecosystem/enterprise-applications-governance-and-tools/lobbying-on-ai/",
+   "publisher": "The World of AI",
+   "kind": "index",
+   "update_method": "manual",
+   "covers": "Not yet opened for this release; listed from the watchlist so it can be reviewed.",
+   "cannot_establish": "Facts not traced to LDA or state filings.",
+   "checked_date": "2026-12-14",
+   "check_result": "not_yet_checked",
+   "source_date": null,
+   "check": {
+    "method": "manual"
+   }
+  },
+  {
+   "id": "src-irs-teos",
+   "name": "IRS Tax Exempt Organization Search",
+   "url": "https://www.irs.gov/charities-non-profits/search-for-tax-exempt-organizations",
+   "publisher": "Internal Revenue Service",
+   "kind": "primary",
+   "update_method": "manual",
+   "covers": "Official record of tax-exempt status and filed Form 990 returns for U.S. nonprofits.",
+   "cannot_establish": "Recent-year income (990s lag one to two years); donor names, which are generally not public.",
+   "checked_date": "2026-12-14",
+   "check_result": "not_yet_checked",
+   "source_date": null,
+   "check": {
+    "method": "manual"
+   }
+  },
+  {
+   "id": "src-aiid",
+   "name": "AI Incident Database",
+   "url": "https://incidentdatabase.ai/",
+   "publisher": "Responsible AI Collaborative",
+   "kind": "index",
+   "update_method": "manual",
+   "covers": "Not yet opened for this release; listed from the watchlist so it can be reviewed.",
+   "cannot_establish": "Incidents are reports collected from media and submissions, not findings, and do not measure how often harms occur.",
+   "checked_date": "2026-12-14",
+   "check_result": "not_yet_checked",
+   "source_date": null,
+   "check": {
+    "method": "manual",
+    "instructions": "Check its published snapshot or API terms before any automated use."
+   }
+  },
+  {
+   "id": "src-ai-index-2026",
+   "name": "Stanford HAI AI Index 2026: Responsible AI chapter",
+   "url": "https://hai.stanford.edu/ai-index/2026-ai-index-report/responsible-ai",
+   "publisher": "Stanford HAI",
+   "kind": "analysis",
+   "update_method": "manual",
+   "covers": "Not yet opened for this release; listed from the watchlist so it can be reviewed.",
+   "cannot_establish": "Facts not traced to the underlying data sources the chapter cites.",
+   "checked_date": "2026-12-14",
+   "check_result": "not_yet_checked",
+   "source_date": null,
+   "check": {
+    "method": "manual"
+   }
+  },
+  {
+   "id": "src-ca-gov-signing",
+   "name": "Governor of California: SB 53 signing release and message",
+   "url": "https://www.gov.ca.gov/2025/09/29/governor-newsom-signs-sb-53-advancing-californias-world-leading-artificial-intelligence-industry/",
+   "publisher": "Office of the Governor",
+   "kind": "primary",
+   "update_method": "manual",
+   "covers": "Press release and signing message for SB 53.",
+   "cannot_establish": "Who requested specific amendments.",
+   "checked_date": "2026-12-14",
+   "check_result": "checked",
+   "source_date": "2025-09-29",
+   "check": {
+    "method": "manual"
+   }
+  },
+  {
+   "id": "src-working-group-report",
+   "name": "Joint California Policy Working Group on AI Frontier Models: final report",
+   "url": "https://arxiv.org/html/2506.17303v1",
+   "publisher": "Joint California Policy Working Group",
+   "kind": "analysis",
+   "update_method": "manual",
+   "covers": "Expert report on frontier AI policy that SB 53 drew on, including how to scope who is covered.",
+   "cannot_establish": "Support for any bill; it endorses none. This copy is the arXiv version, not the state-hosted PDF.",
+   "checked_date": "2026-12-14",
+   "check_result": "checked",
+   "source_date": "2025-06-17",
+   "check": {
+    "method": "manual"
+   }
+  }
+ ],
+ "bills": [
+  {
+   "id": "bill-ca-sb53-2025",
+   "jurisdiction": "US-CA",
+   "number": "SB 53",
+   "title": "Transparency in Frontier Artificial Intelligence Act",
+   "status": "Signed September 29, 2025; Chapter 138, Statutes of 2025. Votes: Senate 37-0 (May 28), Assembly 59-7 (Sept 12), Senate concurrence 29-8 (Sept 13).",
+   "official_url": "https://leginfo.legislature.ca.gov/faces/billHistoryClient.xhtml?bill_id=202520260SB53",
+   "author": "ent-wiener",
+   "versions": [
+    {
+     "id": "ver-sb53-0",
+     "date": "2025-01-07",
+     "label": "Introduced",
+     "url": "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260SB53",
+     "version_code": "20250SB5399INT",
+     "scope_text": "Statement of intent only; no definitions or thresholds.",
+     "verification": "verified"
+    },
+    {
+     "id": "ver-sb53-1",
+     "date": "2025-02-27",
+     "label": "Amended in Senate",
+     "url": "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260SB53",
+     "version_code": "20250SB5398AMD",
+     "scope_text": "Became a CalCompute and whistleblower bill. Covered a developer whose model training compute cost at least $100 million at cloud market prices. No 10^26 figure and no revenue test.",
+     "verification": "verified"
+    },
+    {
+     "id": "ver-sb53-2",
+     "date": "2025-03-27",
+     "label": "Amended in Senate",
+     "url": "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260SB53",
+     "version_code": "20250SB5397AMD",
+     "scope_text": "Developer definition unchanged ($100 million compute-cost test).",
+     "verification": "verified"
+    },
+    {
+     "id": "ver-sb53-3",
+     "date": "2025-05-23",
+     "label": "Amended in Senate (Appropriations)",
+     "url": "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260SB53",
+     "version_code": "20250SB5396AMD",
+     "scope_text": "Developer definition unchanged; foundation-model definition revised.",
+     "verification": "verified"
+    },
+    {
+     "id": "ver-sb53-4",
+     "date": "2025-07-08",
+     "label": "Amended in Assembly (author’s amendments)",
+     "url": "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260SB53",
+     "version_code": "20250SB5395AMD",
+     "scope_text": "Became the Transparency in Frontier AI Act. A \"large developer\" trained a model using more than 10^26 operations. The Attorney General could redefine this from 2027.",
+     "verification": "verified"
+    },
+    {
+     "id": "ver-sb53-5",
+     "date": "2025-07-17",
+     "label": "Amended in Assembly (Privacy and Consumer Protection)",
+     "url": "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260SB53",
+     "version_code": "20250SB5394AMD",
+     "scope_text": "Added a second test: more than $100 million in annual gross revenue. Catastrophic-risk death threshold lowered from 100 to 50. Third-party audits from 2030 added.",
+     "verification": "verified"
+    },
+    {
+     "id": "ver-sb53-6",
+     "date": "2025-09-02",
+     "label": "Amended in Assembly (Appropriations)",
+     "url": "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260SB53",
+     "version_code": "20250SB5393AMD",
+     "scope_text": "Revenue test raised from $100 million to $500 million. The 2030 audit section removed.",
+     "verification": "verified"
+    },
+    {
+     "id": "ver-sb53-7",
+     "date": "2025-09-05",
+     "label": "Amended in Assembly (floor)",
+     "url": "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260SB53",
+     "version_code": "20250SB5392AMD",
+     "scope_text": "Two tiers: \"frontier developer\" (more than 10^26 operations) and \"large frontier developer\" (also more than $500 million revenue, counting affiliates). Attorney General rulemaking replaced by annual Department of Technology recommendations. Incident reports go to the Office of Emergency Services.",
+     "verification": "verified"
+    },
+    {
+     "id": "ver-sb53-8",
+     "date": "2025-09-17",
+     "label": "Enrolled",
+     "url": "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260SB53",
+     "version_code": "20250SB5391ENR",
+     "scope_text": "Not separately compared with the September 5 text.",
+     "verification": "unverified"
+    },
+    {
+     "id": "ver-sb53-9",
+     "date": "2025-09-29",
+     "label": "Chaptered (Ch. 138)",
+     "url": "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260SB53",
+     "version_code": "20250SB5390CHP",
+     "scope_text": "Final law: Business and Professions Code 22757.11(h) to (j). The Department of Technology recommends definition updates each year from 2027 (22757.14).",
+     "verification": "verified"
+    }
+   ],
+   "scope": {
+    "applies_to": "A \"frontier developer\" is anyone who trained, or began training, a foundation model using more than 10^26 operations, counting fine-tuning and other modifications that developer applies (Bus. & Prof. Code 22757.11(h)-(i)). All frontier developers must publish a transparency report when deploying a frontier model and report critical safety incidents to the Office of Emergency Services. A \"large frontier developer\" also had more than $500 million in revenue with affiliates in the prior year (22757.11(j)); it must also publish and follow a frontier AI framework and file fuller reports. Civil penalties up to $1 million per violation are enforced by the Attorney General. Whistleblower protections apply to frontier developers (Labor Code 1107 et seq.).",
+    "does_not_apply_to": "Developers that never trained a model above 10^26 operations; businesses and people that only use or deploy AI models built by others; the framework and fuller-report duties do not apply to frontier developers at or below $500 million in revenue. CalCompute (Gov. Code 11546.8) places no duties on private developers.",
+    "local_model_note": "The duties attach to training. Downloading an open-weight model and running it locally on your own computer, or using a model through an API, is not training it and does not by itself make you a frontier developer. The text read for this record leaves one question open: whether someone who fine-tunes another company’s frontier model becomes a frontier developer, since 22757.11(i) counts modifications \"the developer applies.\" Industry groups raised this downstream-modifier question in the September 10, 2025 Assembly analysis.",
+    "verified_date": "2026-12-14",
+    "citations": [
+     {
+      "url": "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260SB53",
+      "pinpoint": "Chaptered text (version 20250SB5390CHP), Bus. & Prof. Code 22757.11(e), (h)-(j), 22757.12-22757.15",
+      "document_date": "2025-09-29",
+      "title": "SB 53 chaptered text",
+      "source_id": "src-leginfo-sb53"
+     },
+     {
+      "url": "https://leginfo.legislature.ca.gov/faces/billAnalysisClient.xhtml?bill_id=202520260SB53 (analysisId 393225)",
+      "pinpoint": "pp. 25-26 (downstream modifiers)",
+      "document_date": "2025-09-10",
+      "title": "Assembly Privacy and Consumer Protection analysis",
+      "source_id": "src-leginfo-sb53"
+     }
+    ]
+   }
+  }
+ ],
+ "money": [
+  {
+   "id": "mon-fli-encode-2025",
+   "flow_type": "grant",
+   "status": "recommended",
+   "payer": "ent-fli",
+   "recommending_org": "ent-fli",
+   "recipient": "ent-encode",
+   "purpose": "General support",
+   "amount": 250000,
+   "currency": "USD",
+   "date": "2025-02-01",
+   "jurisdiction": "US",
+   "supports": "FLI published a $250,000 general-support grant recommendation for Encode on February 1, 2025.",
+   "does_not_support": "That the money was paid, when, or that it funded SB 53 work, lobbying or any amendment. The page lists an amount recommended only and leaves the grant program field blank.",
+   "verification": "verified",
+   "verified_date": "2026-12-14",
+   "citations": [
+    {
+     "url": "https://futureoflife.org/grant/encode/",
+     "pinpoint": "\"Amount recommended\" field and project summary; published 1 February 2025",
+     "document_date": "2025-02-01",
+     "title": "FLI grant page: Encode",
+     "source_id": "src-fli-grants"
+    }
+   ]
+  },
+  {
+   "id": "mon-amazon-averi-credits",
+   "flow_type": "in_kind",
+   "status": "undisclosed",
+   "payer": "ent-amazon",
+   "recipient": "ent-averi",
+   "purpose": "API credits, received as donations or compensation (per AVERI)",
+   "amount": null,
+   "amount_note": "value not disclosed",
+   "date": null,
+   "jurisdiction": "US",
+   "supports": "AVERI says it has received API credits from this company as donations or compensation.",
+   "does_not_support": "The value or dates of the credits; any cash payment (AVERI says it accepts none from frontier AI companies); any role in SB 53 or in an audit outcome.",
+   "verification": "verified",
+   "verified_date": "2026-12-14",
+   "citations": [
+    {
+     "url": "https://www.averi.org/about",
+     "pinpoint": "Funding and conflict-of-interest sections",
+     "document_date": null,
+     "title": "AVERI: About",
+     "source_id": "src-averi-about"
+    }
+   ]
+  },
+  {
+   "id": "mon-anthropic-averi-credits",
+   "flow_type": "in_kind",
+   "status": "undisclosed",
+   "payer": "ent-anthropic",
+   "recipient": "ent-averi",
+   "purpose": "API credits, received as donations or compensation (per AVERI)",
+   "amount": null,
+   "amount_note": "value not disclosed",
+   "date": null,
+   "jurisdiction": "US",
+   "supports": "AVERI says it has received API credits from this company as donations or compensation.",
+   "does_not_support": "The value or dates of the credits; any cash payment (AVERI says it accepts none from frontier AI companies); any role in SB 53 or in an audit outcome.",
+   "verification": "verified",
+   "verified_date": "2026-12-14",
+   "citations": [
+    {
+     "url": "https://www.averi.org/about",
+     "pinpoint": "Funding and conflict-of-interest sections",
+     "document_date": null,
+     "title": "AVERI: About",
+     "source_id": "src-averi-about"
+    }
+   ]
+  },
+  {
+   "id": "mon-google-deepmind-averi-credits",
+   "flow_type": "in_kind",
+   "status": "undisclosed",
+   "payer": "ent-google-deepmind",
+   "recipient": "ent-averi",
+   "purpose": "API credits, received as donations or compensation (per AVERI)",
+   "amount": null,
+   "amount_note": "value not disclosed",
+   "date": null,
+   "jurisdiction": "US",
+   "supports": "AVERI says it has received API credits from this company as donations or compensation.",
+   "does_not_support": "The value or dates of the credits; any cash payment (AVERI says it accepts none from frontier AI companies); any role in SB 53 or in an audit outcome.",
+   "verification": "verified",
+   "verified_date": "2026-12-14",
+   "citations": [
+    {
+     "url": "https://www.averi.org/about",
+     "pinpoint": "Funding and conflict-of-interest sections",
+     "document_date": null,
+     "title": "AVERI: About",
+     "source_id": "src-averi-about"
+    }
+   ]
+  },
+  {
+   "id": "mon-microsoft-averi-credits",
+   "flow_type": "in_kind",
+   "status": "undisclosed",
+   "payer": "ent-microsoft",
+   "recipient": "ent-averi",
+   "purpose": "API credits, received as donations or compensation (per AVERI)",
+   "amount": null,
+   "amount_note": "value not disclosed",
+   "date": null,
+   "jurisdiction": "US",
+   "supports": "AVERI says it has received API credits from this company as donations or compensation.",
+   "does_not_support": "The value or dates of the credits; any cash payment (AVERI says it accepts none from frontier AI companies); any role in SB 53 or in an audit outcome.",
+   "verification": "verified",
+   "verified_date": "2026-12-14",
+   "citations": [
+    {
+     "url": "https://www.averi.org/about",
+     "pinpoint": "Funding and conflict-of-interest sections",
+     "document_date": null,
+     "title": "AVERI: About",
+     "source_id": "src-averi-about"
+    }
+   ]
+  },
+  {
+   "id": "mon-openai-averi-credits",
+   "flow_type": "in_kind",
+   "status": "undisclosed",
+   "payer": "ent-openai",
+   "recipient": "ent-averi",
+   "purpose": "API credits, received as donations or compensation (per AVERI)",
+   "amount": null,
+   "amount_note": "value not disclosed",
+   "date": null,
+   "jurisdiction": "US",
+   "supports": "AVERI says it has received API credits from this company as donations or compensation.",
+   "does_not_support": "The value or dates of the credits; any cash payment (AVERI says it accepts none from frontier AI companies); any role in SB 53 or in an audit outcome.",
+   "verification": "verified",
+   "verified_date": "2026-12-14",
+   "citations": [
+    {
+     "url": "https://www.averi.org/about",
+     "pinpoint": "Funding and conflict-of-interest sections",
+     "document_date": null,
+     "title": "AVERI: About",
+     "source_id": "src-averi-about"
+    }
+   ]
+  },
+  {
+   "id": "mon-thinking-machines-averi-credits",
+   "flow_type": "in_kind",
+   "status": "undisclosed",
+   "payer": "ent-thinking-machines",
+   "recipient": "ent-averi",
+   "purpose": "API credits, received as donations or compensation (per AVERI)",
+   "amount": null,
+   "amount_note": "value not disclosed",
+   "date": null,
+   "jurisdiction": "US",
+   "supports": "AVERI says it has received API credits from this company as donations or compensation.",
+   "does_not_support": "The value or dates of the credits; any cash payment (AVERI says it accepts none from frontier AI companies); any role in SB 53 or in an audit outcome.",
+   "verification": "verified",
+   "verified_date": "2026-12-14",
+   "citations": [
+    {
+     "url": "https://www.averi.org/about",
+     "pinpoint": "Funding and conflict-of-interest sections",
+     "document_date": null,
+     "title": "AVERI: About",
+     "source_id": "src-averi-about"
+    }
+   ]
+  },
+  {
+   "id": "mon-ai-underwriting-company-averi",
+   "flow_type": "grant",
+   "status": "undisclosed",
+   "payer": "ent-ai-underwriting-company",
+   "recipient": "ent-averi",
+   "purpose": "Listed as an AVERI funder",
+   "amount": null,
+   "amount_note": "amount not disclosed",
+   "date": null,
+   "jurisdiction": "US",
+   "supports": "AVERI lists this organization among its funders.",
+   "does_not_support": "Amount, timing or purpose. AVERI says no single donor provides a majority of its funding.",
+   "verification": "verified",
+   "verified_date": "2026-12-14",
+   "citations": [
+    {
+     "url": "https://www.averi.org/about",
+     "pinpoint": "Funding and conflict-of-interest sections",
+     "document_date": null,
+     "title": "AVERI: About",
+     "source_id": "src-averi-about"
+    }
+   ]
+  },
+  {
+   "id": "mon-coefficient-giving-averi",
+   "flow_type": "grant",
+   "status": "undisclosed",
+   "payer": "ent-coefficient-giving",
+   "recipient": "ent-averi",
+   "purpose": "Listed as an AVERI funder",
+   "amount": null,
+   "amount_note": "amount not disclosed",
+   "date": null,
+   "jurisdiction": "US",
+   "supports": "AVERI lists this organization among its funders.",
+   "does_not_support": "Amount, timing or purpose. AVERI says no single donor provides a majority of its funding.",
+   "verification": "verified",
+   "verified_date": "2026-12-14",
+   "citations": [
+    {
+     "url": "https://www.averi.org/about",
+     "pinpoint": "Funding and conflict-of-interest sections",
+     "document_date": null,
+     "title": "AVERI: About",
+     "source_id": "src-averi-about"
+    }
+   ]
+  },
+  {
+   "id": "mon-audacious-project-metr",
+   "flow_type": "grant",
+   "status": "undisclosed",
+   "payer": "ent-audacious-project",
+   "recipient": "ent-metr",
+   "purpose": "Listed as a METR funder",
+   "amount": null,
+   "amount_note": "amount not disclosed",
+   "date": null,
+   "jurisdiction": "US",
+   "supports": "METR names this organization among its funders.",
+   "does_not_support": "How much it gave or when; METR’s August 2026 update reports about $71 million in total commitments over six months without per-funder amounts.",
+   "verification": "verified",
+   "verified_date": "2026-12-14",
+   "citations": [
+    {
+     "url": "https://metr.org/about",
+     "pinpoint": "Funding section",
+     "document_date": null,
+     "title": "METR: About",
+     "source_id": "src-metr-about"
+    },
+    {
+     "url": "https://metr.org/blog/2026-08-14-funding-update/",
+     "pinpoint": "Funding update post",
+     "document_date": "2026-08-14",
+     "title": "METR funding update",
+     "source_id": "src-metr-funding-2026"
+    }
+   ]
+  },
+  {
+   "id": "mon-ai-security-institute-metr",
+   "flow_type": "grant",
+   "status": "undisclosed",
+   "payer": "ent-ai-security-institute",
+   "recipient": "ent-metr",
+   "purpose": "Listed as a METR funder",
+   "amount": null,
+   "amount_note": "amount not disclosed",
+   "date": null,
+   "jurisdiction": "GB",
+   "supports": "METR names this organization among its funders.",
+   "does_not_support": "How much it gave or when; METR’s August 2026 update reports about $71 million in total commitments over six months without per-funder amounts.",
+   "verification": "verified",
+   "verified_date": "2026-12-14",
+   "citations": [
+    {
+     "url": "https://metr.org/about",
+     "pinpoint": "Funding section",
+     "document_date": null,
+     "title": "METR: About",
+     "source_id": "src-metr-about"
+    },
+    {
+     "url": "https://metr.org/blog/2026-08-14-funding-update/",
+     "pinpoint": "Funding update post",
+     "document_date": "2026-08-14",
+     "title": "METR funding update",
+     "source_id": "src-metr-funding-2026"
+    }
+   ]
+  },
+  {
+   "id": "mon-labs-metr-tokens",
+   "flow_type": "in_kind",
+   "status": "undisclosed",
+   "payer": "ent-anthropic",
+   "recipient": "ent-metr",
+   "purpose": "Free model tokens for evaluations, research and engineering (METR says frontier AI companies provide these; it does not list which companies on the About page)",
+   "amount": null,
+   "amount_note": "value not disclosed",
+   "date": null,
+   "jurisdiction": "US",
+   "verification": "partial",
+   "supports": "METR says frontier AI companies provide a significant amount of free tokens, and that it has worked with companies such as Anthropic and OpenAI on evaluations.",
+   "does_not_support": "Which specific companies provide tokens or their value. Anthropic is the payer here only as one named evaluation partner; this record should be split by company once METR names them.",
+   "verified_date": "2026-12-14",
+   "citations": [
+    {
+     "url": "https://metr.org/about",
+     "pinpoint": "Funding section",
+     "document_date": null,
+     "title": "METR: About",
+     "source_id": "src-metr-about"
+    },
+    {
+     "url": "https://metr.org/blog/2026-08-14-funding-update/",
+     "pinpoint": "Funding update post",
+     "document_date": "2026-08-14",
+     "title": "METR funding update",
+     "source_id": "src-metr-funding-2026"
+    }
+   ]
+  }
+ ],
+ "lobbying": [],
+ "positions": [
+  {
+   "id": "pos-sb53-encode",
+   "entity": "ent-encode",
+   "bill": "bill-ca-sb53-2025",
+   "position": "sponsor",
+   "stage": "Sponsor (all stages)",
+   "date": "2025-04-04",
+   "summary": "",
+   "supports": "Registered or published position at this stage.",
+   "does_not_support": "Why the organization took the position, or that it affected the text.",
+   "jurisdiction": "US-CA",
+   "verification": "verified",
+   "verified_date": "2026-12-14",
+   "citations": [
+    {
+     "url": "https://leginfo.legislature.ca.gov/faces/billAnalysisClient.xhtml?bill_id=202520260SB53 (analysisId 383373)",
+     "pinpoint": "p. 2 (sponsors); p. 11 (support and opposition)",
+     "document_date": "2025-04-04",
+     "title": "Senate Judiciary analysis (leginfo copy)",
+     "source_id": "src-leginfo-sb53"
+    }
+   ]
+  },
+  {
+   "id": "pos-sb53-sap",
+   "entity": "ent-secure-ai-project",
+   "bill": "bill-ca-sb53-2025",
+   "position": "sponsor",
+   "stage": "Sponsor",
+   "date": "2025-04-04",
+   "summary": "",
+   "supports": "Registered or published position at this stage.",
+   "does_not_support": "Why the organization took the position, or that it affected the text.",
+   "jurisdiction": "US-CA",
+   "verification": "verified",
+   "verified_date": "2026-12-14",
+   "citations": [
+    {
+     "url": "https://leginfo.legislature.ca.gov/faces/billAnalysisClient.xhtml?bill_id=202520260SB53 (analysisId 383373)",
+     "pinpoint": "p. 2 (sponsors); p. 11 (support and opposition)",
+     "document_date": "2025-04-04",
+     "title": "Senate Judiciary analysis (leginfo copy)",
+     "source_id": "src-leginfo-sb53"
+    }
+   ]
+  },
+  {
+   "id": "pos-sb53-esca",
+   "entity": "ent-esca",
+   "bill": "bill-ca-sb53-2025",
+   "position": "sponsor",
+   "stage": "Sponsor",
+   "date": "2025-04-04",
+   "summary": "",
+   "supports": "Registered or published position at this stage.",
+   "does_not_support": "Why the organization took the position, or that it affected the text.",
+   "jurisdiction": "US-CA",
+   "verification": "verified",
+   "verified_date": "2026-12-14",
+   "citations": [
+    {
+     "url": "https://leginfo.legislature.ca.gov/faces/billAnalysisClient.xhtml?bill_id=202520260SB53 (analysisId 383373)",
+     "pinpoint": "p. 2 (sponsors); p. 11 (support and opposition)",
+     "document_date": "2025-04-04",
+     "title": "Senate Judiciary analysis (leginfo copy)",
+     "source_id": "src-leginfo-sb53"
+    }
+   ]
+  },
+  {
+   "id": "pos-sb53-cop-1",
+   "entity": "ent-chamber-of-progress",
+   "bill": "bill-ca-sb53-2025",
+   "position": "support_if_amended",
+   "stage": "Assembly Judiciary",
+   "date": "2025-06-28",
+   "summary": "",
+   "supports": "Registered or published position at this stage.",
+   "does_not_support": "Why the organization took the position, or that it affected the text.",
+   "jurisdiction": "US-CA",
+   "verification": "verified",
+   "verified_date": "2026-12-14",
+   "citations": [
+    {
+     "url": "https://leginfo.legislature.ca.gov/faces/billAnalysisClient.xhtml?bill_id=202520260SB53 (analysisId 389160)",
+     "pinpoint": "Registered support and opposition",
+     "document_date": "2025-06-28",
+     "title": "Assembly Judiciary analysis",
+     "source_id": "src-leginfo-sb53"
+    }
+   ]
+  },
+  {
+   "id": "pos-sb53-cop-2",
+   "entity": "ent-chamber-of-progress",
+   "bill": "bill-ca-sb53-2025",
+   "position": "oppose",
+   "stage": "Assembly Privacy and Consumer Protection, July",
+   "date": "2025-07-15",
+   "summary": "Moved from support if amended to oppose.",
+   "supports": "Registered or published position at this stage.",
+   "does_not_support": "Why the organization took the position, or that it affected the text.",
+   "jurisdiction": "US-CA",
+   "verification": "verified",
+   "verified_date": "2026-12-14",
+   "citations": [
+    {
+     "url": "https://leginfo.legislature.ca.gov/faces/billAnalysisClient.xhtml?bill_id=202520260SB53 (analysisId 390563)",
+     "pinpoint": "pp. 2-3 (committee amendments); \"Scoping\" comment pp. 26-27, footnote 45",
+     "document_date": "2025-07-15",
+     "title": "Assembly Privacy and Consumer Protection analysis, July 2025",
+     "source_id": "src-leginfo-sb53"
+    }
+   ]
+  },
+  {
+   "id": "pos-sb53-svlg",
+   "entity": "ent-svlg",
+   "bill": "bill-ca-sb53-2025",
+   "position": "oppose",
+   "stage": "Assembly Privacy and Consumer Protection, September",
+   "date": "2025-09-10",
+   "summary": "",
+   "supports": "Registered or published position at this stage.",
+   "does_not_support": "Why the organization took the position, or that it affected the text.",
+   "jurisdiction": "US-CA",
+   "verification": "verified",
+   "verified_date": "2026-12-14",
+   "citations": [
+    {
+     "url": "https://leginfo.legislature.ca.gov/faces/billAnalysisClient.xhtml?bill_id=202520260SB53 (analysisId 393225)",
+     "pinpoint": "p. 29",
+     "document_date": "2025-09-10",
+     "title": "Assembly Privacy and Consumer Protection analysis, Sept 2025",
+     "source_id": "src-leginfo-sb53"
+    }
+   ]
+  },
+  {
+   "id": "pos-sb53-calchamber",
+   "entity": "ent-calchamber",
+   "bill": "bill-ca-sb53-2025",
+   "position": "oppose_unless_amended",
+   "stage": "Assembly Privacy and Consumer Protection, September",
+   "date": "2025-09-10",
+   "summary": "",
+   "supports": "Registered or published position at this stage.",
+   "does_not_support": "Why the organization took the position, or that it affected the text.",
+   "jurisdiction": "US-CA",
+   "verification": "verified",
+   "verified_date": "2026-12-14",
+   "citations": [
+    {
+     "url": "https://leginfo.legislature.ca.gov/faces/billAnalysisClient.xhtml?bill_id=202520260SB53 (analysisId 393225)",
+     "pinpoint": "pp. 25-26, 29",
+     "document_date": "2025-09-10",
+     "title": "Assembly Privacy and Consumer Protection analysis, Sept 2025",
+     "source_id": "src-leginfo-sb53"
+    }
+   ]
+  },
+  {
+   "id": "pos-sb53-ccia",
+   "entity": "ent-ccia",
+   "bill": "bill-ca-sb53-2025",
+   "position": "oppose_unless_amended",
+   "stage": "Assembly Privacy and Consumer Protection, September",
+   "date": "2025-09-10",
+   "summary": "",
+   "supports": "Registered or published position at this stage.",
+   "does_not_support": "Why the organization took the position, or that it affected the text.",
+   "jurisdiction": "US-CA",
+   "verification": "verified",
+   "verified_date": "2026-12-14",
+   "citations": [
+    {
+     "url": "https://leginfo.legislature.ca.gov/faces/billAnalysisClient.xhtml?bill_id=202520260SB53 (analysisId 393225)",
+     "pinpoint": "pp. 25, 29",
+     "document_date": "2025-09-10",
+     "title": "Assembly Privacy and Consumer Protection analysis, Sept 2025",
+     "source_id": "src-leginfo-sb53"
+    }
+   ]
+  },
+  {
+   "id": "pos-sb53-technet",
+   "entity": "ent-technet",
+   "bill": "bill-ca-sb53-2025",
+   "position": "oppose_unless_amended",
+   "stage": "Assembly Privacy and Consumer Protection, September",
+   "date": "2025-09-10",
+   "summary": "",
+   "supports": "Registered or published position at this stage.",
+   "does_not_support": "Why the organization took the position, or that it affected the text.",
+   "jurisdiction": "US-CA",
+   "verification": "verified",
+   "verified_date": "2026-12-14",
+   "citations": [
+    {
+     "url": "https://leginfo.legislature.ca.gov/faces/billAnalysisClient.xhtml?bill_id=202520260SB53 (analysisId 393225)",
+     "pinpoint": "pp. 25, 29",
+     "document_date": "2025-09-10",
+     "title": "Assembly Privacy and Consumer Protection analysis, Sept 2025",
+     "source_id": "src-leginfo-sb53"
+    }
+   ]
+  },
+  {
+   "id": "pos-sb53-bsa",
+   "entity": "ent-bsa",
+   "bill": "bill-ca-sb53-2025",
+   "position": "oppose",
+   "stage": "Assembly Privacy and Consumer Protection, September",
+   "date": "2025-09-10",
+   "summary": "",
+   "supports": "Registered or published position at this stage.",
+   "does_not_support": "Why the organization took the position, or that it affected the text.",
+   "jurisdiction": "US-CA",
+   "verification": "verified",
+   "verified_date": "2026-12-14",
+   "citations": [
+    {
+     "url": "https://leginfo.legislature.ca.gov/faces/billAnalysisClient.xhtml?bill_id=202520260SB53 (analysisId 393225)",
+     "pinpoint": "p. 29",
+     "document_date": "2025-09-10",
+     "title": "Assembly Privacy and Consumer Protection analysis, Sept 2025",
+     "source_id": "src-leginfo-sb53"
+    }
+   ]
+  },
+  {
+   "id": "pos-sb53-cta",
+   "entity": "ent-cta",
+   "bill": "bill-ca-sb53-2025",
+   "position": "oppose",
+   "stage": "Assembly Privacy and Consumer Protection, September",
+   "date": "2025-09-10",
+   "summary": "",
+   "supports": "Registered or published position at this stage.",
+   "does_not_support": "Why the organization took the position, or that it affected the text.",
+   "jurisdiction": "US-CA",
+   "verification": "verified",
+   "verified_date": "2026-12-14",
+   "citations": [
+    {
+     "url": "https://leginfo.legislature.ca.gov/faces/billAnalysisClient.xhtml?bill_id=202520260SB53 (analysisId 393225)",
+     "pinpoint": "p. 29",
+     "document_date": "2025-09-10",
+     "title": "Assembly Privacy and Consumer Protection analysis, Sept 2025",
+     "source_id": "src-leginfo-sb53"
+    }
+   ]
+  },
+  {
+   "id": "pos-sb53-anthropic",
+   "entity": "ent-anthropic",
+   "bill": "bill-ca-sb53-2025",
+   "position": "support",
+   "stage": "Assembly Privacy and Consumer Protection, September",
+   "date": "2025-09-10",
+   "summary": "Also endorsed the bill publicly on September 8, 2025.",
+   "supports": "Registered or published position at this stage.",
+   "does_not_support": "Why the organization took the position, or that it affected the text.",
+   "jurisdiction": "US-CA",
+   "verification": "verified",
+   "verified_date": "2026-12-14",
+   "citations": [
+    {
+     "url": "https://leginfo.legislature.ca.gov/faces/billAnalysisClient.xhtml?bill_id=202520260SB53 (analysisId 393225)",
+     "pinpoint": "p. 27 (registered support)",
+     "document_date": "2025-09-10",
+     "title": "Assembly Privacy and Consumer Protection analysis, Sept 2025",
+     "source_id": "src-leginfo-sb53"
+    }
+   ]
+  },
+  {
+   "id": "pos-sb53-fli",
+   "entity": "ent-fli",
+   "bill": "bill-ca-sb53-2025",
+   "position": "support",
+   "stage": "Assembly Privacy and Consumer Protection, September",
+   "date": "2025-09-10",
+   "summary": "",
+   "supports": "Registered or published position at this stage.",
+   "does_not_support": "Why the organization took the position, or that it affected the text.",
+   "jurisdiction": "US-CA",
+   "verification": "verified",
+   "verified_date": "2026-12-14",
+   "citations": [
+    {
+     "url": "https://leginfo.legislature.ca.gov/faces/billAnalysisClient.xhtml?bill_id=202520260SB53 (analysisId 393225)",
+     "pinpoint": "p. 28 (registered support)",
+     "document_date": "2025-09-10",
+     "title": "Assembly Privacy and Consumer Protection analysis, Sept 2025",
+     "source_id": "src-leginfo-sb53"
+    }
+   ]
+  }
+ ],
+ "evaluator_disclosures": [
+  {
+   "id": "evd-averi-2026",
+   "evaluator": "ent-averi",
+   "funders": [
+    "ent-ai-underwriting-company",
+    "ent-coefficient-giving"
+   ],
+   "date": null,
+   "jurisdiction": "US",
+   "in_kind": "API credits, received as donations or compensation, from Amazon, Anthropic, Google DeepMind, Microsoft, OpenAI and Thinking Machines Lab.",
+   "conflict_policy": "Does not accept cash donations or compensation from frontier AI companies or their executives. Staff, board and contractors disclose conflicts at start and every six months; material conflicts require recusal. The executive director, a former OpenAI employee, says he sold his OpenAI equity and is recused from leading audits of OpenAI until two years after leaving.",
+   "summary": "AVERI also names individual donors and \"several non-executive employees and alumni of frontier AI companies\" as funders, and says no donor provides a majority of its funding.",
+   "supports": "What AVERI discloses about its funders, donated credits and conflicts.",
+   "does_not_support": "Any AVERI role in SB 53 (none found), funding amounts, or whether any relationship affected an evaluation.",
+   "verification": "verified",
+   "verified_date": "2026-12-14",
+   "citations": [
+    {
+     "url": "https://www.averi.org/about",
+     "pinpoint": "Funding and conflict-of-interest sections",
+     "document_date": null,
+     "title": "AVERI: About",
+     "source_id": "src-averi-about"
+    }
+   ]
+  },
+  {
+   "id": "evd-metr-2026",
+   "evaluator": "ent-metr",
+   "funders": [
+    "ent-audacious-project",
+    "ent-ai-security-institute"
+   ],
+   "date": "2026-08-14",
+   "jurisdiction": "US",
+   "in_kind": "Free model tokens from frontier AI companies for evaluations, research and engineering; model access from companies it evaluates.",
+   "conflict_policy": "Says it has not accepted funding from AI companies and cannot accept donations made by or at the direction of frontier AI company employees. A small part of income comes from a technical assistance contract with the European AI Office.",
+   "evaluates": [
+    "ent-anthropic",
+    "ent-openai"
+   ],
+   "summary": "Named funders also include individuals from Jane Street, several foundations, pooled funds and individual donors. About $71 million in commitments were announced in August 2026.",
+   "supports": "What METR discloses about its funding and in-kind support.",
+   "does_not_support": "Any METR role in SB 53 (none found), per-funder amounts, or whether any relationship affected an evaluation.",
+   "verification": "verified",
+   "verified_date": "2026-12-14",
+   "citations": [
+    {
+     "url": "https://metr.org/about",
+     "pinpoint": "Funding section",
+     "document_date": null,
+     "title": "METR: About",
+     "source_id": "src-metr-about"
+    },
+    {
+     "url": "https://metr.org/blog/2026-08-14-funding-update/",
+     "pinpoint": "Funding update post",
+     "document_date": "2026-08-14",
+     "title": "METR funding update",
+     "source_id": "src-metr-funding-2026"
+    }
+   ]
+  }
+ ],
+ "harms": [
+  {
+   "id": "hrm-sb53-catastrophic-risk",
+   "title": "Catastrophic risk from frontier models, as SB 53 defines it",
+   "harm_type": "safety",
+   "record_kind": "policy_text",
+   "date": "2025-09-29",
+   "summary": "SB 53 is aimed at risks such as a frontier model contributing to mass casualties or more than $1 billion in damage. The death threshold was lowered from 100 to 50 during the session. This is a risk the law defines, not a documented incident.",
+   "policy_links": [
+    {
+     "bill": "bill-ca-sb53-2025",
+     "note": "Large frontier developers must publish how they assess and mitigate this risk; critical incidents go to the Office of Emergency Services."
+    }
+   ],
+   "supports": "How the law defines the harm it targets.",
+   "does_not_support": "How likely such harm is, or that it has occurred.",
+   "verification": "partial",
+   "jurisdiction": "US-CA",
+   "verified_date": "2026-12-14",
+   "citations": [
+    {
+     "url": "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260SB53",
+     "pinpoint": "Chaptered text, Bus. & Prof. Code 22757.11 (catastrophic risk definition); version history (July 17 change)",
+     "document_date": "2025-09-29",
+     "title": "SB 53 chaptered text",
+     "source_id": "src-leginfo-sb53"
+    }
+   ]
+  },
+  {
+   "id": "hrm-sb53-whistleblower",
+   "title": "Retaliation against employees who report safety risks",
+   "harm_type": "whistleblower",
+   "record_kind": "policy_text",
+   "date": "2025-09-29",
+   "summary": "SB 53 adds whistleblower protections for employees of frontier developers who report catastrophic-risk concerns.",
+   "policy_links": [
+    {
+     "bill": "bill-ca-sb53-2025",
+     "note": "Labor Code 1107 et seq. protects covered employees."
+    }
+   ],
+   "supports": "That the law addresses retaliation against safety whistleblowers.",
+   "does_not_support": "That retaliation has happened at any company.",
+   "jurisdiction": "US-CA",
+   "verification": "verified",
+   "verified_date": "2026-12-14",
+   "citations": [
+    {
+     "url": "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260SB53",
+     "pinpoint": "Chaptered text, Labor Code 1107 et seq.",
+     "document_date": "2025-09-29",
+     "title": "SB 53 chaptered text",
+     "source_id": "src-leginfo-sb53"
+    }
+   ]
+  }
+ ],
+ "events": [
+  {
+   "id": "evt-sb53-01",
+   "case": "case-sb53",
+   "date": "2025-01-07",
+   "type": "introduced",
+   "title": "SB 53 introduced",
+   "actors": [
+    "ent-wiener"
+   ],
+   "summary": "Introduced as a statement of intent to act on frontier AI safety, drawing on the Governor’s working group.",
+   "attribution": "na",
+   "supports": "Introduction date and author.",
+   "does_not_support": "Anything about later thresholds.",
+   "jurisdiction": "US-CA",
+   "verification": "verified",
+   "verified_date": "2026-12-14",
+   "citations": [
+    {
+     "url": "https://leginfo.legislature.ca.gov/faces/billHistoryClient.xhtml?bill_id=202520260SB53",
+     "pinpoint": "Bill history",
+     "document_date": "2025-01-07",
+     "title": "SB 53 bill history",
+     "source_id": "src-leginfo-sb53"
+    }
+   ]
+  },
+  {
+   "id": "evt-sb53-02",
+   "case": "case-sb53",
+   "date": "2025-04-04",
+   "type": "analysis",
+   "title": "Senate Judiciary analysis names three sponsors",
+   "actors": [
+    "ent-ca-sen-jud",
+    "ent-encode",
+    "ent-secure-ai-project",
+    "ent-esca"
+   ],
+   "summary": "The committee analysis lists Encode, Secure AI Project and Economic Security California Action as sponsors and reports no opposition received. Coverage at that stage was the $100 million compute-cost test.",
+   "attribution": "established",
+   "supports": "Who sponsored the bill, and that no opposition was registered at this stage.",
+   "does_not_support": "That the sponsors wrote any definition or threshold; the analysis does not say who drafted the text.",
+   "jurisdiction": "US-CA",
+   "verification": "verified",
+   "verified_date": "2026-12-14",
+   "citations": [
+    {
+     "url": "https://leginfo.legislature.ca.gov/faces/billAnalysisClient.xhtml?bill_id=202520260SB53 (analysisId 383373)",
+     "pinpoint": "p. 2 (sponsors); p. 11 (support and opposition)",
+     "document_date": "2025-04-04",
+     "title": "Senate Judiciary analysis (leginfo copy)",
+     "source_id": "src-leginfo-sb53"
+    }
+   ]
+  },
+  {
+   "id": "evt-sb53-03",
+   "case": "case-sb53",
+   "date": "2025-06-17",
+   "type": "report",
+   "title": "Governor’s working group publishes final report",
+   "actors": [
+    "ent-ca-working-group"
+   ],
+   "summary": "The report suggests compute thresholds work best as a first filter and calls generic developer-level thresholds such as company size generally undesirable. It endorses no bill.",
+   "requested": "Treat compute as an initial filter; be cautious about company-size thresholds.",
+   "enacted": "The final law keeps a compute filter and also adds a revenue tier.",
+   "attribution": "na",
+   "supports": "What the report recommended on scoping.",
+   "does_not_support": "That the report recommended the $100 million or $500 million revenue test.",
+   "jurisdiction": "US-CA",
+   "verification": "verified",
+   "verified_date": "2026-12-14",
+   "citations": [
+    {
+     "url": "https://arxiv.org/html/2506.17303v1",
+     "pinpoint": "Section 5 (Scoping), 5.1-5.2",
+     "document_date": "2025-06-17",
+     "title": "Working group final report (arXiv copy)",
+     "source_id": "src-working-group-report"
+    }
+   ]
+  },
+  {
+   "id": "evt-sb53-04",
+   "case": "case-sb53",
+   "date": "2025-07-07",
+   "type": "statement",
+   "title": "Anthropic publishes a proposed transparency framework",
+   "actors": [
+    "ent-anthropic"
+   ],
+   "summary": "Anthropic proposes limiting transparency rules to the largest developers and gives examples of thresholds around $100 million in annual revenue or $1 billion in annual R&D or capital spending. The post does not mention SB 53.",
+   "attribution": "na",
+   "supports": "That a $100 million revenue figure appeared in Anthropic’s public proposal ten days before the committee amendment.",
+   "does_not_support": "That Anthropic asked for or lobbied for the SB 53 amendment.",
+   "jurisdiction": "US-CA",
+   "verification": "verified",
+   "verified_date": "2026-12-14",
+   "citations": [
+    {
+     "url": "https://www.anthropic.com/news/the-need-for-transparency-in-frontier-ai",
+     "pinpoint": "Section on scope and thresholds",
+     "document_date": "2025-07-07",
+     "title": "The need for transparency in frontier AI"
+    }
+   ]
+  },
+  {
+   "id": "evt-sb53-05",
+   "case": "case-sb53",
+   "date": "2025-07-08",
+   "type": "amendment",
+   "title": "Author replaces cost test with 10^26 compute test",
+   "actors": [
+    "ent-wiener"
+   ],
+   "summary": "Author’s amendments turn SB 53 into the Transparency in Frontier AI Act and define a \"large developer\" by training compute above 10^26 operations, with Attorney General power to redefine from 2027.",
+   "enacted": "The 10^26 figure is in the final law.",
+   "attribution": "established",
+   "supports": "The change came as author’s amendments.",
+   "does_not_support": "Whether any outside party proposed the 10^26 figure.",
+   "jurisdiction": "US-CA",
+   "verification": "verified",
+   "verified_date": "2026-12-14",
+   "citations": [
+    {
+     "url": "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260SB53",
+     "pinpoint": "Version 20250SB5395AMD, Bus. & Prof. Code 22757.11(f); Sec. 1 findings (l)-(m)",
+     "document_date": "2025-07-08",
+     "title": "SB 53 as amended July 8, 2025",
+     "source_id": "src-leginfo-sb53"
+    }
+   ]
+  },
+  {
+   "id": "evt-sb53-06",
+   "case": "case-sb53",
+   "date": "2025-07-15",
+   "type": "analysis",
+   "title": "Committee proposes a $100 million revenue test",
+   "actors": [
+    "ent-ca-asm-pcp",
+    "ent-bauer-kahan"
+   ],
+   "summary": "The Assembly Privacy and Consumer Protection analysis proposes adding a revenue test above $100 million to avoid over-burdening startups, citing the working group’s concerns about compute alone. It notes the figure was recently referenced by Anthropic. The author agreed to the amendments.",
+   "requested": "Committee amendment: add a $100 million revenue test.",
+   "enacted": "Added July 17; later raised to $500 million.",
+   "attribution": "established",
+   "supports": "The committee proposed the revenue test and gave its reasons; the analysis links the figure to Anthropic’s proposal.",
+   "does_not_support": "That Anthropic asked the committee for the amendment; the analysis does not say so.",
+   "jurisdiction": "US-CA",
+   "verification": "verified",
+   "verified_date": "2026-12-14",
+   "citations": [
+    {
+     "url": "https://leginfo.legislature.ca.gov/faces/billAnalysisClient.xhtml?bill_id=202520260SB53 (analysisId 390563)",
+     "pinpoint": "pp. 2-3 (committee amendments); \"Scoping\" comment pp. 26-27, footnote 45",
+     "document_date": "2025-07-15",
+     "title": "Assembly Privacy and Consumer Protection analysis, July 2025",
+     "source_id": "src-leginfo-sb53"
+    }
+   ]
+  },
+  {
+   "id": "evt-sb53-07",
+   "case": "case-sb53",
+   "date": "2025-07-17",
+   "type": "amendment",
+   "title": "Revenue test added to the bill text",
+   "actors": [
+    "ent-ca-asm-pcp"
+   ],
+   "summary": "The amended text requires both more than 10^26 operations and more than $100 million in revenue, and lowers the catastrophic-risk death threshold from 100 to 50.",
+   "enacted": "Revenue test kept but raised to $500 million on September 2.",
+   "attribution": "established",
+   "supports": "The text change.",
+   "does_not_support": "Who first suggested it beyond the committee.",
+   "jurisdiction": "US-CA",
+   "verification": "verified",
+   "verified_date": "2026-12-14",
+   "citations": [
+    {
+     "url": "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260SB53",
+     "pinpoint": "Version 20250SB5394AMD, Bus. & Prof. Code 22757.11(g)(1)(A)(ii)",
+     "document_date": "2025-07-17",
+     "title": "SB 53 as amended July 17, 2025",
+     "source_id": "src-leginfo-sb53"
+    }
+   ]
+  },
+  {
+   "id": "evt-sb53-08",
+   "case": "case-sb53",
+   "date": "2025-08-12",
+   "type": "letter",
+   "title": "OpenAI writes to the Governor on harmonized rules",
+   "actors": [
+    "ent-openai"
+   ],
+   "summary": "OpenAI asks California to treat frontier developers as compliant if they have a federal safety agreement or sign a framework like the EU Code of Practice. The letter does not name SB 53 or discuss thresholds.",
+   "requested": "Compliance through federal or EU arrangements.",
+   "enacted": "The final law has a federal-equivalence path for incident reporting only (22757.13(h)), not a general compliance-by-agreement rule.",
+   "attribution": "na",
+   "supports": "OpenAI sought harmonization with federal and EU frameworks.",
+   "does_not_support": "Any OpenAI request about the compute or revenue thresholds.",
+   "jurisdiction": "US-CA",
+   "verification": "verified",
+   "verified_date": "2026-12-14",
+   "citations": [
+    {
+     "url": "https://openai.com/global-affairs/letter-to-governor-newsom-on-harmonized-regulation",
+     "pinpoint": "Whole letter (PDF dated Aug 11, 2025)",
+     "document_date": "2025-08-12",
+     "title": "OpenAI letter to Governor Newsom"
+    }
+   ]
+  },
+  {
+   "id": "evt-sb53-09",
+   "case": "case-sb53",
+   "date": "2025-09-02",
+   "type": "amendment",
+   "title": "Revenue test raised to $500 million; audits removed",
+   "actors": [
+    "ent-ca-asm-appr"
+   ],
+   "summary": "After the Assembly Appropriations suspense hearing (do pass as amended, Aug 29), the revenue test rises from $100 million to $500 million and the 2030 third-party audit section is deleted. No official record found names who requested these changes.",
+   "enacted": "$500 million is in the final law; audits are not.",
+   "attribution": "not_established",
+   "supports": "The change happened at Assembly Appropriations.",
+   "does_not_support": "Who asked for it. No record found names the Administration, industry, sponsors or any company as the requester.",
+   "jurisdiction": "US-CA",
+   "verification": "verified",
+   "verified_date": "2026-12-14",
+   "citations": [
+    {
+     "url": "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260SB53",
+     "pinpoint": "Version 20250SB5393AMD, Bus. & Prof. Code 22757.11(g)(1)(A)(ii)",
+     "document_date": "2025-09-02",
+     "title": "SB 53 as amended Sept 2, 2025",
+     "source_id": "src-leginfo-sb53"
+    },
+    {
+     "url": "https://leginfo.legislature.ca.gov/faces/billAnalysisClient.xhtml?bill_id=202520260SB53 (analysisId 391061)",
+     "pinpoint": "pp. 1-2",
+     "document_date": "2025-08-18",
+     "title": "Assembly Appropriations analysis",
+     "source_id": "src-leginfo-sb53"
+    }
+   ]
+  },
+  {
+   "id": "evt-sb53-10",
+   "case": "case-sb53",
+   "date": "2025-09-05",
+   "type": "amendment",
+   "title": "Two tiers created; affiliates counted toward revenue",
+   "actors": [
+    "ent-wiener"
+   ],
+   "summary": "Floor amendments create the frontier developer and large frontier developer tiers, count affiliates toward revenue, replace Attorney General rulemaking with Department of Technology recommendations and send incident reports to the Office of Emergency Services. The author’s release says the changes followed talks with the Administration and unnamed stakeholders.",
+   "enacted": "Enacted as amended.",
+   "attribution": "not_established",
+   "supports": "The author says the Administration took part in shaping the final amendments.",
+   "does_not_support": "Which party asked for the two tiers or for counting affiliates.",
+   "jurisdiction": "US-CA",
+   "verification": "verified",
+   "verified_date": "2026-12-14",
+   "citations": [
+    {
+     "url": "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260SB53",
+     "pinpoint": "Version 20250SB5392AMD, Bus. & Prof. Code 22757.11(h)-(j), 22757.14",
+     "document_date": "2025-09-05",
+     "title": "SB 53 as amended Sept 5, 2025",
+     "source_id": "src-leginfo-sb53"
+    },
+    {
+     "url": "https://sd11.senate.ca.gov/node/1387",
+     "pinpoint": "Press release",
+     "document_date": "2025-09-08",
+     "title": "Sen. Wiener press release on final amendments"
+    }
+   ]
+  },
+  {
+   "id": "evt-sb53-11",
+   "case": "case-sb53",
+   "date": "2025-09-08",
+   "type": "statement",
+   "title": "Anthropic endorses SB 53",
+   "actors": [
+    "ent-anthropic"
+   ],
+   "summary": "Anthropic publicly endorses the bill, calls 10^26 an acceptable starting point, says it would prefer federal rules, and suggests thresholds may need revisiting.",
+   "attribution": "na",
+   "supports": "Anthropic supported the bill as amended.",
+   "does_not_support": "That Anthropic requested the $500 million figure; the post does not discuss a revenue figure.",
+   "jurisdiction": "US-CA",
+   "verification": "verified",
+   "verified_date": "2026-12-14",
+   "citations": [
+    {
+     "url": "https://www.anthropic.com/news/anthropic-is-endorsing-sb-53",
+     "pinpoint": "Whole post",
+     "document_date": "2025-09-08",
+     "title": "Anthropic is endorsing SB 53"
+    }
+   ]
+  },
+  {
+   "id": "evt-sb53-12",
+   "case": "case-sb53",
+   "date": "2025-09-10",
+   "type": "analysis",
+   "title": "Industry groups ask for a risk-based scope instead of size",
+   "actors": [
+    "ent-ca-asm-pcp",
+    "ent-calchamber",
+    "ent-ccia",
+    "ent-technet"
+   ],
+   "summary": "The analysis of the September 5 version lists the narrowing changes. CalChamber, CCIA and TechNet, opposing unless amended, argue the bill should focus on model risk rather than developer size.",
+   "requested": "Scope by model risk, not company revenue.",
+   "enacted": "Not adopted; the revenue tier stayed.",
+   "attribution": "established",
+   "supports": "Major trade groups argued against the revenue-based tier rather than for it.",
+   "does_not_support": "A claim that industry broadly pushed for the $500 million threshold.",
+   "jurisdiction": "US-CA",
+   "verification": "verified",
+   "verified_date": "2026-12-14",
+   "citations": [
+    {
+     "url": "https://leginfo.legislature.ca.gov/faces/billAnalysisClient.xhtml?bill_id=202520260SB53 (analysisId 393225)",
+     "pinpoint": "pp. 1-2 (narrowing changes); pp. 25-26 (trade group arguments)",
+     "document_date": "2025-09-10",
+     "title": "Assembly Privacy and Consumer Protection analysis, Sept 2025",
+     "source_id": "src-leginfo-sb53"
+    }
+   ]
+  },
+  {
+   "id": "evt-sb53-13",
+   "case": "case-sb53",
+   "date": "2025-09-29",
+   "type": "signing",
+   "title": "Governor signs SB 53 (Chapter 138)",
+   "actors": [
+    "ent-ca-governor"
+   ],
+   "summary": "The Governor signs the bill. The release says it builds on the working group report; the signing message stresses alignment with federal rules and the incident-reporting compliance path. Neither discusses thresholds.",
+   "attribution": "na",
+   "supports": "Signing date and the Governor’s stated emphasis.",
+   "does_not_support": "Any role of the Governor in setting the $500 million figure.",
+   "jurisdiction": "US-CA",
+   "verification": "verified",
+   "verified_date": "2026-12-14",
+   "citations": [
+    {
+     "url": "https://www.gov.ca.gov/2025/09/29/governor-newsom-signs-sb-53-advancing-californias-world-leading-artificial-intelligence-industry/",
+     "pinpoint": "Press release",
+     "document_date": "2025-09-29",
+     "title": "Governor’s signing release",
+     "source_id": "src-ca-gov-signing"
+    },
+    {
+     "url": "https://www.gov.ca.gov/wp-content/uploads/2025/09/SB-53-Signing-Message.pdf",
+     "pinpoint": "Signing message pp. 1-2 (scanned)",
+     "document_date": "2025-09-29",
+     "title": "SB 53 signing message",
+     "source_id": "src-ca-gov-signing"
+    }
+   ]
+  },
+  {
+   "id": "evt-sb53-14",
+   "case": "case-sb53",
+   "date": "2025-10-10",
+   "type": "statement",
+   "title": "Encode and OpenAI dispute a subpoena over SB 53 communications",
+   "actors": [
+    "ent-encode",
+    "ent-openai"
+   ],
+   "summary": "A news report says Encode’s general counsel accused OpenAI of subpoenaing Encode for SB 53 communications, and that an OpenAI executive questioned Encode’s funding disclosures. OpenAI said it had worked to improve the bill.",
+   "attribution": "disputed",
+   "supports": "That the sponsors’ funding and independence were publicly contested.",
+   "does_not_support": "Any finding about who funds Encode, or that funding shaped the bill. Secondary source only.",
+   "jurisdiction": "US-CA",
+   "verification": "partial",
+   "verified_date": "2026-12-14",
+   "citations": [
+    {
+     "url": "https://fortune.com/2025/10/10/a-3-person-policy-non-profit-that-worked-on-californias-ai-safety-law-is-publicly-accusing-openai-of-intimidation-tactics/",
+     "pinpoint": "Whole article (secondary source)",
+     "document_date": "2025-10-10",
+     "title": "Fortune, Oct 10, 2025"
+    }
+   ]
+  }
+ ],
+ "cases": [
+  {
+   "id": "case-sb53",
+   "title": "California SB 53: who is covered, and who shaped that line",
+   "bill": "bill-ca-sb53-2025",
+   "question": "Who pushed to define which AI developers face the strongest requirements, how that language changed, and who was affected?",
+   "summary": [
+    "The coverage line moved four times: from a $100 million compute-cost test (February) to a 10^26 training-compute test (July 8), then to compute plus more than $100 million in revenue (July 17), then $500 million (September 2), and finally two tiers that count affiliates (September 5).",
+    "The record shows who proposed some of these changes and not others. The 10^26 test came in author’s amendments. The $100 million revenue test was a committee amendment that the analysis ties to a figure Anthropic had published, without saying Anthropic asked for it. No official record found says who asked for $500 million or for counting affiliates.",
+    "Counterevidence matters here: the main business groups argued against a size-based tier, and the Governor’s working group cautioned against company-size thresholds. Neither fits a simple story that industry obtained the revenue tier."
+   ],
+   "competing_explanations": [
+    {
+     "change": "July 17, 2025: $100 million revenue test added",
+     "attribution": "established",
+     "explanations": [
+      {
+       "explanation": "The committee says it added the test to spare startups, responding to the working group’s concern that compute alone is an imperfect measure.",
+       "citations": [
+        {
+         "url": "https://leginfo.legislature.ca.gov/faces/billAnalysisClient.xhtml?bill_id=202520260SB53 (analysisId 390563)",
+         "title": "Assembly P&CP analysis, \"Scoping\""
+        }
+       ]
+      },
+      {
+       "explanation": "The figure matches Anthropic’s July 7 proposal, as the analysis notes; that shows the source of the number, not a request.",
+       "citations": [
+        {
+         "url": "https://www.anthropic.com/news/the-need-for-transparency-in-frontier-ai",
+         "title": "Anthropic proposal"
+        }
+       ]
+      },
+      {
+       "explanation": "The working group itself warned against generic developer-size thresholds, and trade groups later used that point against the tier.",
+       "citations": [
+        {
+         "url": "https://arxiv.org/html/2506.17303v1",
+         "title": "Working group report, Sec. 5"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "change": "September 2, 2025: revenue test raised to $500 million; audits removed",
+     "attribution": "not_established",
+     "explanations": [
+      {
+       "explanation": "A narrowing made in Assembly Appropriations, where suspense-file amendments are usually not explained; the analyses list it without a requester.",
+       "citations": [
+        {
+         "url": "https://leginfo.legislature.ca.gov/faces/billAnalysisClient.xhtml?bill_id=202520260SB53 (analysisId 393377)",
+         "title": "Later analysis, p. 2"
+        }
+       ]
+      },
+      {
+       "explanation": "The author credits the final amendments to talks with the Administration and unnamed stakeholders.",
+       "citations": [
+        {
+         "url": "https://sd11.senate.ca.gov/node/1387",
+         "title": "Sen. Wiener release, Sept 8, 2025"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "change": "September 5, 2025: two tiers; Attorney General rulemaking replaced",
+     "attribution": "not_established",
+     "explanations": [
+      {
+       "explanation": "Alignment with the working group’s adaptive-threshold recommendations, per the author and Governor.",
+       "citations": [
+        {
+         "url": "https://sd11.senate.ca.gov/node/1387",
+         "title": "Sen. Wiener release"
+        }
+       ]
+      },
+      {
+       "explanation": "Federal-harmonization concerns, such as OpenAI’s letter, show up in the incident-reporting compliance path rather than in the thresholds.",
+       "citations": [
+        {
+         "url": "https://openai.com/global-affairs/letter-to-governor-newsom-on-harmonized-regulation",
+         "title": "OpenAI letter"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "no_role_found": [
+    {
+     "entity": "ent-coefficient-giving",
+     "note": "No primary record found linking it to SB 53; its grants database was not fully searched."
+    },
+    {
+     "entity": "ent-google-deepmind",
+     "note": "Named only as an example lab in background text; no position found."
+    },
+    {
+     "entity": "ent-microsoft",
+     "note": "Named only in background text; no position found."
+    },
+    {
+     "entity": "ent-meta",
+     "note": "No registered position in the analyses; a post-signing comment appears only in a news report."
+    },
+    {
+     "entity": "ent-averi",
+     "note": "Not mentioned in any analysis reviewed."
+    },
+    {
+     "entity": "ent-metr",
+     "note": "Not mentioned in any analysis reviewed."
+    }
+   ],
+   "open_questions": [
+    "Who requested raising the revenue test to $500 million at Assembly Appropriations?",
+    "Who requested counting affiliates toward the $500 million?",
+    "Which organizations reported lobbying on SB 53 in Cal-Access, in which quarters?",
+    "Does the enrolled text (Sept 17) differ from the Sept 5 text on coverage?"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "id": "chg-001",
+   "date": "2026-12-14",
+   "type": "added",
+   "note": "First release: SB 53 case study (10 versions, 14 events, 13 positions), evaluator disclosures for AVERI and METR, FLI recommendation to Encode, 18 watched sources.",
+   "record_ids": [
+    "case-sb53",
+    "evd-averi-2026",
+    "evd-metr-2026",
+    "mon-fli-encode-2025"
+   ]
+  },
+  {
+   "id": "chg-002",
+   "date": "2026-12-14",
+   "type": "check",
+   "note": "Source check: 8 sources checked, 5 could not be checked (blocked or permission not granted in the research session), 5 not yet checked. See Sources.",
+   "record_ids": []
+  }
+ ],
+ "gaps": [
+  {
+   "id": "gap-001",
+   "topic": "SB 53 $500 million threshold",
+   "gap": "No official record found names who asked to raise the revenue test from $100 million to $500 million.",
+   "next_step": "Check Assembly Appropriations hearing video and author files; look for public letters dated Aug 20 to Aug 29, 2025."
+  },
+  {
+   "id": "gap-002",
+   "topic": "SB 53 affiliates rule",
+   "gap": "No record found names who asked to count affiliates toward revenue.",
+   "next_step": "Same as above, for Sept 2 to Sept 5, 2025."
+  },
+  {
+   "id": "gap-003",
+   "topic": "California lobbying",
+   "gap": "Cal-Access quarterly lobbying reports that list SB 53 have not been reviewed.",
+   "next_step": "Search Cal-Access by hand; record each filer, quarter and the bill listing, without dividing spending among bills."
+  },
+  {
+   "id": "gap-004",
+   "topic": "Enrolled text",
+   "gap": "The enrolled version was not compared line by line with the Sept 5 version.",
+   "next_step": "Use leginfo’s compare-versions view."
+  },
+  {
+   "id": "gap-005",
+   "topic": "Funding of SB 53 sponsors",
+   "gap": "Funding of Encode, Secure AI Project and Economic Security California Action beyond the FLI recommendation has not been researched from primary records.",
+   "next_step": "Check each organization’s Form 990s in IRS search and funders’ own grant databases."
+  },
+  {
+   "id": "gap-006",
+   "topic": "Watched sources not opened",
+   "gap": "AISafety.fund, Coefficient Giving fund pages, Evaluator Observatory, The World of AI tracker, IRS search, AI Incident Database and the AI Index chapter were not opened for this release.",
+   "next_step": "Open each by hand, record coverage and terms, then decide on a check method."
+  },
+  {
+   "id": "gap-007",
+   "topic": "Reported harms",
+   "gap": "No incident reports are included yet. The AI Incident Database’s terms for reuse have not been checked.",
+   "next_step": "Review its terms and snapshot, then add reports labeled as reports, each linked to the original."
+  },
+  {
+   "id": "gap-008",
+   "topic": "Analysis date label",
+   "gap": "leginfo labels the Senate concurrence analysis 07/21/26 while its header says amended 9/29/25. The reason is unknown.",
+   "next_step": "Ask the Senate Floor Analyses office or recheck later."
+  },
+  {
+   "id": "gap-009",
+   "topic": "Later SB 53 activity",
+   "gap": "2026 reports that companies sought changes to SB 53 have not been reviewed.",
+   "next_step": "Check 2026 bills amending Bus. & Prof. Code 22757 and related analyses."
+  }
+ ]
+}

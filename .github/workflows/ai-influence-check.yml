@@ -1,0 +1,29 @@
+name: AI influence source check (manual; weekly schedule off)
+
+# Runs the permitted-access checker and uploads a proposed-changes report for a person to review.
+# It never commits, opens a PR, or publishes. The weekly schedule is OFF by default: to turn it on,
+# remove the "#" from the two schedule lines below in a reviewed change.
+on:
+  workflow_dispatch:
+  # schedule:
+  #   - cron: '17 13 * * 1'   # Mondays 13:17 UTC
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check sources (permitted access only)
+        run: python3 scripts/check_ai_influence_sources.py --out _review/ai_influence/run
+      - name: Upload report for review
+        uses: actions/upload-artifact@v4
+        with:
+          name: ai-influence-check-${{ github.run_id }}
+          path: _review/ai_influence/run/
+          retention-days: 30

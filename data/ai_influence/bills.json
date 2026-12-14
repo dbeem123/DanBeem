@@ -1,0 +1,125 @@
+[
+ {
+  "id": "bill-ca-sb53-2025",
+  "jurisdiction": "US-CA",
+  "number": "SB 53",
+  "title": "Transparency in Frontier Artificial Intelligence Act",
+  "status": "Signed September 29, 2025; Chapter 138, Statutes of 2025. Votes: Senate 37-0 (May 28), Assembly 59-7 (Sept 12), Senate concurrence 29-8 (Sept 13).",
+  "official_url": "https://leginfo.legislature.ca.gov/faces/billHistoryClient.xhtml?bill_id=202520260SB53",
+  "author": "ent-wiener",
+  "versions": [
+   {
+    "id": "ver-sb53-0",
+    "date": "2025-01-07",
+    "label": "Introduced",
+    "url": "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260SB53",
+    "version_code": "20250SB5399INT",
+    "scope_text": "Statement of intent only; no definitions or thresholds.",
+    "verification": "verified"
+   },
+   {
+    "id": "ver-sb53-1",
+    "date": "2025-02-27",
+    "label": "Amended in Senate",
+    "url": "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260SB53",
+    "version_code": "20250SB5398AMD",
+    "scope_text": "Became a CalCompute and whistleblower bill. Covered a developer whose model training compute cost at least $100 million at cloud market prices. No 10^26 figure and no revenue test.",
+    "verification": "verified"
+   },
+   {
+    "id": "ver-sb53-2",
+    "date": "2025-03-27",
+    "label": "Amended in Senate",
+    "url": "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260SB53",
+    "version_code": "20250SB5397AMD",
+    "scope_text": "Developer definition unchanged ($100 million compute-cost test).",
+    "verification": "verified"
+   },
+   {
+    "id": "ver-sb53-3",
+    "date": "2025-05-23",
+    "label": "Amended in Senate (Appropriations)",
+    "url": "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260SB53",
+    "version_code": "20250SB5396AMD",
+    "scope_text": "Developer definition unchanged; foundation-model definition revised.",
+    "verification": "verified"
+   },
+   {
+    "id": "ver-sb53-4",
+    "date": "2025-07-08",
+    "label": "Amended in Assembly (author’s amendments)",
+    "url": "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260SB53",
+    "version_code": "20250SB5395AMD",
+    "scope_text": "Became the Transparency in Frontier AI Act. A \"large developer\" trained a model using more than 10^26 operations. The Attorney General could redefine this from 2027.",
+    "verification": "verified"
+   },
+   {
+    "id": "ver-sb53-5",
+    "date": "2025-07-17",
+    "label": "Amended in Assembly (Privacy and Consumer Protection)",
+    "url": "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260SB53",
+    "version_code": "20250SB5394AMD",
+    "scope_text": "Added a second test: more than $100 million in annual gross revenue. Catastrophic-risk death threshold lowered from 100 to 50. Third-party audits from 2030 added.",
+    "verification": "verified"
+   },
+   {
+    "id": "ver-sb53-6",
+    "date": "2025-09-02",
+    "label": "Amended in Assembly (Appropriations)",
+    "url": "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260SB53",
+    "version_code": "20250SB5393AMD",
+    "scope_text": "Revenue test raised from $100 million to $500 million. The 2030 audit section removed.",
+    "verification": "verified"
+   },
+   {
+    "id": "ver-sb53-7",
+    "date": "2025-09-05",
+    "label": "Amended in Assembly (floor)",
+    "url": "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260SB53",
+    "version_code": "20250SB5392AMD",
+    "scope_text": "Two tiers: \"frontier developer\" (more than 10^26 operations) and \"large frontier developer\" (also more than $500 million revenue, counting affiliates). Attorney General rulemaking replaced by annual Department of Technology recommendations. Incident reports go to the Office of Emergency Services.",
+    "verification": "verified"
+   },
+   {
+    "id": "ver-sb53-8",
+    "date": "2025-09-17",
+    "label": "Enrolled",
+    "url": "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260SB53",
+    "version_code": "20250SB5391ENR",
+    "scope_text": "Not separately compared with the September 5 text.",
+    "verification": "unverified"
+   },
+   {
+    "id": "ver-sb53-9",
+    "date": "2025-09-29",
+    "label": "Chaptered (Ch. 138)",
+    "url": "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260SB53",
+    "version_code": "20250SB5390CHP",
+    "scope_text": "Final law: Business and Professions Code 22757.11(h) to (j). The Department of Technology recommends definition updates each year from 2027 (22757.14).",
+    "verification": "verified"
+   }
+  ],
+  "scope": {
+   "applies_to": "A \"frontier developer\" is anyone who trained, or began training, a foundation model using more than 10^26 operations, counting fine-tuning and other modifications that developer applies (Bus. & Prof. Code 22757.11(h)-(i)). All frontier developers must publish a transparency report when deploying a frontier model and report critical safety incidents to the Office of Emergency Services. A \"large frontier developer\" also had more than $500 million in revenue with affiliates in the prior year (22757.11(j)); it must also publish and follow a frontier AI framework and file fuller reports. Civil penalties up to $1 million per violation are enforced by the Attorney General. Whistleblower protections apply to frontier developers (Labor Code 1107 et seq.).",
+   "does_not_apply_to": "Developers that never trained a model above 10^26 operations; businesses and people that only use or deploy AI models built by others; the framework and fuller-report duties do not apply to frontier developers at or below $500 million in revenue. CalCompute (Gov. Code 11546.8) places no duties on private developers.",
+   "local_model_note": "The duties attach to training. Downloading an open-weight model and running it locally on your own computer, or using a model through an API, is not training it and does not by itself make you a frontier developer. The text read for this record leaves one question open: whether someone who fine-tunes another company’s frontier model becomes a frontier developer, since 22757.11(i) counts modifications \"the developer applies.\" Industry groups raised this downstream-modifier question in the September 10, 2025 Assembly analysis.",
+   "verified_date": "2026-12-14",
+   "citations": [
+    {
+     "url": "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260SB53",
+     "pinpoint": "Chaptered text (version 20250SB5390CHP), Bus. & Prof. Code 22757.11(e), (h)-(j), 22757.12-22757.15",
+     "document_date": "2025-09-29",
+     "title": "SB 53 chaptered text",
+     "source_id": "src-leginfo-sb53"
+    },
+    {
+     "url": "https://leginfo.legislature.ca.gov/faces/billAnalysisClient.xhtml?bill_id=202520260SB53 (analysisId 393225)",
+     "pinpoint": "pp. 25-26 (downstream modifiers)",
+     "document_date": "2025-09-10",
+     "title": "Assembly Privacy and Consumer Protection analysis",
+     "source_id": "src-leginfo-sb53"
+    }
+   ]
+  }
+ }
+]

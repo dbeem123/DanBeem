@@ -1,0 +1,177 @@
+{
+ "meta": {
+  "version": "0.1.0",
+  "last_verified": "2026-12-14",
+  "description": "An independent public research tool for tracing money and influence around AI rules. It tracks who funds AI research and advocacy, who lobbies on specific bills, who evaluates the companies being regulated and who supports those evaluators, and which documented harms a law addresses. Every record links to the original document, says what it does and does not establish, and shows evidence, counterevidence and gaps alike. It starts from no conclusion that any company, funder or regulator was captured.",
+  "reading_rules": [
+   "A funding or lobbying record shows a relationship. It does not show that the money changed anyone's position or any bill text.",
+   "Money is kept by type (grant, investment, lobbying spending, political contribution, contract, in-kind support) and never added across types.",
+   "Each money record says whether it was recommended, awarded, paid, estimated or undisclosed. A recommendation or award is not proof of payment.",
+   "An unknown amount is shown as unknown, never as zero. Pass-through money is recorded once, with the intermediary named.",
+   "A lobbying report's spending covers everything lobbied that period. It is never divided among bills unless a record does so.",
+   "Where a change to a bill is documented but who caused it is not, the record says 'attribution not established'.",
+   "Incident databases collect reports. A report is not a finding and does not measure how often a harm happens.",
+   "Indexes and trackers are used to find leads. Facts are cited to the original record.",
+   "The document's own date and the date we last checked it are kept separate."
+  ],
+  "licence_note": "This compilation is published for research and public-interest use. Facts and links point to their original publishers, whose terms govern their documents. This dataset does not mirror any third party's dataset. Please cite the original records, not this page, for any factual claim."
+ },
+ "vocab": {
+  "verification": {
+   "verified": "Verified against the original record",
+   "partial": "Partly verified",
+   "unverified": "Not yet verified",
+   "report": "Report, not a finding"
+  },
+  "entity_type": {
+   "company": "Company",
+   "funder": "Funder or foundation",
+   "nonprofit": "Nonprofit or advocacy group",
+   "evaluator": "Evaluator or testing organization",
+   "government": "Government body",
+   "legislator": "Legislator",
+   "trade_group": "Trade or industry group",
+   "lobbying_firm": "Lobbying firm",
+   "academic": "Academic or research center",
+   "coalition": "Coalition",
+   "media": "Media or tracker"
+  },
+  "source_kind": {
+   "primary": "Primary record",
+   "index": "Index or aggregator",
+   "self_disclosure": "Organization's own disclosure",
+   "analysis": "Analysis or report"
+  },
+  "update_method": {
+   "api": "Official API",
+   "feed": "Official feed",
+   "export": "Official or licensed export",
+   "manual": "Manual check"
+  },
+  "check_method": {
+   "manual": "Checked by hand",
+   "link": "Link check only (is the page still there)",
+   "page_fingerprint": "Single public page fingerprint (detects a change; does not copy content)",
+   "lda_api": "Senate LDA official API"
+  },
+  "check_result": {
+   "checked": "Checked",
+   "no_change": "Checked, no change found",
+   "changed": "Checked, change found (pending review)",
+   "could_not_check": "Could not check",
+   "not_yet_checked": "Not yet checked"
+  },
+  "flow_type": {
+   "grant": "Grant",
+   "investment": "Investment",
+   "lobbying": "Lobbying spending",
+   "contribution": "Political contribution",
+   "contract": "Contract",
+   "in_kind": "In-kind support (compute, API credits, access)"
+  },
+  "money_status": {
+   "recommended": "Recommended (not confirmed paid)",
+   "awarded": "Awarded (not confirmed paid)",
+   "paid": "Paid",
+   "estimated": "Estimated",
+   "undisclosed": "Undisclosed"
+  },
+  "lobbying_type": {
+   "state_disclosure": "State lobbying disclosure",
+   "federal_lda": "Federal LDA filing",
+   "public_letter": "Public letter",
+   "testimony": "Testimony"
+  },
+  "position": {
+   "support": "Support",
+   "oppose": "Oppose",
+   "support_if_amended": "Support if amended",
+   "oppose_unless_amended": "Oppose unless amended",
+   "neutral": "Neutral",
+   "sponsor": "Sponsor",
+   "changed": "Changed position"
+  },
+  "harm_type": {
+   "safety": "Safety or catastrophic-risk concern",
+   "incident": "Reported incident",
+   "transparency": "Transparency gap",
+   "whistleblower": "Whistleblower protection",
+   "security": "Security",
+   "other": "Other"
+  },
+  "event_type": {
+   "introduced": "Introduced",
+   "amendment": "Amendment",
+   "analysis": "Committee analysis",
+   "letter": "Public letter",
+   "testimony": "Testimony",
+   "vote": "Vote",
+   "signing": "Signing",
+   "veto": "Veto",
+   "report": "Report",
+   "lobbying_disclosure": "Lobbying disclosure",
+   "statement": "Public statement",
+   "effective": "Takes effect"
+  },
+  "attribution": {
+   "established": "Attribution established by a record",
+   "not_established": "Attribution not established",
+   "disputed": "Attribution disputed",
+   "na": "Not an attribution question"
+  },
+  "change_type": {
+   "added": "Added",
+   "corrected": "Corrected",
+   "superseded": "Superseded",
+   "removed": "Removed",
+   "check": "Source check"
+  },
+  "record_kind": {
+   "report": "Report, not a finding",
+   "finding": "Official finding",
+   "policy_text": "Risk defined in law, not an incident"
+  }
+ },
+ "methodology": [
+  {
+   "heading": "What this tool is",
+   "paragraphs": [
+    "AI Money & Influence is independent research by Dan Beem, published on danbeem.xyz. It is separate from the Connecticut long-term care work on the same site and is not affiliated with any company, funder, evaluator, campaign or government body.",
+    "It collects public records that help answer four questions: who funds AI research and advocacy, who tries to shape particular rules, who evaluates the companies being regulated and who funds or supplies those evaluators, and which documented harms a policy addresses. It is meant to be equally useful for finding evidence of influence, evidence against it, and gaps."
+   ]
+  },
+  {
+   "heading": "What counts as a record",
+   "paragraphs": [
+    "A record is published only when it is tied to a document anyone can open: an official bill version or analysis, a government lobbying or tax filing, or an organization's own published disclosure. Each record names the page or section, the document's own date and the date it was checked.",
+    "Trackers, aggregators and news reports are used to find leads. When a fact is published, the citation points to the original record where one exists. Leads, tips, unsupported allegations and private material are kept out of this repository and out of the public build."
+   ]
+  },
+  {
+   "heading": "How money is recorded",
+   "paragraphs": [
+    "Each money record keeps the payer, any organization that recommended the money, any intermediary it passed through, the recipient, the stated purpose, the amount and currency, and whether it was recommended, awarded, paid, estimated or undisclosed.",
+    "Grants, investments, lobbying spending, political contributions, contracts and in-kind support are different things and are never added together. Amended filings replace the earlier record instead of being counted twice. Quarterly lobbying totals are not divided among bills. Unknown amounts are left unknown."
+   ]
+  },
+  {
+   "heading": "Attribution",
+   "paragraphs": [
+    "A bill can change for many reasons: committee staff analysis, negotiations with the author, outside letters, other legislation, or new reports. When a change is documented but no record shows who requested it, this tool says 'attribution not established' and lists the competing explanations that public records support."
+   ]
+  },
+  {
+   "heading": "How sources are checked",
+   "paragraphs": [
+    "Each watched source has a check method: by hand, a link check, a fingerprint of one public page (to notice a change without copying the page), or an official API. Automated checks run only where official access is offered or the page is a single public document. A source that blocks automated access, or offers no permitted feed, is checked by hand.",
+    "The checker never publishes. It writes a proposed change list for a person to review. It records the real date of each check and tells 'no change found' apart from 'could not check'."
+   ]
+  },
+  {
+   "heading": "Corrections",
+   "paragraphs": [
+    "Corrections and superseded records stay visible under What Changed with the date and reason. To report an error, open an issue on the site's public repository with a link to the record and the source that shows the correction."
+   ]
+  }
+ ]
+}

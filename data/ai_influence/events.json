@@ -1,0 +1,402 @@
+[
+ {
+  "id": "evt-sb53-01",
+  "case": "case-sb53",
+  "date": "2025-01-07",
+  "type": "introduced",
+  "title": "SB 53 introduced",
+  "actors": [
+   "ent-wiener"
+  ],
+  "summary": "Introduced as a statement of intent to act on frontier AI safety, drawing on the Governor’s working group.",
+  "attribution": "na",
+  "supports": "Introduction date and author.",
+  "does_not_support": "Anything about later thresholds.",
+  "jurisdiction": "US-CA",
+  "verification": "verified",
+  "verified_date": "2026-12-14",
+  "citations": [
+   {
+    "url": "https://leginfo.legislature.ca.gov/faces/billHistoryClient.xhtml?bill_id=202520260SB53",
+    "pinpoint": "Bill history",
+    "document_date": "2025-01-07",
+    "title": "SB 53 bill history",
+    "source_id": "src-leginfo-sb53"
+   }
+  ]
+ },
+ {
+  "id": "evt-sb53-02",
+  "case": "case-sb53",
+  "date": "2025-04-04",
+  "type": "analysis",
+  "title": "Senate Judiciary analysis names three sponsors",
+  "actors": [
+   "ent-ca-sen-jud",
+   "ent-encode",
+   "ent-secure-ai-project",
+   "ent-esca"
+  ],
+  "summary": "The committee analysis lists Encode, Secure AI Project and Economic Security California Action as sponsors and reports no opposition received. Coverage at that stage was the $100 million compute-cost test.",
+  "attribution": "established",
+  "supports": "Who sponsored the bill, and that no opposition was registered at this stage.",
+  "does_not_support": "That the sponsors wrote any definition or threshold; the analysis does not say who drafted the text.",
+  "jurisdiction": "US-CA",
+  "verification": "verified",
+  "verified_date": "2026-12-14",
+  "citations": [
+   {
+    "url": "https://leginfo.legislature.ca.gov/faces/billAnalysisClient.xhtml?bill_id=202520260SB53 (analysisId 383373)",
+    "pinpoint": "p. 2 (sponsors); p. 11 (support and opposition)",
+    "document_date": "2025-04-04",
+    "title": "Senate Judiciary analysis (leginfo copy)",
+    "source_id": "src-leginfo-sb53"
+   }
+  ]
+ },
+ {
+  "id": "evt-sb53-03",
+  "case": "case-sb53",
+  "date": "2025-06-17",
+  "type": "report",
+  "title": "Governor’s working group publishes final report",
+  "actors": [
+   "ent-ca-working-group"
+  ],
+  "summary": "The report suggests compute thresholds work best as a first filter and calls generic developer-level thresholds such as company size generally undesirable. It endorses no bill.",
+  "requested": "Treat compute as an initial filter; be cautious about company-size thresholds.",
+  "enacted": "The final law keeps a compute filter and also adds a revenue tier.",
+  "attribution": "na",
+  "supports": "What the report recommended on scoping.",
+  "does_not_support": "That the report recommended the $100 million or $500 million revenue test.",
+  "jurisdiction": "US-CA",
+  "verification": "verified",
+  "verified_date": "2026-12-14",
+  "citations": [
+   {
+    "url": "https://arxiv.org/html/2506.17303v1",
+    "pinpoint": "Section 5 (Scoping), 5.1-5.2",
+    "document_date": "2025-06-17",
+    "title": "Working group final report (arXiv copy)",
+    "source_id": "src-working-group-report"
+   }
+  ]
+ },
+ {
+  "id": "evt-sb53-04",
+  "case": "case-sb53",
+  "date": "2025-07-07",
+  "type": "statement",
+  "title": "Anthropic publishes a proposed transparency framework",
+  "actors": [
+   "ent-anthropic"
+  ],
+  "summary": "Anthropic proposes limiting transparency rules to the largest developers and gives examples of thresholds around $100 million in annual revenue or $1 billion in annual R&D or capital spending. The post does not mention SB 53.",
+  "attribution": "na",
+  "supports": "That a $100 million revenue figure appeared in Anthropic’s public proposal ten days before the committee amendment.",
+  "does_not_support": "That Anthropic asked for or lobbied for the SB 53 amendment.",
+  "jurisdiction": "US-CA",
+  "verification": "verified",
+  "verified_date": "2026-12-14",
+  "citations": [
+   {
+    "url": "https://www.anthropic.com/news/the-need-for-transparency-in-frontier-ai",
+    "pinpoint": "Section on scope and thresholds",
+    "document_date": "2025-07-07",
+    "title": "The need for transparency in frontier AI"
+   }
+  ]
+ },
+ {
+  "id": "evt-sb53-05",
+  "case": "case-sb53",
+  "date": "2025-07-08",
+  "type": "amendment",
+  "title": "Author replaces cost test with 10^26 compute test",
+  "actors": [
+   "ent-wiener"
+  ],
+  "summary": "Author’s amendments turn SB 53 into the Transparency in Frontier AI Act and define a \"large developer\" by training compute above 10^26 operations, with Attorney General power to redefine from 2027.",
+  "enacted": "The 10^26 figure is in the final law.",
+  "attribution": "established",
+  "supports": "The change came as author’s amendments.",
+  "does_not_support": "Whether any outside party proposed the 10^26 figure.",
+  "jurisdiction": "US-CA",
+  "verification": "verified",
+  "verified_date": "2026-12-14",
+  "citations": [
+   {
+    "url": "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260SB53",
+    "pinpoint": "Version 20250SB5395AMD, Bus. & Prof. Code 22757.11(f); Sec. 1 findings (l)-(m)",
+    "document_date": "2025-07-08",
+    "title": "SB 53 as amended July 8, 2025",
+    "source_id": "src-leginfo-sb53"
+   }
+  ]
+ },
+ {
+  "id": "evt-sb53-06",
+  "case": "case-sb53",
+  "date": "2025-07-15",
+  "type": "analysis",
+  "title": "Committee proposes a $100 million revenue test",
+  "actors": [
+   "ent-ca-asm-pcp",
+   "ent-bauer-kahan"
+  ],
+  "summary": "The Assembly Privacy and Consumer Protection analysis proposes adding a revenue test above $100 million to avoid over-burdening startups, citing the working group’s concerns about compute alone. It notes the figure was recently referenced by Anthropic. The author agreed to the amendments.",
+  "requested": "Committee amendment: add a $100 million revenue test.",
+  "enacted": "Added July 17; later raised to $500 million.",
+  "attribution": "established",
+  "supports": "The committee proposed the revenue test and gave its reasons; the analysis links the figure to Anthropic’s proposal.",
+  "does_not_support": "That Anthropic asked the committee for the amendment; the analysis does not say so.",
+  "jurisdiction": "US-CA",
+  "verification": "verified",
+  "verified_date": "2026-12-14",
+  "citations": [
+   {
+    "url": "https://leginfo.legislature.ca.gov/faces/billAnalysisClient.xhtml?bill_id=202520260SB53 (analysisId 390563)",
+    "pinpoint": "pp. 2-3 (committee amendments); \"Scoping\" comment pp. 26-27, footnote 45",
+    "document_date": "2025-07-15",
+    "title": "Assembly Privacy and Consumer Protection analysis, July 2025",
+    "source_id": "src-leginfo-sb53"
+   }
+  ]
+ },
+ {
+  "id": "evt-sb53-07",
+  "case": "case-sb53",
+  "date": "2025-07-17",
+  "type": "amendment",
+  "title": "Revenue test added to the bill text",
+  "actors": [
+   "ent-ca-asm-pcp"
+  ],
+  "summary": "The amended text requires both more than 10^26 operations and more than $100 million in revenue, and lowers the catastrophic-risk death threshold from 100 to 50.",
+  "enacted": "Revenue test kept but raised to $500 million on September 2.",
+  "attribution": "established",
+  "supports": "The text change.",
+  "does_not_support": "Who first suggested it beyond the committee.",
+  "jurisdiction": "US-CA",
+  "verification": "verified",
+  "verified_date": "2026-12-14",
+  "citations": [
+   {
+    "url": "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260SB53",
+    "pinpoint": "Version 20250SB5394AMD, Bus. & Prof. Code 22757.11(g)(1)(A)(ii)",
+    "document_date": "2025-07-17",
+    "title": "SB 53 as amended July 17, 2025",
+    "source_id": "src-leginfo-sb53"
+   }
+  ]
+ },
+ {
+  "id": "evt-sb53-08",
+  "case": "case-sb53",
+  "date": "2025-08-12",
+  "type": "letter",
+  "title": "OpenAI writes to the Governor on harmonized rules",
+  "actors": [
+   "ent-openai"
+  ],
+  "summary": "OpenAI asks California to treat frontier developers as compliant if they have a federal safety agreement or sign a framework like the EU Code of Practice. The letter does not name SB 53 or discuss thresholds.",
+  "requested": "Compliance through federal or EU arrangements.",
+  "enacted": "The final law has a federal-equivalence path for incident reporting only (22757.13(h)), not a general compliance-by-agreement rule.",
+  "attribution": "na",
+  "supports": "OpenAI sought harmonization with federal and EU frameworks.",
+  "does_not_support": "Any OpenAI request about the compute or revenue thresholds.",
+  "jurisdiction": "US-CA",
+  "verification": "verified",
+  "verified_date": "2026-12-14",
+  "citations": [
+   {
+    "url": "https://openai.com/global-affairs/letter-to-governor-newsom-on-harmonized-regulation",
+    "pinpoint": "Whole letter (PDF dated Aug 11, 2025)",
+    "document_date": "2025-08-12",
+    "title": "OpenAI letter to Governor Newsom"
+   }
+  ]
+ },
+ {
+  "id": "evt-sb53-09",
+  "case": "case-sb53",
+  "date": "2025-09-02",
+  "type": "amendment",
+  "title": "Revenue test raised to $500 million; audits removed",
+  "actors": [
+   "ent-ca-asm-appr"
+  ],
+  "summary": "After the Assembly Appropriations suspense hearing (do pass as amended, Aug 29), the revenue test rises from $100 million to $500 million and the 2030 third-party audit section is deleted. No official record found names who requested these changes.",
+  "enacted": "$500 million is in the final law; audits are not.",
+  "attribution": "not_established",
+  "supports": "The change happened at Assembly Appropriations.",
+  "does_not_support": "Who asked for it. No record found names the Administration, industry, sponsors or any company as the requester.",
+  "jurisdiction": "US-CA",
+  "verification": "verified",
+  "verified_date": "2026-12-14",
+  "citations": [
+   {
+    "url": "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260SB53",
+    "pinpoint": "Version 20250SB5393AMD, Bus. & Prof. Code 22757.11(g)(1)(A)(ii)",
+    "document_date": "2025-09-02",
+    "title": "SB 53 as amended Sept 2, 2025",
+    "source_id": "src-leginfo-sb53"
+   },
+   {
+    "url": "https://leginfo.legislature.ca.gov/faces/billAnalysisClient.xhtml?bill_id=202520260SB53 (analysisId 391061)",
+    "pinpoint": "pp. 1-2",
+    "document_date": "2025-08-18",
+    "title": "Assembly Appropriations analysis",
+    "source_id": "src-leginfo-sb53"
+   }
+  ]
+ },
+ {
+  "id": "evt-sb53-10",
+  "case": "case-sb53",
+  "date": "2025-09-05",
+  "type": "amendment",
+  "title": "Two tiers created; affiliates counted toward revenue",
+  "actors": [
+   "ent-wiener"
+  ],
+  "summary": "Floor amendments create the frontier developer and large frontier developer tiers, count affiliates toward revenue, replace Attorney General rulemaking with Department of Technology recommendations and send incident reports to the Office of Emergency Services. The author’s release says the changes followed talks with the Administration and unnamed stakeholders.",
+  "enacted": "Enacted as amended.",
+  "attribution": "not_established",
+  "supports": "The author says the Administration took part in shaping the final amendments.",
+  "does_not_support": "Which party asked for the two tiers or for counting affiliates.",
+  "jurisdiction": "US-CA",
+  "verification": "verified",
+  "verified_date": "2026-12-14",
+  "citations": [
+   {
+    "url": "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260SB53",
+    "pinpoint": "Version 20250SB5392AMD, Bus. & Prof. Code 22757.11(h)-(j), 22757.14",
+    "document_date": "2025-09-05",
+    "title": "SB 53 as amended Sept 5, 2025",
+    "source_id": "src-leginfo-sb53"
+   },
+   {
+    "url": "https://sd11.senate.ca.gov/node/1387",
+    "pinpoint": "Press release",
+    "document_date": "2025-09-08",
+    "title": "Sen. Wiener press release on final amendments"
+   }
+  ]
+ },
+ {
+  "id": "evt-sb53-11",
+  "case": "case-sb53",
+  "date": "2025-09-08",
+  "type": "statement",
+  "title": "Anthropic endorses SB 53",
+  "actors": [
+   "ent-anthropic"
+  ],
+  "summary": "Anthropic publicly endorses the bill, calls 10^26 an acceptable starting point, says it would prefer federal rules, and suggests thresholds may need revisiting.",
+  "attribution": "na",
+  "supports": "Anthropic supported the bill as amended.",
+  "does_not_support": "That Anthropic requested the $500 million figure; the post does not discuss a revenue figure.",
+  "jurisdiction": "US-CA",
+  "verification": "verified",
+  "verified_date": "2026-12-14",
+  "citations": [
+   {
+    "url": "https://www.anthropic.com/news/anthropic-is-endorsing-sb-53",
+    "pinpoint": "Whole post",
+    "document_date": "2025-09-08",
+    "title": "Anthropic is endorsing SB 53"
+   }
+  ]
+ },
+ {
+  "id": "evt-sb53-12",
+  "case": "case-sb53",
+  "date": "2025-09-10",
+  "type": "analysis",
+  "title": "Industry groups ask for a risk-based scope instead of size",
+  "actors": [
+   "ent-ca-asm-pcp",
+   "ent-calchamber",
+   "ent-ccia",
+   "ent-technet"
+  ],
+  "summary": "The analysis of the September 5 version lists the narrowing changes. CalChamber, CCIA and TechNet, opposing unless amended, argue the bill should focus on model risk rather than developer size.",
+  "requested": "Scope by model risk, not company revenue.",
+  "enacted": "Not adopted; the revenue tier stayed.",
+  "attribution": "established",
+  "supports": "Major trade groups argued against the revenue-based tier rather than for it.",
+  "does_not_support": "A claim that industry broadly pushed for the $500 million threshold.",
+  "jurisdiction": "US-CA",
+  "verification": "verified",
+  "verified_date": "2026-12-14",
+  "citations": [
+   {
+    "url": "https://leginfo.legislature.ca.gov/faces/billAnalysisClient.xhtml?bill_id=202520260SB53 (analysisId 393225)",
+    "pinpoint": "pp. 1-2 (narrowing changes); pp. 25-26 (trade group arguments)",
+    "document_date": "2025-09-10",
+    "title": "Assembly Privacy and Consumer Protection analysis, Sept 2025",
+    "source_id": "src-leginfo-sb53"
+   }
+  ]
+ },
+ {
+  "id": "evt-sb53-13",
+  "case": "case-sb53",
+  "date": "2025-09-29",
+  "type": "signing",
+  "title": "Governor signs SB 53 (Chapter 138)",
+  "actors": [
+   "ent-ca-governor"
+  ],
+  "summary": "The Governor signs the bill. The release says it builds on the working group report; the signing message stresses alignment with federal rules and the incident-reporting compliance path. Neither discusses thresholds.",
+  "attribution": "na",
+  "supports": "Signing date and the Governor’s stated emphasis.",
+  "does_not_support": "Any role of the Governor in setting the $500 million figure.",
+  "jurisdiction": "US-CA",
+  "verification": "verified",
+  "verified_date": "2026-12-14",
+  "citations": [
+   {
+    "url": "https://www.gov.ca.gov/2025/09/29/governor-newsom-signs-sb-53-advancing-californias-world-leading-artificial-intelligence-industry/",
+    "pinpoint": "Press release",
+    "document_date": "2025-09-29",
+    "title": "Governor’s signing release",
+    "source_id": "src-ca-gov-signing"
+   },
+   {
+    "url": "https://www.gov.ca.gov/wp-content/uploads/2025/09/SB-53-Signing-Message.pdf",
+    "pinpoint": "Signing message pp. 1-2 (scanned)",
+    "document_date": "2025-09-29",
+    "title": "SB 53 signing message",
+    "source_id": "src-ca-gov-signing"
+   }
+  ]
+ },
+ {
+  "id": "evt-sb53-14",
+  "case": "case-sb53",
+  "date": "2025-10-10",
+  "type": "statement",
+  "title": "Encode and OpenAI dispute a subpoena over SB 53 communications",
+  "actors": [
+   "ent-encode",
+   "ent-openai"
+  ],
+  "summary": "A news report says Encode’s general counsel accused OpenAI of subpoenaing Encode for SB 53 communications, and that an OpenAI executive questioned Encode’s funding disclosures. OpenAI said it had worked to improve the bill.",
+  "attribution": "disputed",
+  "supports": "That the sponsors’ funding and independence were publicly contested.",
+  "does_not_support": "Any finding about who funds Encode, or that funding shaped the bill. Secondary source only.",
+  "jurisdiction": "US-CA",
+  "verification": "partial",
+  "verified_date": "2026-12-14",
+  "citations": [
+   {
+    "url": "https://fortune.com/2025/10/10/a-3-person-policy-non-profit-that-worked-on-californias-ai-safety-law-is-publicly-accusing-openai-of-intimidation-tactics/",
+    "pinpoint": "Whole article (secondary source)",
+    "document_date": "2025-10-10",
+    "title": "Fortune, Oct 10, 2025"
+   }
+  ]
+ }
+]

@@ -1,0 +1,58 @@
+[
+ {
+  "id": "hrm-sb53-catastrophic-risk",
+  "title": "Catastrophic risk from frontier models, as SB 53 defines it",
+  "harm_type": "safety",
+  "record_kind": "policy_text",
+  "date": "2025-09-29",
+  "summary": "SB 53 is aimed at risks such as a frontier model contributing to mass casualties or more than $1 billion in damage. The death threshold was lowered from 100 to 50 during the session. This is a risk the law defines, not a documented incident.",
+  "policy_links": [
+   {
+    "bill": "bill-ca-sb53-2025",
+    "note": "Large frontier developers must publish how they assess and mitigate this risk; critical incidents go to the Office of Emergency Services."
+   }
+  ],
+  "supports": "How the law defines the harm it targets.",
+  "does_not_support": "How likely such harm is, or that it has occurred.",
+  "verification": "partial",
+  "jurisdiction": "US-CA",
+  "verified_date": "2026-12-14",
+  "citations": [
+   {
+    "url": "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260SB53",
+    "pinpoint": "Chaptered text, Bus. & Prof. Code 22757.11 (catastrophic risk definition); version history (July 17 change)",
+    "document_date": "2025-09-29",
+    "title": "SB 53 chaptered text",
+    "source_id": "src-leginfo-sb53"
+   }
+  ]
+ },
+ {
+  "id": "hrm-sb53-whistleblower",
+  "title": "Retaliation against employees who report safety risks",
+  "harm_type": "whistleblower",
+  "record_kind": "policy_text",
+  "date": "2025-09-29",
+  "summary": "SB 53 adds whistleblower protections for employees of frontier developers who report catastrophic-risk concerns.",
+  "policy_links": [
+   {
+    "bill": "bill-ca-sb53-2025",
+    "note": "Labor Code 1107 et seq. protects covered employees."
+   }
+  ],
+  "supports": "That the law addresses retaliation against safety whistleblowers.",
+  "does_not_support": "That retaliation has happened at any company.",
+  "jurisdiction": "US-CA",
+  "verification": "verified",
+  "verified_date": "2026-12-14",
+  "citations": [
+   {
+    "url": "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260SB53",
+    "pinpoint": "Chaptered text, Labor Code 1107 et seq.",
+    "document_date": "2025-09-29",
+    "title": "SB 53 chaptered text",
+    "source_id": "src-leginfo-sb53"
+   }
+  ]
+ }
+]

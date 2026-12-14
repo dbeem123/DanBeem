@@ -1,0 +1,128 @@
+[
+ {
+  "id": "case-sb53",
+  "title": "California SB 53: who is covered, and who shaped that line",
+  "bill": "bill-ca-sb53-2025",
+  "question": "Who pushed to define which AI developers face the strongest requirements, how that language changed, and who was affected?",
+  "summary": [
+   "The coverage line moved four times: from a $100 million compute-cost test (February) to a 10^26 training-compute test (July 8), then to compute plus more than $100 million in revenue (July 17), then $500 million (September 2), and finally two tiers that count affiliates (September 5).",
+   "The record shows who proposed some of these changes and not others. The 10^26 test came in author’s amendments. The $100 million revenue test was a committee amendment that the analysis ties to a figure Anthropic had published, without saying Anthropic asked for it. No official record found says who asked for $500 million or for counting affiliates.",
+   "Counterevidence matters here: the main business groups argued against a size-based tier, and the Governor’s working group cautioned against company-size thresholds. Neither fits a simple story that industry obtained the revenue tier."
+  ],
+  "competing_explanations": [
+   {
+    "change": "July 17, 2025: $100 million revenue test added",
+    "attribution": "established",
+    "explanations": [
+     {
+      "explanation": "The committee says it added the test to spare startups, responding to the working group’s concern that compute alone is an imperfect measure.",
+      "citations": [
+       {
+        "url": "https://leginfo.legislature.ca.gov/faces/billAnalysisClient.xhtml?bill_id=202520260SB53 (analysisId 390563)",
+        "title": "Assembly P&CP analysis, \"Scoping\""
+       }
+      ]
+     },
+     {
+      "explanation": "The figure matches Anthropic’s July 7 proposal, as the analysis notes; that shows the source of the number, not a request.",
+      "citations": [
+       {
+        "url": "https://www.anthropic.com/news/the-need-for-transparency-in-frontier-ai",
+        "title": "Anthropic proposal"
+       }
+      ]
+     },
+     {
+      "explanation": "The working group itself warned against generic developer-size thresholds, and trade groups later used that point against the tier.",
+      "citations": [
+       {
+        "url": "https://arxiv.org/html/2506.17303v1",
+        "title": "Working group report, Sec. 5"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "change": "September 2, 2025: revenue test raised to $500 million; audits removed",
+    "attribution": "not_established",
+    "explanations": [
+     {
+      "explanation": "A narrowing made in Assembly Appropriations, where suspense-file amendments are usually not explained; the analyses list it without a requester.",
+      "citations": [
+       {
+        "url": "https://leginfo.legislature.ca.gov/faces/billAnalysisClient.xhtml?bill_id=202520260SB53 (analysisId 393377)",
+        "title": "Later analysis, p. 2"
+       }
+      ]
+     },
+     {
+      "explanation": "The author credits the final amendments to talks with the Administration and unnamed stakeholders.",
+      "citations": [
+       {
+        "url": "https://sd11.senate.ca.gov/node/1387",
+        "title": "Sen. Wiener release, Sept 8, 2025"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "change": "September 5, 2025: two tiers; Attorney General rulemaking replaced",
+    "attribution": "not_established",
+    "explanations": [
+     {
+      "explanation": "Alignment with the working group’s adaptive-threshold recommendations, per the author and Governor.",
+      "citations": [
+       {
+        "url": "https://sd11.senate.ca.gov/node/1387",
+        "title": "Sen. Wiener release"
+       }
+      ]
+     },
+     {
+      "explanation": "Federal-harmonization concerns, such as OpenAI’s letter, show up in the incident-reporting compliance path rather than in the thresholds.",
+      "citations": [
+       {
+        "url": "https://openai.com/global-affairs/letter-to-governor-newsom-on-harmonized-regulation",
+        "title": "OpenAI letter"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "no_role_found": [
+   {
+    "entity": "ent-coefficient-giving",
+    "note": "No primary record found linking it to SB 53; its grants database was not fully searched."
+   },
+   {
+    "entity": "ent-google-deepmind",
+    "note": "Named only as an example lab in background text; no position found."
+   },
+   {
+    "entity": "ent-microsoft",
+    "note": "Named only in background text; no position found."
+   },
+   {
+    "entity": "ent-meta",
+    "note": "No registered position in the analyses; a post-signing comment appears only in a news report."
+   },
+   {
+    "entity": "ent-averi",
+    "note": "Not mentioned in any analysis reviewed."
+   },
+   {
+    "entity": "ent-metr",
+    "note": "Not mentioned in any analysis reviewed."
+   }
+  ],
+  "open_questions": [
+   "Who requested raising the revenue test to $500 million at Assembly Appropriations?",
+   "Who requested counting affiliates toward the $500 million?",
+   "Which organizations reported lobbying on SB 53 in Cal-Access, in which quarters?",
+   "Does the enrolled text (Sept 17) differ from the Sept 5 text on coverage?"
+  ]
+ }
+]

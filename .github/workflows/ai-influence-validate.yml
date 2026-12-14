@@ -1,0 +1,35 @@
+name: AI influence validate
+
+# Fail-closed gate for the standalone /ai-influence/ section only.
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/ai-influence-*.yml'
+      - 'data/ai_influence/**'
+      - 'ai-influence/**'
+      - 'scripts/*ai_influence*'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/ai-influence-*.yml'
+      - 'data/ai_influence/**'
+      - 'ai-influence/**'
+      - 'scripts/*ai_influence*'
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate dataset and confirm the public build is current
+        run: python3 scripts/build_ai_influence.py --check
+      - name: Unit tests
+        run: python3 -m unittest scripts/test_ai_influence.py -v

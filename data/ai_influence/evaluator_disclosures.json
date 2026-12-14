@@ -1,0 +1,65 @@
+[
+ {
+  "id": "evd-averi-2026",
+  "evaluator": "ent-averi",
+  "funders": [
+   "ent-ai-underwriting-company",
+   "ent-coefficient-giving"
+  ],
+  "date": null,
+  "jurisdiction": "US",
+  "in_kind": "API credits, received as donations or compensation, from Amazon, Anthropic, Google DeepMind, Microsoft, OpenAI and Thinking Machines Lab.",
+  "conflict_policy": "Does not accept cash donations or compensation from frontier AI companies or their executives. Staff, board and contractors disclose conflicts at start and every six months; material conflicts require recusal. The executive director, a former OpenAI employee, says he sold his OpenAI equity and is recused from leading audits of OpenAI until two years after leaving.",
+  "summary": "AVERI also names individual donors and \"several non-executive employees and alumni of frontier AI companies\" as funders, and says no donor provides a majority of its funding.",
+  "supports": "What AVERI discloses about its funders, donated credits and conflicts.",
+  "does_not_support": "Any AVERI role in SB 53 (none found), funding amounts, or whether any relationship affected an evaluation.",
+  "verification": "verified",
+  "verified_date": "2026-12-14",
+  "citations": [
+   {
+    "url": "https://www.averi.org/about",
+    "pinpoint": "Funding and conflict-of-interest sections",
+    "document_date": null,
+    "title": "AVERI: About",
+    "source_id": "src-averi-about"
+   }
+  ]
+ },
+ {
+  "id": "evd-metr-2026",
+  "evaluator": "ent-metr",
+  "funders": [
+   "ent-audacious-project",
+   "ent-ai-security-institute"
+  ],
+  "date": "2026-08-14",
+  "jurisdiction": "US",
+  "in_kind": "Free model tokens from frontier AI companies for evaluations, research and engineering; model access from companies it evaluates.",
+  "conflict_policy": "Says it has not accepted funding from AI companies and cannot accept donations made by or at the direction of frontier AI company employees. A small part of income comes from a technical assistance contract with the European AI Office.",
+  "evaluates": [
+   "ent-anthropic",
+   "ent-openai"
+  ],
+  "summary": "Named funders also include individuals from Jane Street, several foundations, pooled funds and individual donors. About $71 million in commitments were announced in August 2026.",
+  "supports": "What METR discloses about its funding and in-kind support.",
+  "does_not_support": "Any METR role in SB 53 (none found), per-funder amounts, or whether any relationship affected an evaluation.",
+  "verification": "verified",
+  "verified_date": "2026-12-14",
+  "citations": [
+   {
+    "url": "https://metr.org/about",
+    "pinpoint": "Funding section",
+    "document_date": null,
+    "title": "METR: About",
+    "source_id": "src-metr-about"
+   },
+   {
+    "url": "https://metr.org/blog/2026-08-14-funding-update/",
+    "pinpoint": "Funding update post",
+    "document_date": "2026-08-14",
+    "title": "METR funding update",
+    "source_id": "src-metr-funding-2026"
+   }
+  ]
+ }
+]

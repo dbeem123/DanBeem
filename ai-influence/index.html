@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AI Money &amp; Influence | Dan Beem</title>
+  <meta name="description" content="Independent public research tool that traces who funds AI research and advocacy, who lobbies on AI rules, who evaluates AI companies, and which documented harms a policy addresses. Every record links to its original source.">
+  <link rel="icon" type="image/webp" href="/Assets/beemops/web/beemops-favicon-v1.webp">
+  <link rel="stylesheet" href="/ai-influence/ai-influence.css?v=1">
+  <link rel="alternate" type="application/json" href="/ai-influence/data/ai_influence.json" title="AI Money & Influence dataset (JSON)">
+  <script defer src="/ai-influence/ai-influence.js?v=1"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="wrap top-row">
+      <a class="home" href="/">danbeem.xyz</a>
+      <span class="section-name">AI Money &amp; Influence</span>
+    </div>
+    <nav class="wrap views" aria-label="AI Money &amp; Influence views">
+      <a href="#/" data-view="home">Overview</a>
+      <a href="#/sources" data-view="sources">Sources</a>
+      <a href="#/money" data-view="money">Money</a>
+      <a href="#/lobbying" data-view="lobbying">Lobbying &amp; Bills</a>
+      <a href="#/evaluators" data-view="evaluators">Evaluators</a>
+      <a href="#/harms" data-view="harms">Reported Harms</a>
+      <a href="#/cases" data-view="cases">Case Studies</a>
+      <a href="#/changes" data-view="changes">What Changed</a>
+    </nav>
+  </header>
+  <main id="main" class="wrap" tabindex="-1">
+    <noscript>
+      <p>This research tool needs JavaScript to filter records. Every record is also available as
+        <a href="/ai-influence/data/ai_influence.json">JSON</a> and as CSV files listed in
+        <a href="/ai-influence/data/README.md">the data guide</a>.</p>
+    </noscript>
+    <div id="app" aria-live="polite"><p class="muted">Loading records…</p></div>
+  </main>
+  <footer class="wrap foot">
+    <p>Independent public research by Dan Beem. Not affiliated with any company, funder, evaluator, government body, or with the Connecticut long-term care work on this site.
+      Every factual claim links to the record it came from; check the original before relying on it.
+      <a href="#/methodology">Methodology</a> · <a href="#/gaps">Research gaps</a> · <a href="/ai-influence/data/README.md">Data and downloads</a></p>
+  </footer>
+</body>
+</html>
