@@ -253,8 +253,8 @@
       { date: data.session.adjourns, what: `${data.session.year} session must adjourn`, session: true },
       ...data.deadlines,
     ].sort((a, b) => a.date.localeCompare(b.date));
-    document.getElementById('key-dates').replaceChildren(...items.map((d) => el('li', { className: `${d.session ? 'is-session' : ''} ${parseDate(d.date) < now ? 'is-past' : ''}`.trim() || null }, [
-      el('div', { className: 'when', text: niceDate(d.date) }),
+    document.getElementById('key-dates').replaceChildren(...items.map((d) => el('li', { className: `${d.session ? 'is-session' : ''} ${d.end_date ? 'is-window' : ''} ${parseDate(d.end_date || d.date) < now ? 'is-past' : ''}`.replace(/\s+/g, ' ').trim() || null }, [
+      el('div', { className: 'when', text: d.end_date ? `${niceDate(d.date)} to ${niceDate(d.end_date)}` : niceDate(d.date) }),
       el('div', {}, [document.createTextNode(d.what), d.source_url ? el('div', { className: 'src' }, [link(d.source_url, 'Source')]) : '']),
     ])));
   }

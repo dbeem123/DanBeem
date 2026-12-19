@@ -29,6 +29,7 @@ Rule: listing a bill is research support, not an LTCOP position. Do not add posi
    - Topic ids: `staffing_workforce`, `quality_oversight`, `ownership_finance`, `discharge_rights`, `closures_capacity`, `community_settings`, `ombudsman_program`, `aging_financing`.
    - When a bill replaces a watch-list item, delete the watch item or point the bill's `related` at the past bills.
 3. Add committee deadlines and public hearing dates to `deadlines` once the General Assembly publishes them. Each entry needs `date`, `what` and `source_url`.
+   - For a date set as a window (for example the Governor's budget under CGS 4-71), add an optional `end_date` on or after `date`; the page shows "date to end_date" and greys it out only after `end_date`.
 4. Update `last_updated`, then run `python scripts/validate_ct_legislative_tracker.py`, `python scripts/validate_ct_legislative_threads.py`, `python scripts/test_ct_legislative_tracker.py` and `python scripts/test_ct_legislative_threads.py`.
 
 ## After the session

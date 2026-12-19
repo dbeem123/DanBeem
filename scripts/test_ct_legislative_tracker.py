@@ -69,6 +69,17 @@ class TrackerTests(unittest.TestCase):
         for expected in ("must be labeled 'not yet confirmed'", "url must be the committee's", "must say the source is news"):
             self.assertIn(expected, found)
 
+    def test_budget_window_follows_cgs_4_71(self):
+        budget = next(d for d in self.tracker["deadlines"] if "FY 2028-2029 budget" in d["what"])
+        self.assertEqual((budget["date"], budget["end_date"]), ("2027-02-04", "2027-02-15"))
+        self.assertIn("first session day after February 3", budget["what"])
+        self.assertIn("first session day after February 14", budget["what"])
+        self.assertIn("elected or succeeded", budget["what"])
+        self.assertTrue(budget["source_url"].endswith("chap_050.htm#sec_4-71"))
+        bad = copy.deepcopy(self.tracker)
+        next(d for d in bad["deadlines"] if "FY 2028-2029 budget" in d["what"])["end_date"] = "2027-01-01"
+        self.assertIn("end_date must be YYYY-MM-DD on or after date", "\n".join(validator.problems(bad, self.stats)))
+
     def test_session_dates(self):
         self.assertEqual(self.tracker["session"]["convenes"], "2027-01-06")
         self.assertEqual(self.tracker["session"]["adjourns"], "2027-06-09")

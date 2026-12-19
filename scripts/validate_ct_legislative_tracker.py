@@ -130,6 +130,8 @@ def problems(tracker: dict, stats: dict) -> list[str]:
     for d in tracker.get("deadlines", []):
         if not ISO.match(d.get("date", "")):
             out.append(f"deadline {d.get('what')}: date not YYYY-MM-DD")
+        if "end_date" in d and (not ISO.match(d.get("end_date") or "") or d["end_date"] < d.get("date", "")):
+            out.append(f"deadline {d.get('what')}: end_date must be YYYY-MM-DD on or after date")
         url_ok("deadline", d.get("source_url"))
     return out
 
