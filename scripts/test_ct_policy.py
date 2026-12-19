@@ -146,6 +146,27 @@ class ValidatorTests(unittest.TestCase):
         self.assertFlags(None, "quote without verified_date", **{"ct_ltc_authorities.json": auth})
 
 
+class RegulatoryActionTests(unittest.TestCase):
+    def test_cms_3484_p_is_recorded(self):
+        reg = validator.load("ct_regulatory_actions.json")
+        a = next(x for x in reg["actions"] if x["id"] == "cms-3484-p")
+        self.assertEqual(a["agency"], "CMS")
+        self.assertEqual(a["title"], "Medicare and Medicaid Programs; Cutting Administrative Requirements for Excellence in Patient Care")
+        self.assertEqual((a["published"], a["comment_close"]), ("2026-11-10", "2027-01-11"))
+        self.assertEqual(a["docket"], "CMS-2026-3631")
+        self.assertIn("2026-22812", a["url"])
+        tracker = validator.load("ct_ltcop_legislative_tracker.json")
+        self.assertTrue(any(d["date"] == "2027-01-11" and "CMS-3484-P" in d["what"] for d in tracker["deadlines"]))
+
+    def test_bad_docket_url_and_published_date_are_caught(self):
+        reg = copy.deepcopy(validator.load("ct_regulatory_actions.json"))
+        reg["actions"][0]["docket_url"] = "https://example.com/docket"
+        reg["actions"][0]["published"] = "Nov 10"
+        found = "\n".join(problems(None, **{"ct_regulatory_actions.json": reg}))
+        self.assertIn("source host example.com is not on the allowed list", found)
+        self.assertIn("published must be an ISO date", found)
+
+
 class LawPageTests(unittest.TestCase):
     def test_law_page_matches_the_data(self):
         import build_ct_law_page as page

@@ -29,7 +29,7 @@ POLICY_FILE_KEYS = {"schema_version", "exported_at", "source_version", "label", 
 AREA_FILE_KEYS = {"schema_version", "exported_at", "source_version", "limitations", "areas"}
 AREA_KEYS = {"id", "title", "summary", "topic_ids", "thread_ids"}
 REG_FILE_KEYS = {"schema_version", "last_updated", "limitations", "actions"}
-REG_KEYS = {"id", "agency", "title", "stage", "docket", "comment_open", "comment_close", "url", "checked_date", "policy_ids", "summary"}
+REG_KEYS = {"id", "agency", "title", "stage", "docket", "docket_url", "rin", "citation", "published", "comment_open", "comment_close", "url", "checked_date", "policy_ids", "summary"}
 IMPL_FILE_KEYS = {"schema_version", "last_updated", "limitations", "items"}
 IMPL_KEYS = {"id", "act_id", "provision", "agency", "deadline", "status", "evidence_url", "source_url", "checked_date", "policy_ids", "note"}
 AUTH_FILE_KEYS = {"schema_version", "last_updated", "limitations", "authorities"}
@@ -262,7 +262,8 @@ def check_regulatory(c: Checker, doc: dict, policy_ids: set) -> None:
             c.add(f"{where}: invalid stage")
         c.text(where + " title", a.get("title"))
         c.url(where, a.get("url"))
-        for f in ("comment_open", "comment_close", "checked_date"):
+        c.url(where + " docket_url", a.get("docket_url"), required=False)
+        for f in ("published", "comment_open", "comment_close", "checked_date"):
             if f in a and not is_iso(a[f]):
                 c.add(f"{where}: {f} must be an ISO date")
         if not is_iso(a.get("checked_date")):

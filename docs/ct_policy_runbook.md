@@ -21,6 +21,8 @@ Working drafts never enter this repository: not in files, branches, PRs, issues,
 
 All six start empty. Empty pages and files are the correct state until records are reviewed.
 
+`ct_regulatory_actions.json` entries need `id`, `agency`, `title` (exactly as published), `stage`, `url` (Federal Register/govinfo or agency page) and `checked_date`; optional `published`, `citation`, `rin`, `docket` and `docket_url` (regulations.gov), `comment_open`/`comment_close` and a neutral `summary`. Add the comment deadline to the tracker `deadlines` too. No page renders this file yet.
+
 ## Field classes (from `ct_policy_rules.json`)
 
 - **public**: identity, neutral question, current law (exact quotes), sources, links to existing bills, acts, threads, topics and stats.

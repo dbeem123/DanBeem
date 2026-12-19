@@ -1,6 +1,6 @@
 {
   "schema_version": "ct-policy-rules-1.0",
-  "last_updated": "2026-11-27",
+  "last_updated": "2026-12-19",
   "note": "Single source of truth for the public policy layer: which fields may ever be public, which need approval first, which never leave the private workspace, and what content fails the build. Used by scripts/validate_ct_policy.py and scripts/export_public_policy.py.",
   "id_pattern": "^(RCH|NH|STAFF|QUAL|OWN|VA|PNA|TECH|ENV|ROOM|RIGHTS|OMB|COUNCIL|OVERSIGHT|HCBS|FIN)-[0-9]{3}$",
   "record_statuses": [
@@ -132,7 +132,8 @@
     "ltcombudsman.org",
     "www.ct.gov",
     "prdext2.cga.ct.gov",
-    "prdext3.cga.ct.gov"
+    "prdext3.cga.ct.gov",
+    "www.regulations.gov"
   ],
   "forbidden_key_prefixes": [
     "draft",
