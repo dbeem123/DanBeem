@@ -438,7 +438,13 @@ async function main() {
     assert.ok(await page.locator('#past-bills .thread-chip').count() >= 3, '"Part of" chips in past sessions');
     assert.match(await page.locator('#topic-staffing_workforce').innerText(), /18\s+of 171 Connecticut nursing homes/);
     assert.match(await csv('#download-csv'), /SB 1279/);
-    console.log('PASS legislative tracker: topics, stats, filters, CSV');
+    assert.equal(await page.locator('#committee-list .committee-card').count(), 4);
+    assert.match(await page.locator('#committees-label').innerText(), /2026 session leadership; 2027 appointments not yet confirmed/);
+    assert.match(await page.locator('#committee-aging').innerText(), /Sen\. Jan Hochadel \(D\)[\s\S]*Rep\. Mitch Bolinsky \(R\)/);
+    assert.equal(await page.locator('#committee-appropriations a[href="https://www.cga.ct.gov/app/"]').count() >= 1, true);
+    assert.match(await page.locator('#key-dates').innerText(), /Feb 4, 2027 to Feb 15, 2027/);
+    assert.match(await page.locator('#key-dates').innerText(), /CMS-3484-P/);
+    console.log('PASS legislative tracker: topics, stats, filters, CSV, committee leadership, budget window');
 
     // Topic browser: one panel at a time, click and keyboard, deep links.
     assert.equal(await page.locator('#topic-nav [role="tab"]').count(), 10);
