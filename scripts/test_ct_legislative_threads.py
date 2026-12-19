@@ -39,7 +39,7 @@ class PublishedFilesTests(Base):
     def test_validator_passes(self):
         result = subprocess.run([sys.executable, str(ROOT / "scripts" / "validate_ct_legislative_threads.py")], capture_output=True, text=True)
         self.assertEqual(result.returncode, 0, result.stdout)
-        self.assertIn("Threads OK: 12 storylines", result.stdout)
+        self.assertIn("Threads OK: 13 storylines", result.stdout)
 
     def test_act_reference_matches_builder(self):
         result = subprocess.run([sys.executable, str(ROOT / "scripts" / "build_ct_ltcop_act_reference.py"), "--check"], capture_output=True, text=True)
@@ -49,7 +49,7 @@ class PublishedFilesTests(Base):
         ids = [t["id"] for t in self.threads["threads"]]
         self.assertEqual(ids, ["staffing-floor", "staffing-ratios", "direct-care-spending", "discharge-protections", "ownership-transparency", "resident-voice",
                                "assisted-living-oversight", "room-size-capacity", "paying-for-care",
-                               "cfc-and-waivers", "husky-c-limits", "pace"])
+                               "cfc-and-waivers", "husky-c-limits", "pace", "federal-survey-oversight"])
 
     def test_every_enacted_past_bill_is_in_the_act_list(self):
         act_ids = {a["id"] for a in self.acts["acts"]}
@@ -84,6 +84,27 @@ class PublishedFilesTests(Base):
         text = json.dumps(self.threads).lower()
         for phrase in ("the program supports", "the program opposes", "ltcop supports", "ltcop opposes", "we support", "we oppose"):
             self.assertNotIn(phrase, text)
+
+
+class FederalSurveyTests(Base):
+    def test_federal_survey_storyline(self):
+        th = next(t for t in self.threads["threads"] if t["id"] == "federal-survey-oversight")
+        self.assertEqual(th["topics"], ["quality_oversight"])
+        self.assertEqual(th["status"], "watching")
+        self.assertTrue(all(e["kind"] == "federal" and e["ref"] is None for e in th["events"]))
+        by_date = {e["date"]: e for e in th["events"]}
+        self.assertIn("QSO-26-14-NH", by_date["2026-07-16"]["label"])
+        self.assertIn("begin nationally", by_date["2026-09-08"]["label"])
+        self.assertIn("Care Compare", by_date["2026-10-08"]["label"])
+        self.assertIn("QSO-26-12-NH", by_date["2026-08-17"]["label"])
+        for e in th["events"]:
+            self.assertTrue(e["source_url"].startswith("https://www.cms.gov/files/document/qso-26-1"), e["date"])
+        self.assertEqual(self.thread_problems({**self.threads, "threads": [th]}), [])
+
+    def test_federal_survey_storyline_links_to_proposal_7_1(self):
+        proposals = load("ct_ltcop_proposals_2027.json")
+        p = next(x for x in proposals["proposals"] if x["id"] == "p27-7-1")
+        self.assertIn("federal-survey-oversight", p["threads"])
 
 
 class ComparisonTests(Base):

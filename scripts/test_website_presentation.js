@@ -482,7 +482,9 @@ async function main() {
     console.log('PASS act reference: filters, search, CSV');
 
     // Storylines: timeline, data strip, copy text, deep link.
-    assert.equal(await page.locator('#threads .thread').count(), 12);
+    assert.equal(await page.locator('#threads .thread').count(), 13);
+    assert.equal(await page.locator('#thread-federal-survey-oversight .thread-event').count(), 4);
+    assert.match(await page.locator('#thread-federal-survey-oversight').innerText(), /Risk-based surveys begin nationally[\s\S]*High Performing Facility icon/);
     assert.match(await page.locator('#thread-cfc-and-waivers').innerText(), /Final budget keeps CFC as a state plan option/);
     assert.ok(await page.locator('#thread-staffing-floor .thread-event').count() >= 8);
     assert.equal(await page.locator('#thread-staffing-floor .data-strip svg polyline').count(), 1);
@@ -496,7 +498,7 @@ async function main() {
     await page.locator('#bill-search').fill('room size');
     assert.match(await page.locator('#current-bills').innerText(), /Room size and capacity/);
     await page.locator('#bill-search').fill('');
-    console.log('PASS storylines: 12 cards, timeline, data strip, copy text, search');
+    console.log('PASS storylines: 13 cards incl. federal survey oversight, timeline, data strip, copy text, search');
 
     // Testimony builder: renders, placeholder with zero positions, cap of 5 stats, download, no storage.
     const storageBefore = await page.evaluate(() => JSON.stringify(Object.entries(localStorage)));

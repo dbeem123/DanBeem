@@ -1,6 +1,6 @@
 {
   "schema_version": "ct-ltcop-threads-1.0",
-  "last_updated": "2026-12-12",
+  "last_updated": "2026-12-19",
   "disclaimer": "Storylines connect related bills, acts and policy actions so they can be followed over several sessions. Listing is not a position of the Long Term Care Ombudsman Program.",
   "kinds": [
     "bill",
@@ -1192,6 +1192,56 @@
       "watch": [
         "2027-watch-pace"
       ]
+    },
+    {
+      "id": "federal-survey-oversight",
+      "title": "Federal nursing home surveys and oversight data",
+      "question": "How do federal changes to nursing home inspections and staffing data affect what Connecticut can see and act on early?",
+      "topics": [
+        "quality_oversight"
+      ],
+      "status": "watching",
+      "summary": "In 2026 CMS moved Payroll-Based Journal staffing reporting into iQIES and began a shorter risk-based inspection for qualifying higher-rated nursing homes, about 12% nationally; CMS says the aim is to shift survey time toward complaints and overdue surveys. These federal changes are context for Connecticut proposals on oversight coordination and early intervention.",
+      "events": [
+        {
+          "date": "2026-07-16",
+          "kind": "federal",
+          "ref": null,
+          "label": "CMS announces risk-based nursing home surveys (QSO-26-14-NH)",
+          "what": "A shorter inspection with fewer surveyors and a smaller resident sample for homes meeting criteria such as a five-star overall rating and no recent harm citations. Revised September 29, 2026.",
+          "source_url": "https://www.cms.gov/files/document/qso-26-14-nh-revised-2026-09-29.pdf"
+        },
+        {
+          "date": "2026-08-17",
+          "kind": "federal",
+          "ref": null,
+          "label": "Payroll-Based Journal staffing reporting moves into iQIES (QSO-26-12-NH)",
+          "what": "Nursing homes submit PBJ staffing data through iQIES; CMS says reporting requirements and quarterly deadlines do not change. CMS uses PBJ data for staffing levels and star ratings.",
+          "source_url": "https://www.cms.gov/files/document/qso-26-12-nh-revised-2026-09-11.pdf"
+        },
+        {
+          "date": "2026-09-08",
+          "kind": "federal",
+          "ref": null,
+          "label": "Risk-based surveys begin nationally",
+          "what": "State survey agencies may use the risk-based survey for qualifying homes, about 12% nationally, or choose a full survey; the 15-month standard survey requirement is unchanged.",
+          "source_url": "https://www.cms.gov/files/document/qso-26-14-nh-revised-2026-09-29.pdf"
+        },
+        {
+          "date": "2026-10-08",
+          "kind": "federal",
+          "ref": null,
+          "label": "Care Compare adds a High Performing Facility icon",
+          "what": "CMS begins showing an icon on qualifying homes' Care Compare profiles; risk-based surveys are also marked in survey reports and data files.",
+          "source_url": "https://www.cms.gov/files/document/qso-26-14-nh-revised-2026-09-29.pdf"
+        }
+      ],
+      "open_questions": [
+        "How many Connecticut nursing homes qualify for the risk-based survey each quarter?",
+        "Does survey time freed by risk-based surveys shorten complaint investigation and overdue survey backlogs in Connecticut?",
+        "How would state early-intervention proposals use federal survey and PBJ data?"
+      ],
+      "watch": []
     }
   ],
   "comparisons": [
