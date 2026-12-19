@@ -225,6 +225,27 @@
     if (target && h.startsWith('thread-')) target.scrollIntoView({ block: 'start' });
   }
 
+  function renderCommittees(data) {
+    const c = data.committees;
+    const box = document.getElementById('committee-leadership');
+    if (!box) return;
+    if (!c || !(c.list || []).length) { box.hidden = true; return; }
+    const who = (m) => `${m.chamber === 'Senate' ? 'Sen.' : 'Rep.'} ${m.name}${m.party ? ` (${m.party})` : ''}`;
+    document.getElementById('committees-label').textContent = c.label;
+    document.getElementById('committee-list').replaceChildren(...c.list.map((cm) => el('article', { className: 'card committee-card', id: `committee-${cm.id}` }, [
+      el('h4', {}, [link(cm.url, `${cm.name} Committee`)]),
+      el('dl', {}, [
+        el('dt', { text: `Co-chairs (${c.leadership_session})` }), el('dd', { text: cm.co_chairs.map(who).join('; ') }),
+        el('dt', { text: `Ranking members (${c.leadership_session})` }), el('dd', { text: cm.ranking_members.map(who).join('; ') }),
+      ]),
+      cm.news_2027 ? el('div', { className: 'microcopy', text: `2027: ${cm.news_2027}` }) : '',
+      el('div', { className: 'src' }, [link(cm.url, 'cga.ct.gov committee page'), document.createTextNode(` · checked ${niceDate(cm.checked_date)}`)]),
+    ])));
+    const note = document.getElementById('committees-note');
+    note.replaceChildren(document.createTextNode(c.note));
+    if (c.news_2027) note.append(' ', document.createTextNode(c.news_2027.text), ' ', link(c.news_2027.source_url, c.news_2027.source_label));
+  }
+
   function renderDates(data) {
     const now = today();
     const items = [
@@ -310,7 +331,7 @@
     if (T) { byRef = T.threadsByRef(ctx.threads); threadList = ctx.threads ? ctx.threads.threads : []; }
     legCtx = ctx;
     const steps = [
-      () => renderSession(data), () => renderCurrent(data), () => renderTopics(data, stats, ctx),
+      () => renderSession(data), () => renderCommittees(data), () => renderCurrent(data), () => renderTopics(data, stats, ctx),
       () => T && T.renderThreads(ctx, copyText), () => T && T.renderActs(ctx), () => T && T.renderBuilder(ctx, stats, copyText),
       () => renderDates(data), () => renderPast(data), () => renderHowTo(data, stats)];
     steps.forEach((step) => { try { step(); } catch (error) { console.error('Legislative tracker render failed', error); } });

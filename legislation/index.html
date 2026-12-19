@@ -54,6 +54,13 @@
     .timeline li.is-session { border-left:3px solid var(--ltcop-red); }
     .timeline li.is-past { opacity:0.6; }
     .timeline .when { font-weight:850; color:var(--ltcop-navy); font-variant-numeric:tabular-nums; }
+    .committee-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:12px; margin-top:10px; }
+    .committee-card { padding:14px 16px; }
+    .committee-card h4 { margin:0 0 6px; font-size:16px; }
+    .committee-card dl { margin:0; }
+    .committee-card dt { margin-top:6px; font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:0.08em; color:var(--ltcop-muted); }
+    .committee-card dd { margin:2px 0 0; font-size:14px; }
+    .committee-card .microcopy { margin-top:8px; font-size:12px; }
     .howto-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; }
     .howto-grid .card { padding:20px; }
     .howto-grid h3 { margin:0 0 6px; }
@@ -242,6 +249,12 @@
           </div>
         </div>
         <div id="session-banner" class="summary-grid" aria-live="polite"></div>
+        <div id="committee-leadership" class="committee-block">
+          <h3 id="committees-title" style="margin:18px 0 4px">Committee leadership</h3>
+          <p id="committees-label" class="subtle"></p>
+          <div id="committee-list" class="committee-grid"></div>
+          <p id="committees-note" class="microcopy"></p>
+        </div>
       </div>
     </section>
 

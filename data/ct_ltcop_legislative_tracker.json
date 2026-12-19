@@ -1,6 +1,6 @@
 {
   "schema_version": "ct-ltcop-legislative-tracker-1.0",
-  "last_updated": "2026-12-12",
+  "last_updated": "2026-12-19",
   "maintained_by": "Hand-maintained. Update bill statuses from the Connecticut General Assembly bill status pages; every entry cites its source.",
   "disclaimer": "Independent research for residents, families and advocates, not affiliated with the Connecticut Long Term Care Ombudsman Program. Listing a bill here is not an endorsement or a position of the Program.",
   "session": {
@@ -17,6 +17,159 @@
       {
         "title": "MultiState, 2027 legislative session dates",
         "url": "https://www.multistate.us/resources/2027-legislative-session-dates"
+      }
+    ]
+  },
+  "committees": {
+    "as_of": "2026-12-19",
+    "leadership_session": "2026",
+    "label": "2026 session leadership; 2027 appointments not yet confirmed (as of Dec 19, 2026)",
+    "note": "Names, districts and parties as listed on each committee's cga.ct.gov page. Committees are joint House and Senate committees. Co-chairs and ranking members for the 2027-2028 term are announced by legislative leaders before the session opens; this list will be updated when the committee pages change.",
+    "news_2027": {
+      "text": "News report (CT Mirror, Dec 4, 2026): House leaders said Rep. Jane Garibay (Aging), Rep. Toni Walker (Appropriations) and Rep. Cristin McCarthy Vahey (Public Health) keep their House co-chair posts in 2027-2028, and Human Services will get a new House co-chair. As of a Dec 13, 2026 CT Mirror report, Senate co-chairs had not been announced.",
+      "source_label": "CT Mirror (news), Dec 4, 2026",
+      "source_url": "https://ctmirror.org/2026/12/04/rep-jaime-foster-to-take-over-as-energy-committee-co-chair/"
+    },
+    "list": [
+      {
+        "id": "aging",
+        "name": "Aging",
+        "url": "https://www.cga.ct.gov/age/",
+        "checked_date": "2026-12-18",
+        "co_chairs": [
+          {
+            "name": "Jan Hochadel",
+            "chamber": "Senate",
+            "party": "D",
+            "district": "S13"
+          },
+          {
+            "name": "Jane M. Garibay",
+            "chamber": "House",
+            "party": "D",
+            "district": "60"
+          }
+        ],
+        "ranking_members": [
+          {
+            "name": "Tony Hwang",
+            "chamber": "Senate",
+            "party": "R",
+            "district": "S28"
+          },
+          {
+            "name": "Mitch Bolinsky",
+            "chamber": "House",
+            "party": "R",
+            "district": "106"
+          }
+        ],
+        "news_2027": "House co-chair Garibay continues in 2027-2028 (CT Mirror, Dec 4, 2026)."
+      },
+      {
+        "id": "human_services",
+        "name": "Human Services",
+        "url": "https://www.cga.ct.gov/hs/",
+        "checked_date": "2026-12-18",
+        "co_chairs": [
+          {
+            "name": "Matthew L. Lesser",
+            "chamber": "Senate",
+            "party": "D",
+            "district": "S09"
+          },
+          {
+            "name": "Jillian Gilchrest",
+            "chamber": "House",
+            "party": "D",
+            "district": "18"
+          }
+        ],
+        "ranking_members": [
+          {
+            "name": "Jason Perillo",
+            "chamber": "Senate",
+            "party": "R",
+            "district": "S21"
+          },
+          {
+            "name": "Jay M. Case",
+            "chamber": "House",
+            "party": "R",
+            "district": "63"
+          }
+        ],
+        "news_2027": "A new House co-chair is expected for 2027-2028 (CT Mirror, Dec 4, 2026); not yet named in the sources checked."
+      },
+      {
+        "id": "public_health",
+        "name": "Public Health",
+        "url": "https://www.cga.ct.gov/ph/",
+        "checked_date": "2026-12-17",
+        "co_chairs": [
+          {
+            "name": "Saud Anwar",
+            "chamber": "Senate",
+            "party": "D",
+            "district": "S03"
+          },
+          {
+            "name": "Cristin McCarthy Vahey",
+            "chamber": "House",
+            "party": "D",
+            "district": "133"
+          }
+        ],
+        "ranking_members": [
+          {
+            "name": "Heather S. Somers",
+            "chamber": "Senate",
+            "party": "R",
+            "district": "S18"
+          },
+          {
+            "name": "Nicole Klarides-Ditria",
+            "chamber": "House",
+            "party": "R",
+            "district": "105"
+          }
+        ],
+        "news_2027": "House co-chair McCarthy Vahey continues in 2027-2028 (CT Mirror, Dec 4, 2026)."
+      },
+      {
+        "id": "appropriations",
+        "name": "Appropriations",
+        "url": "https://www.cga.ct.gov/app/",
+        "checked_date": "2026-12-17",
+        "co_chairs": [
+          {
+            "name": "Catherine A. Osten",
+            "chamber": "Senate",
+            "party": "D",
+            "district": "S19"
+          },
+          {
+            "name": "Toni E. Walker",
+            "chamber": "House",
+            "party": "D",
+            "district": "93"
+          }
+        ],
+        "ranking_members": [
+          {
+            "name": "Heather S. Somers",
+            "chamber": "Senate",
+            "party": "R",
+            "district": "S18"
+          },
+          {
+            "name": "Tammy Nuccio",
+            "chamber": "House",
+            "party": "R",
+            "district": "53"
+          }
+        ],
+        "news_2027": "House co-chair Walker continues in 2027-2028 (CT Mirror, Dec 4, 2026)."
       }
     ]
   },

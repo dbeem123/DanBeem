@@ -52,6 +52,23 @@ class TrackerTests(unittest.TestCase):
         for x in self.stats["stats"]:
             self.assertTrue(x["source"] and x["period"] and x["caveat"], x["key"])
 
+    def test_committee_leadership(self):
+        c = self.tracker["committees"]
+        self.assertEqual([x["name"] for x in c["list"]], ["Aging", "Human Services", "Public Health", "Appropriations"])
+        if c["leadership_session"] != "2027":
+            self.assertIn("2027 appointments not yet confirmed", c["label"])
+        for x in c["list"]:
+            self.assertTrue(x["url"].startswith("https://www.cga.ct.gov/"), x["id"])
+            self.assertEqual(len(x["co_chairs"]), 2, x["id"])
+            self.assertEqual({m["chamber"] for m in x["co_chairs"]}, {"Senate", "House"}, x["id"])
+        bad = copy.deepcopy(self.tracker)
+        bad["committees"]["label"] = "Committee leaders"
+        bad["committees"]["list"][0]["url"] = "http://example.com"
+        bad["committees"]["news_2027"]["source_label"] = "CT Mirror"
+        found = "\n".join(validator.problems(bad, self.stats))
+        for expected in ("must be labeled 'not yet confirmed'", "url must be the committee's", "must say the source is news"):
+            self.assertIn(expected, found)
+
     def test_session_dates(self):
         self.assertEqual(self.tracker["session"]["convenes"], "2027-01-06")
         self.assertEqual(self.tracker["session"]["adjourns"], "2027-06-09")

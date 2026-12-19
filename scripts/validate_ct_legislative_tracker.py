@@ -95,6 +95,38 @@ def problems(tracker: dict, stats: dict) -> list[str]:
             url_ok(f"topic {t['id']}", f.get("source_url"))
             if not f.get("source_url"):
                 out.append(f"topic {t['id']}: context fact needs a source_url")
+    committees = tracker.get("committees")
+    if committees is not None:
+        if not ISO.match(committees.get("as_of", "") or ""):
+            out.append("committees.as_of is not YYYY-MM-DD")
+        if not (committees.get("label") or "").strip():
+            out.append("committees: needs a label saying which session's leadership is shown")
+        if committees.get("leadership_session") != str(tracker["session"]["year"]) and "not yet confirmed" not in committees.get("label", ""):
+            out.append("committees: leadership from an earlier session must be labeled 'not yet confirmed'")
+        seen_c: set[str] = set()
+        for c in committees.get("list", []):
+            where = f"committee {c.get('id')}"
+            if not c.get("id") or c["id"] in seen_c:
+                out.append(f"{where}: missing or duplicate id")
+            seen_c.add(c.get("id"))
+            if not (c.get("url") or "").startswith("https://www.cga.ct.gov/"):
+                out.append(f"{where}: url must be the committee's https://www.cga.ct.gov/ page")
+            if not ISO.match(c.get("checked_date", "") or ""):
+                out.append(f"{where}: checked_date is not YYYY-MM-DD")
+            for role in ("co_chairs", "ranking_members"):
+                people = c.get(role) or []
+                if not people:
+                    out.append(f"{where}: needs {role}")
+                for m in people:
+                    if not m.get("name") or m.get("chamber") not in ("Senate", "House"):
+                        out.append(f"{where}: {role} entry needs name and chamber Senate or House")
+        news = committees.get("news_2027")
+        if news is not None:
+            if not (news.get("source_url") or "").startswith("https://") or not news.get("source_label"):
+                out.append("committees.news_2027: needs an https source_url and a source_label")
+            elif "news" not in news["source_label"].lower():
+                out.append("committees.news_2027: source_label must say the source is news")
+
     for d in tracker.get("deadlines", []):
         if not ISO.match(d.get("date", "")):
             out.append(f"deadline {d.get('what')}: date not YYYY-MM-DD")
@@ -112,7 +144,7 @@ def main() -> int:
             print(" -", p)
         return 1
     print(f"Tracker OK: {len(tracker['bills_current'])} current entries, {len(tracker['bills_past'])} past bills, "
-          f"{len(tracker['topics'])} topics, {len(tracker['deadlines'])} deadlines.")
+          f"{len(tracker['topics'])} topics, {len(tracker['deadlines'])} deadlines, {len((tracker.get('committees') or {}).get('list', []))} committees.")
     return 0
 
 
