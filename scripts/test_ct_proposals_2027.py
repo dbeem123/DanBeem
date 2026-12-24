@@ -130,7 +130,14 @@ class ValidatorTests(WithData):
         self.assertTrue(str(V.FIXTURE.relative_to(ROOT)).startswith("_dev"))
 
     def test_real_2027_file_has_no_invented_bills(self):
-        self.assertEqual(self.s["bills"], [], "2027 bills are added only after verification on cga.ct.gov")
+        """2027 bills are added only after verification on cga.ct.gov: real numbers, official 2027 status links, dated actions."""
+        self.assertFalse(self.s.get("test_fixture"))
+        for b in self.s["bills"]:
+            self.assertRegex(b["bill"], r"^(HB|SB|HJ|SJ|HR|SR) \d+$")
+            self.assertRegex(b["bill_status_url"], r"^https://([a-z0-9-]+\.)?cga\.ct\.gov/", b["bill"])
+            self.assertIn("which_year=2027", b["bill_status_url"], b["bill"])
+            self.assertIn(b["bill"].split()[1].lstrip("0"), b["bill_status_url"], b["bill"])
+            self.assertRegex(b.get("latest_action_date") or "", r"^\d{4}-\d{2}-\d{2}$", b["bill"])
 
 
 class IdentityTests(unittest.TestCase):
