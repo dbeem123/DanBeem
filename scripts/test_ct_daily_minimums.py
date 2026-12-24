@@ -36,7 +36,8 @@ def has(flag_value, name):
 class RulePeriods(unittest.TestCase):
     def test_boundaries(self):
         cases = {"2021-12-31": "pre2022", "2022-01-01": "statute2022", "2023-02-28": "statute2022",
-                 "2023-03-01": "interim2023", "2024-01-04": "interim2023", "2024-01-05": "policy2024", "2026-06-30": "policy2024"}
+                 "2023-03-01": "interim2023", "2024-01-04": "interim2023", "2024-01-05": "policy2024", "2026-02-10": "policy2024",
+                 "2026-02-11": "regulation2026", "2026-06-30": "regulation2026"}
         for date, expected in cases.items():
             self.assertEqual(m.rule_for(RULES, dt.date.fromisoformat(date))["id"], expected, date)
 

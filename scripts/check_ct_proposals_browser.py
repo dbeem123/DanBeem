@@ -151,7 +151,7 @@ def run(channel: str | None, shots: Path | None, links_report: Path | None = Non
                     n_off = sum(1 for c in pdata["current_law"] + pdata["federal"] if c.get("official_url") and c["official_url"] != c["url"])
                     expect(sec.locator('a:text-is("Official text")')).to_have_count(n_off)
                     expect(sec.locator('[data-part="open-questions"] h4')).to_have_text(re.compile("Open research questions", re.I))
-                expect(page.locator("#p27-5-2 .verify-verified_unofficial").first).to_be_visible()
+                expect(page.locator("#p27-4-1 .verify-verified_unofficial").first).to_be_visible()
                 if width == 1280:
                     page.goto(f"{public}/legislation/2027/#p27-1-1")
                     page.wait_for_timeout(700)

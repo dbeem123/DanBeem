@@ -1,8 +1,8 @@
 {
   "title": "Connecticut nursing home minimum staffing, by period",
-  "checked": "2026-11-20",
+  "checked": "2026-12-24",
   "notes": [
-    "CMS payroll data (PBJ) reports total hours per day by position, not hours by shift. Connecticut's 2024 policy also splits the daily minimum into a 7 a.m.-9 p.m. and a 9 p.m.-7 a.m. window; those windows cannot be checked from PBJ, only the daily totals.",
+    "CMS payroll data (PBJ) reports total hours per day by position, not hours by shift. Connecticut's 2024 policy and 2026 regulation also split the daily minimum into a 7 a.m.-9 p.m. and a 9 p.m.-7 a.m. window; those windows cannot be checked from PBJ, only the daily totals.",
     "Hours per resident day = hours reported that day / that day's MDS census.",
     "'All nursing' counts every PBJ nursing position, as CMS does (director of nursing, RN and LPN with administrative duties, RN, LPN, CNA, nurse aide in training, medication aide). 'Direct care' leaves out the director of nursing and the RN and LPN with administrative duties, closer to the statute's 'direct care' wording. A day short on the all-nursing basis is short on any reading; a day short only on the direct-care basis depends on how DPH counts administrative nurses.",
     "Connecticut SB 1279 (2025) would raise the daily minimum to 3.6 hours from July 1, 2026. It was reported out of the Aging Committee on 2025-03-04; final passage was not confirmed when this file was written, so it is not applied.",
@@ -46,13 +46,24 @@
     },
     {
       "id": "policy2024",
-      "from": "2024-01-05", "to": "9999-12-31",
+      "from": "2024-01-05", "to": "2026-02-10",
       "label": "DPH policy: 3.0 total nursing and nurse aide hours per resident per day, at least 0.84 of them licensed",
       "total": 3.0, "licensed": 0.84, "aide": null,
       "status": "in force",
       "caveat": "Also split by window (7 a.m.-9 p.m.: 2.17 total, 0.57 licensed; 9 p.m.-7 a.m.: 0.83 total, 0.27 licensed), which PBJ data cannot show.",
       "sources": [
         {"label": "DPH Blast Fax 2024-3A, effective 2024-01-05", "url": "https://portal.ct.gov/-/media/departments-and-agencies/dph/facility-licensing--investigations/blast-faxes/2024/blast-fax-2024-3a--amendments-to-policies-and-procedures-implementing-30-staffing-revised.pdf"}
+      ]
+    },
+    {
+      "id": "regulation2026",
+      "from": "2026-02-11", "to": "9999-12-31",
+      "label": "DPH regulation: 3.0 total nursing and nurse aide hours per resident per day, at least 0.84 of them licensed",
+      "total": 3.0, "licensed": 0.84, "aide": null,
+      "status": "in force",
+      "caveat": "Set by window (7 a.m.-9 p.m.: 2.17 total, 0.57 licensed; 9 p.m.-7 a.m.: 0.83 total, 0.27 licensed), which PBJ data cannot show. The director and assistant director of nurses do not count toward the hours.",
+      "sources": [
+        {"label": "RCSA 19-13-D8t(m), final regulation PR2022-032, effective 2026-02-11", "url": "https://eregulations.ct.gov/eRegsPortal/Search/getDocument?guid=%7BB0E34C9C-0000-C116-88C4-C5FFBA05300B%7D"}
       ]
     }
   ],

@@ -1,6 +1,6 @@
 {
   "schema_version": "ct-ltcop-legislative-tracker-1.0",
-  "last_updated": "2026-12-19",
+  "last_updated": "2026-12-24",
   "maintained_by": "Hand-maintained. Update bill statuses from the Connecticut General Assembly bill status pages; every entry cites its source.",
   "disclaimer": "Independent research for residents, families and advocates, not affiliated with the Connecticut Long Term Care Ombudsman Program. Listing a bill here is not an endorsement or a position of the Program.",
   "session": {
@@ -21,21 +21,21 @@
     ]
   },
   "committees": {
-    "as_of": "2026-12-19",
+    "as_of": "2026-12-24",
     "leadership_session": "2026",
-    "label": "2026 session leadership; 2027 appointments not yet confirmed (as of Dec 19, 2026)",
+    "label": "2026 session leadership; 2027 appointments not yet confirmed (as of Dec 24, 2026)",
     "note": "Names and parties as listed on each committee's cga.ct.gov page. Committees are joint House and Senate committees. Co-chairs and ranking members for the 2027-2028 term are announced by legislative leaders before the session opens; this list will be updated when the committee pages change.",
     "news_2027": {
-      "text": "News report (CT Mirror, Dec 4, 2026): House leaders said Rep. Jane Garibay (Aging), Rep. Toni Walker (Appropriations) and Rep. Cristin McCarthy Vahey (Public Health) keep their House co-chair posts in 2027-2028, and Human Services will get a new House co-chair. As of a Dec 13, 2026 CT Mirror report, Senate co-chairs had not been announced.",
-      "source_label": "CT Mirror (news), Dec 4, 2026",
-      "source_url": "https://ctmirror.org/2026/12/04/rep-jaime-foster-to-take-over-as-energy-committee-co-chair/"
+      "text": "News reports (CT Mirror): House leaders said Rep. Jane Garibay (Aging), Rep. Toni Walker (Appropriations) and Rep. Cristin McCarthy Vahey (Public Health) keep their House co-chair posts, and Human Services will get a new House co-chair (Dec 4, 2026). Senate Democrats released their 2027-2028 chairs on Dec 22; Sen.-elect Ethan Werstler is to chair Aging and Sen. Julie Kushner Appropriations. The committee pages still list 2026 leaders.",
+      "source_label": "CT Mirror (news), Dec 22, 2026",
+      "source_url": "https://ctmirror.org/2026/12/22/senate-leader-duff-removes-osten-for-kushner-at-appropriations/"
     },
     "list": [
       {
         "id": "aging",
         "name": "Aging",
         "url": "https://www.cga.ct.gov/age/",
-        "checked_date": "2026-12-18",
+        "checked_date": "2026-12-24",
         "co_chairs": [
           {
             "name": "Jan Hochadel",
@@ -64,13 +64,13 @@
             "district": "106"
           }
         ],
-        "news_2027": "House co-chair Garibay continues in 2027-2028 (CT Mirror, Dec 4, 2026)."
+        "news_2027": "House co-chair Garibay continues (CT Mirror, Dec 4, 2026); Sen.-elect Ethan Werstler is to be Senate co-chair (CT Mirror, Dec 22, 2026)."
       },
       {
         "id": "human_services",
         "name": "Human Services",
         "url": "https://www.cga.ct.gov/hs/",
-        "checked_date": "2026-12-18",
+        "checked_date": "2026-12-24",
         "co_chairs": [
           {
             "name": "Matthew L. Lesser",
@@ -105,7 +105,7 @@
         "id": "public_health",
         "name": "Public Health",
         "url": "https://www.cga.ct.gov/ph/",
-        "checked_date": "2026-12-17",
+        "checked_date": "2026-12-24",
         "co_chairs": [
           {
             "name": "Saud Anwar",
@@ -140,7 +140,7 @@
         "id": "appropriations",
         "name": "Appropriations",
         "url": "https://www.cga.ct.gov/app/",
-        "checked_date": "2026-12-17",
+        "checked_date": "2026-12-24",
         "co_chairs": [
           {
             "name": "Catherine A. Osten",
@@ -169,7 +169,7 @@
             "district": "53"
           }
         ],
-        "news_2027": "House co-chair Walker continues in 2027-2028 (CT Mirror, Dec 4, 2026)."
+        "news_2027": "House co-chair Walker continues (CT Mirror, Dec 4, 2026); Sen. Julie Kushner is to replace Sen. Osten as Senate co-chair (CT Mirror, Dec 22, 2026)."
       }
     ]
   },
@@ -958,7 +958,7 @@
     {
       "date": "2027-01-01",
       "what": "P.L. 119-21 sec. 71112: Medicaid retroactive coverage limited to two months before the application month for older adults and people with disabilities (one month for expansion adults)",
-      "source_url": "https://justiceinaging.org/hr1-reduces-medicaid-retroactive-eligibility-starting-in-2027/"
+      "source_url": "https://www.govinfo.gov/content/pkg/PLAW-119publ21/pdf/PLAW-119publ21.pdf"
     },
     {
       "date": "2027-01-01",
@@ -967,7 +967,7 @@
     },
     {
       "date": "2027-01-01",
-      "what": "PA 26-50: homemaker-companion agencies begin at least eight paid hours of initial training for new employees, plus annual continuing education",
+      "what": "PA 26-50: homemaker-companion agencies begin providing at least eight paid hours of training, covering initial training for new employees and annual continuing education",
       "source_url": "https://www.cga.ct.gov/2026/ACT/PA/PDF/2026PA-00050-R00HB-05143-PA.PDF"
     },
     {
@@ -1013,8 +1013,8 @@
     },
     {
       "date": "2028-01-01",
-      "what": "P.L. 119-21 sec. 71109: home equity limit for Medicaid long-term care eligibility capped at $1 million, not indexed for inflation",
-      "source_url": "https://www.macpac.gov/wp-content/uploads/2025/09/01_September-Slides_Summary-of-P.L.-119-21-An-Act-to-Provide-for-Reconciliation-Pursuant-to-Title-II-of-H.-Con.-Res.-14.pdf"
+      "what": "P.L. 119-21 sec. 71108: limit on home equity for Medicaid long-term care eligibility; states may set it as high as $1 million for homes not on agricultural land, not indexed for inflation",
+      "source_url": "https://www.govinfo.gov/content/pkg/PLAW-119publ21/pdf/PLAW-119publ21.pdf"
     },
     {
       "date": "2028-01-15",
