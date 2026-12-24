@@ -149,7 +149,9 @@ class WeeklyReportTests(unittest.TestCase):
         self.assertNotIn("| SB 125 |", text)
 
     def test_empty_session_renders(self):
-        text = weekly.render(load("ct_ltcop_bill_tracker_2027.json"), None)
+        empty = copy.deepcopy(load("ct_ltcop_bill_tracker_2027.json"))
+        empty["bills"] = []
+        text = weekly.render(empty, None)
         self.assertIn("No previous version found", text)
         self.assertIn("No bills yet.", text)
 

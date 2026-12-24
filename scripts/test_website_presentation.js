@@ -548,14 +548,20 @@ async function main() {
     console.log('PASS 2026 session tracker: 131 bills, filters, CSV, storyline chips and search');
 
     await visit('/legislation/2027/');
-    await page.locator('#bill-lists .empty').waitFor();
-    assert.equal(await page.locator('#bill-lists tbody tr').count(), 0);
-    assert.match(await page.locator('#bill-lists').innerText(), /No 2027 bills have been verified/);
-    assert.match(await page.locator('#summary-note').innerText(), /Jan 6, 2027/);
-    assert.match(await page.locator('#summary-note').innerText(), /Pre-session/);
+    const session2027 = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/ct_ltcop_bill_tracker_2027.json'), 'utf8'));
+    if (session2027.bills.length) {
+      await page.locator('#bill-lists tbody tr').first().waitFor();
+      assert.equal(await page.locator('#bill-lists tbody tr').count(), session2027.bills.length);
+    } else {
+      await page.locator('#bill-lists .empty').waitFor();
+      assert.equal(await page.locator('#bill-lists tbody tr').count(), 0);
+      assert.match(await page.locator('#bill-lists').innerText(), /No 2027 bills have been verified/);
+      assert.match(await page.locator('#summary-note').innerText(), /Jan 6, 2027/);
+    }
+    assert.ok((await page.locator('#summary-note').innerText()).includes(session2027.report.label), 'report label shown');
     assert.doesNotMatch(await page.locator('#summary-note').innerText(), /ended without becoming law/);
     assert.match(await page.locator('#report-pill').innerText(), /2027 Session/);
-    console.log('PASS 2027 session tracker: pre-session empty state');
+    console.log('PASS 2027 session tracker: ' + (session2027.bills.length ? session2027.bills.length + ' bills' : 'pre-session empty state'));
 
     for (const url of ['/', '/staffing/', ...tools.map(route), route('ct-staffing-rules'), route('administrator-search') + '?license=2143', route('management-companies') + '?company=mc-athena-health-care-associates-inc', route('cost-reports') + '?ccn=075400&year=2024', route('cost-report-insights') + '?view=home&ccn=075400', route('inspections') + '?view=home&ccn=075228', '/legislation/', '/legislation/2026/', '/legislation/2027/', '/legislation/law/']) {
       await visit(url);
