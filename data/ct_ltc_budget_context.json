@@ -1,0 +1,778 @@
+{
+ "schema_version": "ct-ltc-budget-context-1.0",
+ "last_updated": "2026-12-24",
+ "title": "What long-term care costs Connecticut",
+ "limitations": [
+  "Independent research. It does not recommend spending levels or legislation.",
+  "Official figures only. Estimates for different bills, years and versions are not comparable, and are not added together.",
+  "Actual, estimated, projected and appropriated amounts are labeled. All dollars are nominal.",
+  "\"No official estimate found\" means none was located, not that the cost is zero.",
+  "State fiscal years run July 1 to June 30. FY 2027 ends June 30, 2027."
+ ],
+ "key_facts": [
+  {
+   "value": "$4.32 billion",
+   "text": "Medicaid long-term care spending in FY 2025, 39% of all Connecticut Medicaid spending.",
+   "sources": [
+    "A-01"
+   ]
+  },
+  {
+   "value": "60%",
+   "text": "Share of those dollars spent on care in the community rather than in institutions. By people served, it was 71%.",
+   "sources": [
+    "A-01"
+   ]
+  },
+  {
+   "value": "4%",
+   "text": "Nursing home Medicaid rate increase on January 1, 2027, within available appropriations, to support staff wages.",
+   "sources": [
+    "B-02"
+   ]
+  },
+  {
+   "value": "$302.0M and $240.8M",
+   "text": "FY 2028 General Fund gap as projected by the Governor's budget office and by the legislature's fiscal office.",
+   "sources": [
+    "B-30",
+    "OFA-1"
+   ]
+  }
+ ],
+ "spending": {
+  "note": "Total Medicaid long-term care spending across state agencies, as reported by the Office of Policy and Management. The community and institutional amounts for 2022 to 2024 are worked out from the reported total and rounded percentages, so they are approximate.",
+  "source": "A-01",
+  "target": "The state plan aims for 75% of people served to be in the community by 2028.",
+  "target_source": "A-59",
+  "years": [
+   {
+    "fy": 2022,
+    "total": 3510.3,
+    "community_pct": 58,
+    "medicaid_pct": 39,
+    "clients_community_pct": 69
+   },
+   {
+    "fy": 2023,
+    "total": 3704.8,
+    "community_pct": 56,
+    "medicaid_pct": 37,
+    "clients_community_pct": 69
+   },
+   {
+    "fy": 2024,
+    "total": 3964.5,
+    "community_pct": 59,
+    "medicaid_pct": 38,
+    "clients_community_pct": 70
+   },
+   {
+    "fy": 2025,
+    "total": 4319.8,
+    "community_pct": 60,
+    "medicaid_pct": 39,
+    "clients_community_pct": 71,
+    "community_amount": 2608,
+    "institution_amount": 1712
+   }
+  ]
+ },
+ "programs": {
+  "note": "FY 2024. The amounts come from different tables and overlap in places, so they do not add up to the total above.",
+  "source": "A-13",
+  "rows": [
+   [
+    "Nursing facility care",
+    "$627.1 million",
+    "State share only, assuming a 50% federal match. The source table is titled 2024, but its notes cite 2021."
+   ],
+   [
+    "Department of Developmental Services home and community waivers",
+    "$1,202.3 million",
+    ""
+   ],
+   [
+    "Connecticut Home Care Program for Elders",
+    "$598.1 million",
+    "About $554.6 million Medicaid and $43.5 million state-funded. Includes $2.4 million for the program for adults with disabilities"
+   ],
+   [
+    "Community First Choice",
+    "$230.4 million",
+    ""
+   ],
+   [
+    "State-run facilities for people with intellectual disability",
+    "$144.4 million",
+    "Leaves out private facilities"
+   ],
+   [
+    "Acquired brain injury waivers (two)",
+    "$74.3 million",
+    "$39.4 million and $34.8 million; rounded"
+   ],
+   [
+    "Personal care assistance waiver",
+    "$20.1 million",
+    ""
+   ],
+   [
+    "Money Follows the Person",
+    "$19.1 million",
+    ""
+   ],
+   [
+    "Mental health waiver",
+    "$17.4 million",
+    ""
+   ],
+   [
+    "Autism waiver",
+    "$2.4 million",
+    ""
+   ]
+  ]
+ },
+ "accounts": {
+  "note": "General Fund. The Medicaid line covers all Medicaid, not only long-term care. The three assistance accounts pay the State Supplement, which helps many residential care home residents and others. No total for residential care homes alone was found.",
+  "source": "A-33",
+  "columns": [
+   "FY 2024 actual",
+   "FY 2025 actual",
+   "FY 2026 estimate",
+   "FY 2027 appropriated"
+  ],
+  "rows": [
+   [
+    "Medicaid (state account)",
+    "$3,380.7M",
+    "$3,606.0M",
+    "$3,871.5M",
+    "$3,942.9M"
+   ],
+   [
+    "Old Age Assistance",
+    "$47.6M",
+    "$52.9M",
+    "$60.8M",
+    "$62.6M"
+   ],
+   [
+    "Aid to the Disabled",
+    "$53.0M",
+    "$53.8M",
+    "$57.2M",
+    "$59.3M"
+   ],
+   [
+    "Aid to the Blind",
+    "$0.6M",
+    "$0.6M",
+    "$0.9M",
+    "$1.0M"
+   ],
+   [
+    "Home Care Program, state-funded",
+    "$41.4M",
+    "$45.6M",
+    "$52.8M",
+    "$56.2M"
+   ]
+  ]
+ },
+ "decided": [
+  {
+   "item": "Nursing home rates tied to wages",
+   "when": "3% July 2025, 3% July 2026, 4% January 1, 2027",
+   "amount": "$14.3 million (FY 2026) and $46.65 million (FY 2027) in state money for the nursing home and intermediate care facility wage agreement",
+   "condition": "Within available appropriations. No official cost for the 4% step alone was found.",
+   "sources": [
+    "B-02",
+    "B-03"
+   ]
+  },
+  {
+   "item": "Move to acuity-based rates (PDPM)",
+   "when": "From July 1, 2026, over three years",
+   "amount": "$13.1 million added and $22.4 million in state savings, FY 2027",
+   "condition": "Phased in, with limits on gains and losses as needed to stay within the budget.",
+   "sources": [
+    "A-33",
+    "B-11"
+   ]
+  },
+  {
+   "item": "Payments to homes with more than 75% Medicaid residents",
+   "when": "From FY 2027",
+   "amount": "$2.5 million, then $5 million a year",
+   "condition": "May be reduced to fit the money available.",
+   "sources": [
+    "B-11"
+   ]
+  },
+  {
+   "item": "Nursing home quality payments",
+   "when": "From FY 2029",
+   "amount": "$10 million a year",
+   "condition": "May be reduced to fit the money available.",
+   "sources": [
+    "B-11"
+   ]
+  },
+  {
+   "item": "Residential care home and rated housing inflation adjustment",
+   "when": "FY 2026 and FY 2027",
+   "amount": "$1.77 million and $4.82 million",
+   "condition": "",
+   "sources": [
+    "D-30"
+   ]
+  },
+  {
+   "item": "Community First Choice",
+   "when": "FY 2027 budget",
+   "amount": "",
+   "condition": "The Governor proposed ending it as a state plan option. The legislature kept it.",
+   "sources": [
+    "A-33"
+   ]
+  }
+ ],
+ "outlook": {
+  "note": "General Fund projections. The offices use different assumptions, so read them as two estimates and not as a disagreement about facts.",
+  "columns": [
+   "FY 2027",
+   "FY 2028",
+   "FY 2029",
+   "FY 2030"
+  ],
+  "rows": [
+   {
+    "who": "Office of Policy and Management (Governor's budget office), November 2026",
+    "cells": [
+     "+$600.0M",
+     "-$302.0M",
+     "-$194.1M",
+     "+$111.9M"
+    ],
+    "sources": [
+     "B-28",
+     "B-30"
+    ]
+   },
+   {
+    "who": "Office of Fiscal Analysis (legislature), November 2026",
+    "cells": [
+     "+$612.4M",
+     "-$240.8M",
+     "-$177.7M",
+     "-$84.6M"
+    ],
+    "sources": [
+     "OFA-1"
+    ]
+   }
+  ],
+  "points": [
+   {
+    "text": "Both offices project a $25 million Medicaid shortfall in FY 2027.",
+    "sources": [
+     "B-28",
+     "OFA-1"
+    ]
+   },
+   {
+    "text": "The Office of Fiscal Analysis expects state Medicaid costs to grow about $238.2 million (6%) from FY 2027 to FY 2028. It cites caseloads, use of services and policy changes, including increases for nursing homes under the union agreement.",
+    "sources": [
+     "OFA-1"
+    ]
+   },
+   {
+    "text": "New spending generally has to fit under the state spending cap. The revised FY 2027 budget was $0.6 million below it.",
+    "sources": [
+     "B-38"
+    ]
+   },
+   {
+    "text": "The Governor's FY 2028-2029 budget is due in February 2027. State law sets a later deadline, the first session day after February 14, when a Governor has been elected since the last budget. That deadline appears to apply.",
+    "sources": [
+     "B-25"
+    ]
+   }
+  ]
+ },
+ "federal": [
+  {
+   "item": "Work requirements for HUSKY D",
+   "when": "January 1, 2027",
+   "effect": "80 hours a month of work, community service or similar activity, or a set income, for many adults aged 19 to 64, with exceptions. No one loses coverage only for missing this through June 30, 2027.",
+   "sources": [
+    "C-05",
+    "C-07"
+   ]
+  },
+  {
+   "item": "HUSKY D renewals every six months",
+   "when": "Renewals from January 2027",
+   "effect": "Twice as many renewals for most members of this group.",
+   "sources": [
+    "C-05"
+   ]
+  },
+  {
+   "item": "Shorter retroactive Medicaid",
+   "when": "Applications from January 1, 2027",
+   "effect": "Covers two months before the application for most long-term care applicants, down from three. One month for HUSKY D.",
+   "sources": [
+    "C-05"
+   ]
+  },
+  {
+   "item": "Home equity limit",
+   "when": "January 1, 2028",
+   "effect": "For most homes, states may set it no higher than $1 million, with no inflation adjustment.",
+   "sources": [
+    "C-05"
+   ]
+  },
+  {
+   "item": "Lower limits on provider taxes",
+   "when": "Federal fiscal years 2028 to 2032",
+   "effect": "The limit steps down from 5.5% to 3.5%. Taxes on nursing facilities and intermediate care facilities are exempt from the steps. No official estimate of the dollar effect on Connecticut was found.",
+   "sources": [
+    "C-05",
+    "C-13"
+   ]
+  },
+  {
+   "item": "Reporting on worker pay (proposed)",
+   "when": "Comments due January 11, 2027",
+   "effect": "Would end state reporting on the share of Medicaid nursing home payments spent on worker pay, now set to begin in June 2028.",
+   "sources": [
+    "C-24"
+   ]
+  }
+ ],
+ "costs": {
+  "p27-1-1": [
+   {
+    "bill": "PA 25-16 §3 (residential care home transfers)",
+    "status": "enacted",
+    "estimate": "No fiscal impact",
+    "by": "Office of Fiscal Analysis",
+    "note": "No estimate for one uniform set of rules.",
+    "source": "D-34"
+   }
+  ],
+  "p27-1-2": [],
+  "p27-2-1": [
+   {
+    "bill": "PA 26-103 (ownership reporting)",
+    "status": "enacted",
+    "estimate": "$142,000 a year in state money, FY 2027 and FY 2028",
+    "by": "Office of Fiscal Analysis",
+    "note": "$100,000 for one position and $42,000 for benefits. The FY 2027 budget includes the $100,000. Medicaid costs could rise later if nursing home rates cover required surety bonds.",
+    "source": "D-20"
+   },
+   {
+    "bill": "2026 HB 5512 (adding property owners to ownership approvals)",
+    "status": "not_enacted",
+    "estimate": "No fiscal impact",
+    "by": "Office of Fiscal Analysis",
+    "note": "",
+    "source": "D-21"
+   }
+  ],
+  "p27-2-2": [],
+  "p27-3-1": [
+   {
+    "bill": "PA 26-68 §446 (quality pool)",
+    "status": "enacted",
+    "estimate": "$10 million a year from FY 2029",
+    "by": "Set in the act",
+    "note": "",
+    "source": "B-11"
+   },
+   {
+    "bill": "2026 SB 289 (quality metrics)",
+    "status": "not_enacted",
+    "estimate": "At least $1.25 million (FY 2027) and at least $2.5 million (FY 2028), state",
+    "by": "Office of Fiscal Analysis",
+    "note": "",
+    "source": "D-17"
+   }
+  ],
+  "p27-4-1": [
+   {
+    "bill": "2025 SB 1279 (3.6 hours)",
+    "status": "not_enacted",
+    "estimate": "$12.1 million state, out of about $24.2 million in total nursing home costs, FY 2027",
+    "by": "Office of Fiscal Analysis",
+    "note": "For the committee version, which would raise the minimum from 3.0 to 3.6 hours of direct care per resident per day.",
+    "source": "D-06"
+   },
+   {
+    "bill": "2025 SB 1279 (earlier version)",
+    "status": "not_enacted",
+    "estimate": "$99.6 million to $242.2 million total over FY 2027 and FY 2028",
+    "by": "Department of Social Services",
+    "note": "A different version and period from the estimate above, so the two cannot be compared.",
+    "source": "D-08"
+   },
+   {
+    "bill": "2024 SB 273",
+    "status": "not_enacted",
+    "estimate": "Up to $28 million state, FY 2026",
+    "by": "Office of Fiscal Analysis",
+    "note": "",
+    "source": "D-09"
+   },
+   {
+    "bill": "2023 SB 1026",
+    "status": "not_enacted",
+    "estimate": "Up to $26.8 million state, FY 2025, rising after",
+    "by": "Office of Fiscal Analysis",
+    "note": "",
+    "source": "D-10"
+   }
+  ],
+  "p27-4-2": [
+   {
+    "bill": "PA 25-16 §1 (background checks at hire)",
+    "status": "enacted",
+    "estimate": "Minimal cost and minimal revenue, FY 2026 and FY 2027",
+    "by": "Office of Fiscal Analysis",
+    "note": "No estimate for reporting arrests after hire.",
+    "source": "D-37"
+   }
+  ],
+  "p27-5-1": [
+   {
+    "bill": "PA 25-16 §8 (evacuation working group)",
+    "status": "enacted",
+    "estimate": "No fiscal impact",
+    "by": "Office of Fiscal Analysis",
+    "note": "Covers the working group only, not the cost of emergency plans or of joining a mutual aid platform.",
+    "source": "D-33"
+   }
+  ],
+  "p27-5-2": [
+   {
+    "bill": "PA 26-28 (virtual monitoring)",
+    "status": "enacted",
+    "estimate": "No fiscal impact",
+    "by": "Office of Fiscal Analysis",
+    "note": "No estimate for secured units or restraint standards.",
+    "source": "D-41"
+   }
+  ],
+  "p27-6-1": [
+   {
+    "bill": "PA 24-141 (two-bed limit)",
+    "status": "enacted",
+    "estimate": "Possible Medicaid rate changes from FY 2026, not quantified",
+    "by": "Office of Fiscal Analysis",
+    "note": "",
+    "source": "D-12"
+   }
+  ],
+  "p27-6-2": [],
+  "p27-6-3": [
+   {
+    "bill": "2026 HB 5300 (yearly increase)",
+    "status": "not_enacted",
+    "estimate": "$0.6 million (FY 2027) and $1.2 million (FY 2028), state",
+    "by": "Office of Fiscal Analysis",
+    "note": "",
+    "source": "D-01"
+   },
+   {
+    "bill": "2026 HB 5300",
+    "status": "not_enacted",
+    "estimate": "About $0.86 million state in the first year and $12.5 million over five years",
+    "by": "Department of Social Services",
+    "note": "",
+    "source": "D-02"
+   },
+   {
+    "bill": "2025 HB 6775 (yearly increase)",
+    "status": "not_enacted",
+    "estimate": "$0.5 to $0.8 million (FY 2026) and $1.0 to $1.6 million (FY 2027), state",
+    "by": "Office of Fiscal Analysis",
+    "note": "",
+    "source": "D-03"
+   }
+  ],
+  "p27-7-1": [
+   {
+    "bill": "PA 25-96 (penalties)",
+    "status": "enacted",
+    "estimate": "Possible revenue of up to $25,000 per violation",
+    "by": "Office of Fiscal Analysis",
+    "note": "No estimate for an early-intervention process.",
+    "source": "D-23"
+   }
+  ],
+  "p27-7-2": [],
+  "p27-7-3": [],
+  "p27-7-4": []
+ },
+ "capacity": [
+  {
+   "text": "Connecticut had 22,173 licensed nursing home beds on September 30, 2025, down 26% since 2004. They were 89% occupied. For 2021, one state report gives 73% and another gives 78%.",
+   "sources": [
+    "A-63",
+    "A-65"
+   ]
+  },
+  {
+   "text": "A 2025 state report projects that Medicaid will cover an average of about 11,168 older or disabled nursing home residents in 2030 and 10,401 in 2040.",
+   "sources": [
+    "A-70"
+   ]
+  },
+  {
+   "text": "About 1,280 people were waiting for the personal care assistance waiver in an August 2025 report.",
+   "sources": [
+    "A-76"
+   ]
+  },
+  {
+   "text": "A state document from about March 2025 listed 2,030 people waiting for the autism waiver, 331 for the Katie Beckett waiver and 75 for the second acquired brain injury waiver. It gives no count date.",
+   "sources": [
+    "A-75"
+   ]
+  }
+ ],
+ "sources": {
+  "A-01": {
+   "label": "Rebalancing report, state fiscal year 2025",
+   "publisher": "CT Long-Term Care Planning Committee / Office of Policy and Management",
+   "url": "https://portal.ct.gov/-/media/opm/hhs/ltc_planning_committee/ltc-plans-and-rebal-reports/ct-rebalancing-summary-2025_submission.pdf",
+   "pinpoint": "spending section and table"
+  },
+  "A-13": {
+   "label": "2025 Long-Term Care Plan",
+   "publisher": "CT Long-Term Care Planning Committee / Office of Policy and Management",
+   "url": "https://portal.ct.gov/-/media/opm/hhs/ltc_planning_committee/ltc-plans-and-rebal-reports/2025-ltc-plan_-final_submission.pdf?rev=ed74738aa6734bcc9df7f0f28b913284",
+   "pinpoint": "Appendix F, section III, and Table 11 (p. 61)"
+  },
+  "A-33": {
+   "label": "FY 2027 budget revisions",
+   "publisher": "Office of Fiscal Analysis",
+   "url": "https://www.cga.ct.gov/ofa/Documents/year/BB/2026BB-20260731_FY%2027%20Connecticut%20Budget%20Revisions.pdf",
+   "pinpoint": "Department of Social Services section, pp. 167-170 and 176"
+  },
+  "B-03": {
+   "label": "FY 2026-27 budget book",
+   "publisher": "Office of Fiscal Analysis",
+   "url": "https://www.cga.ct.gov/ofa/Documents/year/BB/2025BB-20250827_FY%2026%20and%20FY%2027%20Connecticut%20Budget.pdf",
+   "pinpoint": "Support Nursing Home and ICF Union Agreement, pp. 201-202"
+  },
+  "B-30": {
+   "label": "Office of Policy and Management Fiscal Accountability Report, November 2026",
+   "publisher": "Office of Policy and Management",
+   "url": "https://www.cga.ct.gov/app/related/20261123_2026%20Related%20Information/OPM_2026_Fiscal_Accountability_Report.pdf",
+   "pinpoint": "pp. 2 and 6"
+  },
+  "B-28": {
+   "label": "Office of Policy and Management letter to the Comptroller, November 20, 2026",
+   "publisher": "Office of Policy and Management",
+   "url": "https://portal.ct.gov/opm/-/media/opm/budget/comptrollerletter/fy-2027/fy_27_november_20_2026_comptroller_letter.pdf",
+   "pinpoint": ""
+  },
+  "OFA-1": {
+   "label": "Office of Fiscal Analysis Fiscal Accountability Report, November 2026",
+   "publisher": "Office of Fiscal Analysis",
+   "url": "https://cga.ct.gov/ofa/Documents/year/FF/2027FF-20261202_Fiscal%20Accountability%20Report%20FY%2027%20-%20FY%2030.pdf",
+   "pinpoint": "pp. 6, 9, 16 and 60"
+  },
+  "B-02": {
+   "label": "PA 26-76 §42",
+   "publisher": "Connecticut General Assembly",
+   "url": "https://www.cga.ct.gov/2026/ACT/PA/PDF/2026PA-00076-R00SB-00477-PA.PDF",
+   "pinpoint": ""
+  },
+  "B-11": {
+   "label": "PA 26-68 §446",
+   "publisher": "Connecticut General Assembly",
+   "url": "https://www.cga.ct.gov/2026/act/pa/pdf/2026PA-00068-R00SB-00001-PA.pdf",
+   "pinpoint": ""
+  },
+  "C-05": {
+   "label": "Public Law 119-21",
+   "publisher": "U.S. Congress (govinfo)",
+   "url": "https://www.govinfo.gov/content/pkg/PLAW-119publ21/pdf/PLAW-119publ21.pdf",
+   "pinpoint": "sections 71107, 71108, 71112, 71115 and 71119"
+  },
+  "C-07": {
+   "label": "Governor's news release, November 16, 2026",
+   "publisher": "Office of the Governor",
+   "url": "https://portal.ct.gov/governor/news/press-releases/2026/11-2026/governor-lamont-and-commissioner-barton-reeves-announce-ct-will-participate-in-hold-harmless-period",
+   "pinpoint": ""
+  },
+  "C-13": {
+   "label": "Federal proposed rule on provider taxes, July 23, 2026",
+   "publisher": "Centers for Medicare & Medicaid Services",
+   "url": "https://www.govinfo.gov/content/pkg/FR-2026-07-23/pdf/2026-14897.pdf",
+   "pinpoint": "91 FR 46565"
+  },
+  "C-24": {
+   "label": "Federal proposed rule CMS-3484-P, November 10, 2026",
+   "publisher": "Centers for Medicare & Medicaid Services",
+   "url": "https://www.govinfo.gov/content/pkg/FR-2026-11-10/pdf/2026-22812.pdf",
+   "pinpoint": "91 FR 72634 and 72698-72700"
+  },
+  "A-59": {
+   "label": "2025 Long-Term Care Plan",
+   "publisher": "CT Long-Term Care Planning Committee / Office of Policy and Management",
+   "url": "https://portal.ct.gov/-/media/opm/hhs/ltc_planning_committee/ltc-plans-and-rebal-reports/2025-ltc-plan_-final_submission.pdf?rev=ed74738aa6734bcc9df7f0f28b913284",
+   "pinpoint": "Goal 1, p. 21"
+  },
+  "D-30": {
+   "label": "Department of Social Services budget sheet, July 2025",
+   "publisher": "Office of Fiscal Analysis",
+   "url": "https://www.cga.ct.gov/ofa/Documents/year/agbs/2026AGBS-20250701_Social%20Services%2C%20Department%20of.pdf",
+   "pinpoint": "Adjust Funding for Statutory Inflation"
+  },
+  "B-38": {
+   "label": "Office of Fiscal Analysis budget summary, July 2026",
+   "publisher": "Office of Fiscal Analysis",
+   "url": "https://cga.ct.gov/ofa/Documents/year/BIP/2027BIP-20260701_Executive%20Summary.pdf",
+   "pinpoint": ""
+  },
+  "B-25": {
+   "label": "Conn. Gen. Stat. §4-71",
+   "publisher": "Connecticut General Assembly",
+   "url": "https://www.cga.ct.gov/current/pub/chap_050.htm#sec_4-71",
+   "pinpoint": ""
+  },
+  "D-34": {
+   "label": "Fiscal note, 2025 HB 6771 as amended (PA 25-16)",
+   "publisher": "Office of Fiscal Analysis",
+   "url": "https://www.cga.ct.gov/2025/FN/PDF/2025HB-06771-R01-FN.PDF",
+   "pinpoint": "section 3"
+  },
+  "D-20": {
+   "label": "Fiscal note, 2026 SB 125 as amended (PA 26-103)",
+   "publisher": "Office of Fiscal Analysis",
+   "url": "https://www.cga.ct.gov/2026/FN/PDF/2026SB-00125-R01-FN.PDF",
+   "pinpoint": "sections 1 and 2"
+  },
+  "D-21": {
+   "label": "Fiscal note, 2026 HB 5512",
+   "publisher": "Office of Fiscal Analysis",
+   "url": "https://cga.ct.gov/2026/FN/PDF/2026HB-05512-R000520-FN.PDF",
+   "pinpoint": ""
+  },
+  "D-17": {
+   "label": "Fiscal note, 2026 SB 289",
+   "publisher": "Office of Fiscal Analysis",
+   "url": "https://cga.ct.gov/2026/FN/PDF/2026SB-00289-R000079-FN.PDF",
+   "pinpoint": ""
+  },
+  "D-06": {
+   "label": "Fiscal note, 2025 SB 1279",
+   "publisher": "Office of Fiscal Analysis",
+   "url": "https://www.cga.ct.gov/2025/FN/PDF/2025SB-01279-R000101-FN.PDF",
+   "pinpoint": ""
+  },
+  "D-08": {
+   "label": "Department of Social Services testimony, 2025 SB 1279",
+   "publisher": "Department of Social Services",
+   "url": "https://www.cga.ct.gov/2025/agedata/TMY/2025SB-01279-R000220-Barton%20Reeves,%20Andrea,%20Commissioner-DSS--TMY.PDF",
+   "pinpoint": ""
+  },
+  "D-09": {
+   "label": "Fiscal note, 2024 SB 273",
+   "publisher": "Office of Fiscal Analysis",
+   "url": "https://www.cga.ct.gov/2024/FC/PDF/2024SB-00273-R000318-FC.PDF",
+   "pinpoint": ""
+  },
+  "D-10": {
+   "label": "Fiscal note, 2023 SB 1026",
+   "publisher": "Office of Fiscal Analysis",
+   "url": "https://cga.ct.gov/2023/FN/PDF/2023SB-01026-R000081-FN.PDF",
+   "pinpoint": ""
+  },
+  "D-37": {
+   "label": "Fiscal note, 2025 HB 6771 as amended (PA 25-16)",
+   "publisher": "Office of Fiscal Analysis",
+   "url": "https://www.cga.ct.gov/2025/FN/PDF/2025HB-06771-R01-FN.PDF",
+   "pinpoint": "section 1"
+  },
+  "D-33": {
+   "label": "Fiscal note, 2025 HB 6771 as amended (PA 25-16)",
+   "publisher": "Office of Fiscal Analysis",
+   "url": "https://www.cga.ct.gov/2025/FN/PDF/2025HB-06771-R01-FN.PDF",
+   "pinpoint": "section 8"
+  },
+  "D-41": {
+   "label": "Fiscal note, 2026 HB 5142 as amended (PA 26-28)",
+   "publisher": "Office of Fiscal Analysis",
+   "url": "https://www.cga.ct.gov/2026/FN/PDF/2026HB-05142-R01-FN.PDF",
+   "pinpoint": ""
+  },
+  "D-12": {
+   "label": "Fiscal note, 2024 HB 5046 as amended (PA 24-141)",
+   "publisher": "Office of Fiscal Analysis",
+   "url": "https://www.cga.ct.gov/2024/FN/PDF/2024HB-05046-R02-FN.PDF",
+   "pinpoint": "section 1"
+  },
+  "D-01": {
+   "label": "Fiscal note, 2026 HB 5300",
+   "publisher": "Office of Fiscal Analysis",
+   "url": "https://cga.ct.gov/2026/FC/PDF/2026HB-05300-R000043-FC.PDF",
+   "pinpoint": ""
+  },
+  "D-02": {
+   "label": "Department of Social Services testimony, 2026 HB 5300",
+   "publisher": "Department of Social Services",
+   "url": "https://www.cga.ct.gov/2026/agedata/TMY/2026HB-05300-R000224-Varrs,%20Shantelle,%20Deputy%20Commissioner-DSS--TMY.PDF",
+   "pinpoint": ""
+  },
+  "D-03": {
+   "label": "Fiscal note, 2025 HB 6775",
+   "publisher": "Office of Fiscal Analysis",
+   "url": "https://cga.ct.gov/2025/FC/PDF/2025HB-06775-R000025-FC.PDF",
+   "pinpoint": ""
+  },
+  "D-23": {
+   "label": "Fiscal note, 2025 HB 6978 as amended (PA 25-96)",
+   "publisher": "Office of Fiscal Analysis",
+   "url": "https://www.cga.ct.gov/2025/FN/PDF/2025HB-06978-R01-FN.PDF",
+   "pinpoint": "section 8"
+  },
+  "A-63": {
+   "label": "Rebalancing report, state fiscal year 2025",
+   "publisher": "CT Long-Term Care Planning Committee / Office of Policy and Management",
+   "url": "https://portal.ct.gov/-/media/opm/hhs/ltc_planning_committee/ltc-plans-and-rebal-reports/ct-rebalancing-summary-2025_submission.pdf",
+   "pinpoint": "nursing facility section and footnote 3"
+  },
+  "A-65": {
+   "label": "Nursing Home Financial Advisory Committee 2026 annual report",
+   "publisher": "Nursing Home Financial Advisory Committee, Department of Public Health",
+   "url": "https://portal.ct.gov/dph/-/media/dph/dph-2025/commissioners-office/working-groups/nursing-home-financial-advisory-committee/reports/nhfac-2026-annual-report.pdf?rev=00b73cd437b747a9b5396255124b482b",
+   "pinpoint": "p. 4"
+  },
+  "A-70": {
+   "label": "Long-term care demand report, April 2025",
+   "publisher": "Department of Social Services (prepared by Mercer)",
+   "url": "https://portal.ct.gov/dss/-/media/departments-and-agencies/dss/medicaid-nursing-home-reimbursement/ct_ltc_demand_report_2025-04-07.pdf",
+   "pinpoint": "p. 3"
+  },
+  "A-76": {
+   "label": "Independent assessment of a Medicaid waiver, August 2025",
+   "publisher": "UConn Health Center on Aging, for the Department of Social Services",
+   "url": "https://portal.ct.gov/dss/-/media/departments-and-agencies/dss/health-and-home-care/medicaid-waiver-applications/2025-ct-1915b-independent-assessment-final-8-2025.pdf?rev=bf46e25c126f47278b8da84d4117fc4a&hash=2901B4E6D3BA2D515F853F4FE52305EE",
+   "pinpoint": "p. 5"
+  },
+  "A-75": {
+   "label": "Department of Social Services answers to the Appropriations Committee, March 2025",
+   "publisher": "Department of Social Services",
+   "url": "https://www.cga.ct.gov/app/related/20250226_2025%20Subcommittee%20Documents/20250317_Human%20Services/DSS%20Work%20Session%20Questions%20-%20First%20Meeting.pdf",
+   "pinpoint": "item 10"
+  }
+ }
+}

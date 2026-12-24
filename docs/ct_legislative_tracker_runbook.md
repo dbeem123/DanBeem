@@ -96,6 +96,11 @@ Statuses during the session: `introduced`, `hearing`, `committee_passed`, `passe
 4. Start `legislation/2028/` by copying the 2027 page and data file. Reset the copied data file: set the 2028 session dates, set `report.label` to `Pre-session` with `final` false, and empty `bills` and `also_enacted`.
 5. Link the new page from `/legislation/`.
 
+## Budget and Medicaid page (`/legislation/budget/`)
+Data: `data/ct_ltc_budget_context.json`. Edit the data, then run `python scripts/build_ct_budget_page.py` (it checks the data and rewrites the static page) and `python scripts/test_ct_budget_page.py`. Every topic needs an entry under `costs`; leave the list empty when no official estimate exists. Use official sources only, and label each amount as actual, estimated, projected or appropriated.
+
+Update it when: the Governor's budget comes out (February), OFA or OPM posts new projections, a 2027 bill gets a fiscal note, or a listed federal date passes.
+
 ## 2027 proposals workspace (`/legislation/2027/#proposals-title`)
 Data: `data/ct_ltcop_proposals_2027.json` (16 proposals, ids `p27-<n>-<m>`, deep link `/legislation/2027/#p27-6-3`). Script: `Assets/ct-proposals-2027.js`. Independent research: neutral questions from public sources, never Program positions.
 

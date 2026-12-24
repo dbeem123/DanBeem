@@ -22,6 +22,8 @@ on:
       - 'scripts/test_ct_*.py'
       - 'scripts/export_public_policy.py'
       - 'scripts/build_ct_law_page.py'
+      - 'scripts/build_ct_budget_page.py'
+      - 'data/ct_ltc_budget_context.json'
       - 'Assets/ct-legislative-*.js'
       - 'Assets/ct-session-tracker.js'
       - 'Assets/ct-proposals-2027.js'
@@ -42,6 +44,8 @@ on:
       - 'scripts/test_ct_*.py'
       - 'scripts/export_public_policy.py'
       - 'scripts/build_ct_law_page.py'
+      - 'scripts/build_ct_budget_page.py'
+      - 'data/ct_ltc_budget_context.json'
       - 'Assets/ct-legislative-*.js'
       - 'Assets/ct-session-tracker.js'
       - 'Assets/ct-proposals-2027.js'
@@ -79,3 +83,4 @@ jobs:
           python scripts/test_ct_legislative_threads.py
           python scripts/test_ct_policy.py
           python scripts/test_ct_proposals_2027.py
+          python scripts/test_ct_budget_page.py
