@@ -1,6 +1,6 @@
 {
  "schema_version": "ct-ltc-proposals-2027-1.0",
- "last_updated": "2026-12-24",
+ "last_updated": "2026-12-25",
  "label": "Independent research workspace. Not a position of the Long Term Care Ombudsman Program.",
  "disclaimer": "Independent research by the site author for following 2027 long-term care proposals. Not produced by, affiliated with or endorsed by the Connecticut Long Term Care Ombudsman Program or any State agency. A proposal listed here is a topic to follow, not a position.",
  "method": {
@@ -1025,7 +1025,7 @@
     },
     {
      "citation": "Conn. Gen. Stat. §19a-528a(a)-(b)",
-     "plain": "Acquisition (change-in-ownership) applications carry a first-page notice of possible civil, criminal and administrative liability for abuse or neglect; the notice does not expand liability; applicants with listed penalty or sanction histories are barred from further acquisitions for five years absent good cause (5% threshold from P.A. 23-122).",
+     "plain": "Change-in-ownership applications carry a first-page notice that licensees, owners (including anyone with 5% or more), officers and certain staff may face civil, criminal and administrative liability for abuse or neglect. The notice does not expand anyone's liability. Separately, applicants with three final civil penalties in two years, certain Medicare or Medicaid sanctions, or a terminated provider agreement are barred from further acquisitions for five years, absent good cause.",
      "url": "https://www.cga.ct.gov/current/pub/chap_368v.htm#sec_19a-528a",
      "basis": "Official CGA text (statutes revised to Jan. 1, 2025, which include 2024 acts), read 2026-12-08",
      "verification": "verified",
@@ -1038,15 +1038,58 @@
      "url": "https://www.cga.ct.gov/2025/ACT/PA/PDF/2025PA-00039-R00HB-07136-PA.PDF",
      "basis": "Independent evidence audit (2026-12-08): opened §16, pp. 11-12; scope: enacted act; later amendments not cleared",
      "verification": "verified"
+    },
+    {
+     "citation": "Conn. Gen. Stat. §19a-550(e)",
+     "plain": "A resident may sue a nursing home, residential care home or chronic disease hospital that negligently violates a protected right. Damages are available, including punitive damages for willful or reckless violations. The subsection does not mention owners or management companies.",
+     "url": "https://www.cga.ct.gov/current/pub/chap_368v.htm#sec_19a-550",
+     "basis": "Official CGA chapter text, read 2026-12-25",
+     "verification": "verified"
+    },
+    {
+     "citation": "Conn. Gen. Stat. §4-275 (False Claims Act)",
+     "plain": "Any person, including a company, that knowingly submits false claims to the state can owe penalties and three times the state's losses. The Attorney General may sue. This covers false claims for payment, not harm to residents as such.",
+     "url": "https://www.cga.ct.gov/current/pub/chap_055e.htm#sec_4-275",
+     "basis": "Official CGA chapter text, read 2026-12-25",
+     "verification": "verified"
+    },
+    {
+     "citation": "PA 26-103 (effect on liability)",
+     "plain": "The 2026 ownership law works through reports, financial security, a yearly attestation and penalties on the home. It creates no right to sue and no new liability for resident harm.",
+     "url": "https://www.cga.ct.gov/2026/ACT/PA/PDF/2026PA-00103-R00SB-00125-PA.PDF",
+     "basis": "Public act text read 2026-12-25 (summarized)",
+     "verification": "verified"
     }
    ],
-   "federal": [],
+   "federal": [
+    {
+     "citation": "42 CFR §488.430",
+     "plain": "Federal civil money penalties apply when a facility is out of compliance. The section does not name owners or management companies.",
+     "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title42-vol5/pdf/CFR-2025-title42-vol5-sec488-430.pdf",
+     "basis": "Official annual CFR edition (Oct. 1, 2025) on govinfo.gov, read 2026-12-25",
+     "verification": "verified"
+    },
+    {
+     "citation": "42 U.S.C. §1320a-7(b)(8), (b)(15)",
+     "plain": "Federal officials may bar certain owners, officers and managing employees from Medicare and Medicaid after an earlier conviction, penalty or exclusion tied to a home.",
+     "url": "https://www.govinfo.gov/link/uscode/42/1320a-7",
+     "basis": "U.S. Code on govinfo.gov, read 2026-12-25",
+     "verification": "verified"
+    }
+   ],
    "ct_history": [
     {
      "ref": "2024-hb5046",
      "text": "PA 24-141: management certificate applicants disclose 5% owners and compliance history; penalties up to $20,000 and joint correction plans.",
      "verification": "verified",
      "outcome": "enacted"
+    },
+    {
+     "ref": null,
+     "url": "https://www.cga.ct.gov/asp/CGABillStatus/cgabillstatus.asp?selBillType=Bill&bill_num=HB06627&which_year=2023",
+     "text": "2023 HB 6627 would have let the Attorney General investigate after final DPH orders involving resident injury and sue for up to three times the state's losses. Last listed action: referral to Appropriations, March 7, 2023; not enacted.",
+     "verification": "verified",
+     "outcome": "not_enacted"
     }
    ],
    "competing_views": [
@@ -1071,11 +1114,51 @@
      "url": "https://www.cga.ct.gov/2024/ACT/PA/PDF/2024PA-00141-R00HB-05046-PA.PDF",
      "why": "The 2024 management oversight changes.",
      "official": true
+    },
+    {
+     "title": "Massachusetts Acts of 2024, c. 197 (G.L. c. 111, §71(k))",
+     "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2024/Chapter197",
+     "why": "Other-state comparison: before hiring a management company, a home needs the health department to find the company responsible and suitable.",
+     "official": true,
+     "source_type": "Other state statute",
+     "pinpoint": "§71(k)",
+     "date": "2024"
+    },
+    {
+     "title": "New York Public Health Law §2808-a",
+     "url": "https://www.nysenate.gov/legislation/laws/PBH/2808-A",
+     "why": "Other-state comparison: a person with an ownership interest who can direct a nursing home's management shares liability with the home for damages and state civil penalties.",
+     "official": true,
+     "source_type": "Other state statute"
+    },
+    {
+     "title": "California AFL 23-17 (management approval)",
+     "url": "https://www.cdph.ca.gov/Programs/CHCQ/LCP/Pages/AFL-23-17.aspx",
+     "why": "Other-state comparison: state approval is required before a change of ownership or management, for applications from July 1, 2023.",
+     "official": true,
+     "source_type": "Other state agency letter",
+     "date": "2023"
+    },
+    {
+     "title": "Pennsylvania Superior Court, 2026 PA Super 175",
+     "url": "https://www.pacourts.us/assets/opinions/Superior/out/J-A18034-25o%20-%20106876507368816312.pdf?cb=1",
+     "why": "Other-state comparison: affirmed judgment for two management companies on corporate negligence, while leaving open liability for the acts of others. It may not be final.",
+     "official": true,
+     "source_type": "Other state court opinion",
+     "date": "2026-08-04"
+    },
+    {
+     "title": "Massachusetts Attorney General: nursing home ownership group settlement",
+     "url": "https://www.mass.gov/news/ag-campbell-secures-275-million-settlement-with-nursing-home-ownership-group-for-systematic-understaffing-resulting-in-resident-neglect",
+     "why": "A $2.75 million settlement over alleged understaffing, with independent monitoring. The companies neither admitted nor denied the claims.",
+     "official": true,
+     "source_type": "Other state enforcement action",
+     "date": "2026-07-01"
     }
    ],
    "status": "no_bill",
    "bills": [],
-   "last_verified": "2026-12-24",
+   "last_verified": "2026-12-25",
    "history": [
     {
      "date": "2026-12-08",
@@ -1100,6 +1183,10 @@
     {
      "date": "2026-12-24",
      "change": "Loose-ends research pass: corrected the PA 25-39 §16 entry: it made a technical change and did not create the joint plan-of-correction rule."
+    },
+    {
+     "date": "2026-12-25",
+     "change": "R11 research: corrected where the 5% threshold applies in §19a-528a; added who residents and the state can act against, federal limits, 2023 HB 6627 and other-state models."
     }
    ],
    "open_questions": [
@@ -1109,6 +1196,10 @@
     },
     {
      "text": "§19a-561 already lets DPH certify and discipline management companies. What is its enforcement record since 2024? No count was found. DPH posts quarterly Regulatory Action Report files, which have not yet been reviewed for management companies.",
+     "kind": "research"
+    },
+    {
+     "text": "Has any Connecticut appellate court held a nursing home management company, parent or landlord liable for harm to a resident? None was found, but the search was not exhaustive.",
      "kind": "research"
     }
    ],
@@ -2939,12 +3030,26 @@
      "url": "https://www.cga.ct.gov/current/pub/chap_319y.htm#sec_17b-339",
      "basis": "Official CGA chapter text, read 2026-12-24",
      "verification": "verified"
+    },
+    {
+     "citation": "Conn. Gen. Stat. §§17b-357(b)-(c), 19a-542(a)",
+     "plain": "Two required handoffs between agencies: DPH files a copy of its statement of charges with DSS when a survey finds a nursing home out of compliance, and a court must notify the Attorney General at once when someone applies for a receiver. No statute was found that makes the agencies pool warning signs or act on shared triggers.",
+     "url": "https://www.cga.ct.gov/current/pub/chap_368v.htm#sec_19a-542",
+     "basis": "Official CGA chapter text (chapters 319y and 368v), read 2026-12-25",
+     "verification": "verified"
+    },
+    {
+     "citation": "PA 26-68 §194 (amending Conn. Gen. Stat. §19a-2a)",
+     "plain": "From October 1, 2026, DPH may settle compliance disputes by agreed settlement or consent order. This is a general DPH power, not one written for nursing homes.",
+     "url": "https://www.cga.ct.gov/2026/ACT/PA/PDF/2026PA-00068-R00SB-00001-PA.PDF",
+     "basis": "Public act text read 2026-12-25 (summarized)",
+     "verification": "verified"
     }
    ],
    "federal": [
     {
      "citation": "CMS QSO-26-14-NH (rev. Sep. 29, 2026), risk-based surveys",
-     "plain": "From September 8, 2026 high-performing homes may get a shorter recertification survey so survey agencies can shift time to complaints and overdue surveys. Homes with recent actual harm or immediate jeopardy citations, special focus candidate status, a recent change of ownership or low staffing ratings do not qualify.",
+     "plain": "From September 8, 2026 high-performing homes may get a shorter recertification survey so survey agencies can shift time to complaints and overdue surveys. Homes with recent actual harm or immediate jeopardy citations, special focus candidate status, a recent change of ownership or low staffing ratings do not qualify. CMS lists 28 of Connecticut's 191 homes (14.66%) as qualifying, compared with 12.01% nationally, on June 2026 data. Qualifying does not guarantee a shorter survey.",
      "url": "https://www.cms.gov/files/document/qso-26-14-nh-revised-2026-09-29.pdf",
      "basis": "CMS memo PDF on cms.gov read 2026-12-19 (summarized)",
      "verification": "verified"
@@ -2954,6 +3059,13 @@
      "plain": "CMS publishes how it scores Medicare- and Medicaid-certified homes with a history of serious quality problems, using survey results. State agencies choose program homes from a CMS candidate list, which changes over time.",
      "url": "https://cms.gov/files/document/sff-posting-candidate-list-september-2026.pdf",
      "basis": "CMS posting (updated December 2026), read 2026-12-24",
+     "verification": "verified"
+    },
+    {
+     "citation": "42 CFR §488.325(f)",
+     "plain": "The State must give its Long-Term Care Ombudsman each nursing home's statement of deficiencies, reports of adverse actions, the home's written response, and any appeal request and result.",
+     "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title42-vol5/pdf/CFR-2025-title42-vol5-sec488-325.pdf",
+     "basis": "Official annual CFR edition (Oct. 1, 2025) on govinfo.gov, read 2026-12-25",
      "verification": "verified"
     }
    ],
@@ -3027,11 +3139,52 @@
      "why": "Quarterly files of DPH disciplinary actions, 2025 Q1 through 2026 Q3.",
      "official": true,
      "source_type": "State agency page"
+    },
+    {
+     "title": "New Jersey P.L. 2021, c. 95, §5",
+     "url": "https://pub.njleg.gov/Bills/2020/PL21/95_.PDF",
+     "why": "Other-state comparison: the health department identifies homes in possible financial distress, including by requiring reports within five business days of missed debt, rent, payroll or payroll tax payments.",
+     "official": true,
+     "source_type": "Other state statute",
+     "pinpoint": "§5",
+     "date": "2021-05-12"
+    },
+    {
+     "title": "Rhode Island Gen. Laws §23-17-12.7",
+     "url": "https://webserver.rilegislature.gov/Statutes/TITLE23/23-17/23-17-12.7.htm",
+     "why": "Other-state comparison: when finances are a concern and an inspection or complaint finds actual or potential harm, two state departments must meet with the home together within ten days.",
+     "official": true,
+     "source_type": "Other state statute",
+     "pinpoint": "(a), (e)"
+    },
+    {
+     "title": "Illinois 210 ILCS 45/3-304.2",
+     "url": "https://ilga.gov/legislation/ilcs/documents/021000450K3-304.2.htm",
+     "why": "Other-state comparison: the statute requires a quarterly list of distressed homes. Whether a list is now published was not established.",
+     "official": true,
+     "source_type": "Other state statute",
+     "pinpoint": "(b-5)"
+    },
+    {
+     "title": "HHS OIG: Special Focus Facility program results (OEI-01-23-00050)",
+     "url": "https://oig.hhs.gov/documents/evaluation/11250/OEI-01-23-00050.pdf",
+     "why": "64% (318 of 495) of homes that graduated from 2013 to 2022 had a serious deficiency within three years. OIG's definition can include deficiencies with no actual harm, and there was no comparison group.",
+     "official": true,
+     "source_type": "Federal evaluation",
+     "date": "2025-10"
+    },
+    {
+     "title": "GAO: temporary management of nursing homes (GAO-10-37R)",
+     "url": "https://www.gao.gov/assets/a96478.html",
+     "why": "Used in 14 homes in 10 states, fiscal years 2003 to 2008. Ten of 11 returned to compliance in the short term; 4 of the 9 still open were later cited for immediate jeopardy.",
+     "official": true,
+     "source_type": "Federal evaluation",
+     "date": "2009-11-20"
     }
    ],
    "status": "no_bill",
    "bills": [],
-   "last_verified": "2026-12-24",
+   "last_verified": "2026-12-25",
    "history": [
     {
      "date": "2026-12-08",
@@ -3056,11 +3209,15 @@
     {
      "date": "2026-12-24",
      "change": "Loose-ends research pass: described the PA 24-141 tools from the act; added §17b-339 and the federal Special Focus program; corrected the immediate jeopardy counts, which mixed quarters."
+    },
+    {
+     "date": "2026-12-25",
+     "change": "R10 research: added how agencies must hand information to each other, DPH consent orders (PA 26-68 §194), the risk-based survey count, other-state models and evidence on Special Focus and temporary managers."
     }
    ],
    "open_questions": [
     {
-     "text": "Beyond the federal Special Focus list and the review built into ownership changes, what triggers do DPH and DSS use to flag a high-risk home? No published state criteria were found.",
+     "text": "Beyond the federal Special Focus list and the review built into ownership changes, what triggers do DPH and DSS use to flag a high-risk home, and do the agencies have a written agreement to share warning signs? No published criteria or agreement was found.",
      "kind": "research"
     },
     {
