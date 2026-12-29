@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Flat Six Fury | DanBeem.xyz</title>
+<meta name="description" content="Fix up a 1996 GL1500A in the garage, then roll straight out into a road-combat race. Play in your browser with touch or keyboard.">
+<link rel="canonical" href="https://danbeem.xyz/games/flat-six-fury/">
+<link rel="icon" type="image/webp" href="/Assets/games/flat-six-fury-icon.webp"><link rel="apple-touch-icon" href="/Assets/games/flat-six-fury-icon.png">
+<meta name="theme-color" content="#0b1716">
+<meta property="og:type" content="website"><meta property="og:title" content="Flat Six Fury"><meta property="og:description" content="Fix the bike. Open the door. Fight for the road."><meta property="og:url" content="https://danbeem.xyz/games/flat-six-fury/"><meta property="og:image" content="https://danbeem.xyz/Assets/games/flat-six-fury.webp"><meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{font-family:"Racing Sans One";src:url(fonts/racing-sans-one-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Saira Semi Condensed";font-weight:500;src:url(fonts/saira-semi-condensed-latin-500-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Saira Semi Condensed";font-weight:700;src:url(fonts/saira-semi-condensed-latin-700-normal.woff2) format("woff2");font-display:swap}
+:root{color-scheme:dark;--g:#0a4a44;--gd:#062b28;--ink:#f3f1e8;--red:#e0262f;--gold:#e2b866}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:#0b1716;color:var(--ink);font:500 17px/1.4 "Saira Semi Condensed",system-ui,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:none;overscroll-behavior:none}
+canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+h1,h2,.num{font-family:"Racing Sans One","Saira Semi Condensed",sans-serif;font-weight:400;margin:0;line-height:1}
+button{font:700 18px/1 "Saira Semi Condensed",system-ui,sans-serif;color:var(--ink);background:var(--g);border:0;border-radius:10px;min-height:48px;padding:0 22px;cursor:pointer;touch-action:none}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button.go{background:var(--red)}button.q{background:#0009}
+.ui{position:fixed;z-index:2;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+[hidden]{display:none!important}
+p{margin:0}
+#title{inset:0;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none;background:linear-gradient(#0b1716d0,#0b171600 34%,#0b171600 58%,#0b1716e8)}
+#title>div{padding:26px 24px}#title h1{font-size:clamp(46px,13vw,96px);text-shadow:0 3px 0 var(--gd)}
+#title button,.bk a{pointer-events:auto}.bk a{display:inline-block;padding:12px 0 0;color:inherit}.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+#top{top:0;right:0;display:flex;gap:8px;margin:10px}#top button{width:48px;padding:0;font-size:14px;background:#0008}
+#job{left:0;right:0;bottom:0;background:var(--gd);border-top:3px solid var(--gold)}
+#job>div{max-width:680px;margin:auto;padding:14px 18px 16px;display:grid;gap:8px}
+#job h2{font-size:28px}#job p{min-height:2.8em}#gauge{width:100%;height:116px;display:block}
+#jobb{display:flex;gap:10px}#hold{flex:1;min-height:58px}#hold.on{filter:brightness(1.35)}
+#dots{display:flex;gap:6px}#dots i{flex:1;height:6px;border-radius:3px;background:#ffffff2e}#dots i.d{background:var(--gold)}#dots i.n{background:var(--ink)}
+#stamp{left:50%;top:27%;transform:translate(-50%,-50%) rotate(-7deg);font-size:clamp(30px,min(9vw,11vh),64px);text-align:center;width:94%;pointer-events:none;opacity:0;text-shadow:0 3px 0 #000a,0 0 22px #000a}
+#stamp.s{animation:st 1.15s both}@keyframes st{0%{opacity:0;scale:1.7}14%{opacity:1;scale:1}75%{opacity:1}100%{opacity:0;scale:.97}}
+#hud{inset:0;pointer-events:none}
+#pos{position:absolute;left:18px;top:calc(12px + env(safe-area-inset-top));font-size:50px;text-shadow:0 2px 0 #0009}#pos small{font-size:24px}
+#bars{position:absolute;left:18px;top:calc(68px + env(safe-area-inset-top));width:min(42vw,230px);display:grid;gap:7px;font-size:14px;text-shadow:0 1px 3px #000}
+.b{height:9px;border-radius:5px;background:#0009;overflow:hidden}.b i{display:block;height:100%;width:100%;transform-origin:0 0;background:var(--red)}#pr i{background:var(--ink)}
+#mph{position:absolute;right:18px;top:calc(64px + env(safe-area-inset-top));font-size:46px;text-align:right;text-shadow:0 2px 0 #0009}#mph small{display:block;font:700 14px "Saira Semi Condensed",sans-serif}
+#foe{position:absolute;left:0;top:0;font-size:14px;font-weight:700;text-shadow:0 1px 3px #000;white-space:nowrap}
+#foe i{display:inline-block;width:12px;height:6px;margin-left:3px;background:var(--red);border-radius:2px}
+.act{position:absolute;pointer-events:auto;border-radius:50%;padding:0;background:#0b1716b8;border:3px solid var(--ink)}
+#hit{right:20px;bottom:calc(30px + env(safe-area-inset-bottom));width:104px;height:104px;background:#e0262fd8;font-size:24px}
+#higgs{right:122px;bottom:calc(112px + env(safe-area-inset-bottom));width:84px;height:84px;border:0;font-size:15px;line-height:1.1;background:radial-gradient(#0b2a3a 62%,#0000 64%),conic-gradient(#7fe9ff var(--p,0%),#0009 0)}
+#higgs.r{color:#7fe9ff;box-shadow:0 0 26px #7fe9ff}
+#brk{right:132px;bottom:calc(26px + env(safe-area-inset-bottom));width:70px;height:70px;font-size:15px}
+#ring{position:absolute;width:120px;height:120px;margin:-60px;border-radius:50%;border:2px solid #fff6;left:0;top:0}#ring i{position:absolute;left:35px;top:35px;width:50px;height:50px;border-radius:50%;background:#fff9}
+#card{inset:0;display:grid;place-items:center;background:#0b1716b0}
+#card>div{background:var(--gd);border-top:4px solid var(--gold);padding:24px;width:min(92vw,520px);display:grid;gap:14px;border-radius:0 0 14px 14px;max-height:92vh;overflow:auto}
+#card h2{font-size:40px}#card button{width:100%;text-align:left;min-height:56px;line-height:1.2}#card button small{display:block;font-weight:500;font-size:15px;margin-top:3px;opacity:.9}
+#fade{position:fixed;inset:0;z-index:1;background:#0b1716;opacity:1;transition:opacity .45s;pointer-events:none}
+@media(max-width:700px) and (min-height:521px){#title>div:first-child{padding-top:calc(66px + env(safe-area-inset-top))}}
+@media(max-height:520px){#gauge{height:78px}#job p{min-height:0}#job>div{padding:8px 18px;gap:5px}#job h2{font-size:22px}#title>div{padding:14px 24px}#card>div{padding:14px 20px;gap:8px}}
+@media(prefers-reduced-motion:reduce){#stamp.s{animation-timing-function:step-end}#fade{transition:none}}
+</style></head><body>
+<canvas id="c"></canvas><div id="fade"></div>
+<div id="title" class="ui"><div><h1>Flat Six Fury</h1><p>Fix the ’96 GL1500A. Open the door. Fight for the road.</p></div>
+<div><p id="ld">Rolling the bike in…</p><div class="row" id="tb" hidden><button class="go" id="b1">Start wrenching</button><button id="b2">Skip to the road</button></div><p class="bk"><a href="/games/">All games</a></p></div></div>
+<div id="top" class="ui"><button id="mute" aria-label="Sound">Sound</button><button id="pause" aria-label="Pause">Pause</button></div>
+<div id="job" class="ui" hidden><div><div id="dots"></div><h2 id="jt"></h2><p id="jp"></p><canvas id="gauge"></canvas><div id="jobb"><button id="hold" class="go">Hold</button><button id="skip" class="q">Skip</button></div></div></div>
+<div id="hud" class="ui" hidden><div id="pos" class="num"></div><div id="bars"><span id="who"></span><div class="b" id="hp"><i></i></div><div class="b" id="pr"><i></i></div></div>
+<div id="mph" class="num"></div><div id="foe"></div><div id="ring" hidden><i></i></div>
+<button class="act" id="brk">Brake</button><button class="act" id="higgs">Higgs<br>field</button><button class="act" id="hit">Hit</button></div>
+<div id="stamp" class="ui num"></div>
+<div id="card" class="ui" hidden><div id="cd"></div></div>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/"}}</script>
+<script src="models.js"></script>
+<script type="module" src="game.js"></script>
+</body></html>
