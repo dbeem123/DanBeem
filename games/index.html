@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fbf6ea">
   <title>Games | DanBeem.xyz</title>
-  <meta name="description" content="Browse browser games from the DanBeem workbench. Play solo or bring a friend.">
+  <meta name="description" content="Play browser games and download Windows playtests from the DanBeem workbench.">
   <link rel="canonical" href="https://danbeem.xyz/games/">
   <link rel="icon" type="image/webp" href="/Assets/beemops/web/beemops-favicon-v1.webp">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Games | DanBeem.xyz">
-  <meta property="og:description" content="Browser games from the DanBeem workbench. Play solo or bring a friend.">
+  <meta property="og:description" content="Browser games and Windows playtests from the DanBeem workbench.">
   <meta property="og:url" content="https://danbeem.xyz/games/">
   <link rel="stylesheet" href="/Assets/games/games.css?v=2">
 </head>
@@ -27,13 +27,35 @@
   <main id="main" class="shell" tabindex="-1">
     <header class="page-intro">
       <h1>Games</h1>
-      <p>Browser games from my workbench. Play a round solo or bring a friend.</p>
+      <p>Browser games and Windows playtests from my workbench. Play a round solo or bring a friend.</p>
     </header>
 
     <div class="library">
+      <article class="game-card" id="flat-six-fury-v2" aria-labelledby="flat-six-v2-title">
+        <div class="game-main">
+          <img class="game-art" src="/Assets/games/flat-six-fury-v2.webp" alt="A rider on a green touring motorcycle, cat on the trunk, knocks a rival off his bike with a wrench under the title Flat Six Fury" width="1200" height="630" fetchpriority="high">
+          <div class="game-info">
+            <p class="game-meta">Windows PC download · Single player</p>
+            <h2 id="flat-six-v2-title">Flat Six Fury V2</h2>
+            <p>Fit three spark plugs in the garage, ride straight out the door and take on seven rivals with a wrench. The cat comes along. An early test: there is no finish line yet.</p>
+            <p class="game-meta">Newest version: <span data-fsf="name">Playtest 4</span><br>Uploaded <time data-fsf="date" datetime="2026-12-30">December 30, 2026</time></p>
+            <a class="play" data-fsf="link" href="https://github.com/dbeem123/FlatSixFury-Downloads/releases/download/v2-playtest-2026-12-30-4/FlatSixFury-2026-12-30-4.zip">Download for Windows <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+        <details class="game-details">
+          <summary>Do I have the newest version?</summary>
+          <p>Look at the name of the ZIP you downloaded. The newest one is <strong data-fsf="file" style="overflow-wrap:anywhere">FlatSixFury-2026-12-30-4.zip</strong> (<span data-fsf="size">500 MB</span>). If yours has another name, download it again. <a href="https://github.com/dbeem123/FlatSixFury-Downloads/releases">What changed in each version</a></p>
+        </details>
+        <details class="game-details">
+          <summary>How to start it, and the keys</summary>
+          <p>You need 64-bit Windows 10 or 11 and a gaming graphics card with DirectX 12. Unpack the whole ZIP, then open <code>FlatSix.exe</code>. If Windows warns about an unknown publisher, choose More info, then Run anyway.</p>
+          <p>Hold Space to tighten a plug and let go in the green, then press W to ride out, or Tab to skip the garage. On the road, steer with A and D and swing with Space. Esc pauses. If it stutters, lower Graphics in Options.</p>
+        </details>
+      </article>
+
       <article class="game-card" id="flat-six-fury" aria-labelledby="flat-six-title">
         <div class="game-main">
-          <img class="game-art" src="/Assets/games/flat-six-fury.webp" alt="A rider on a green touring motorcycle swings a wrench at a rival while a tuxedo cat rides on the trunk" width="1200" height="630" fetchpriority="high">
+          <img class="game-art" src="/Assets/games/flat-six-fury.webp" alt="A rider on a green touring motorcycle swings a wrench at a rival while a tuxedo cat rides on the trunk" width="1200" height="630">
           <div class="game-info">
             <p class="game-meta">Single player · Touch or keyboard</p>
             <h2 id="flat-six-title">Flat Six Fury</h2>
@@ -113,5 +135,22 @@
       <a href="/terms/">Terms</a>
     </nav>
   </footer>
+  <script>
+    // Name, date and link of the newest Flat Six Fury V2 come from its GitHub releases. Without an answer the text above stays.
+    fetch("https://api.github.com/repos/dbeem123/FlatSixFury-Downloads/releases/latest")
+      .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
+      .then(function (release) {
+        var zip = release.assets.find(function (a) { return /\.zip$/i.test(a.name); });
+        if (!zip || zip.browser_download_url.indexOf("https://github.com/dbeem123/FlatSixFury-Downloads/releases/download/") !== 0) { return; }
+        var at = function (key) { return document.querySelector('[data-fsf="' + key + '"]'); };
+        at("name").textContent = release.name.split(" · ")[0];
+        at("date").dateTime = release.published_at;
+        at("date").textContent = new Date(release.published_at).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "America/New_York" });
+        at("file").textContent = zip.name;
+        at("size").textContent = Math.round(zip.size / 1e6) + " MB";
+        at("link").href = zip.browser_download_url;
+      })
+      .catch(function () {});
+  </script>
 </body>
 </html>
